@@ -200,10 +200,15 @@ const T2 = {
 };
 function doiraYot(r, x, y, z) { return at(new THREE.TorusGeometry(r, .025, 10, 90), x, y, z); }
 Object.assign(T, T2);
-/* owner, 2026-12-27: HRM = the attendance table of the workers */
+/* owner, 2026-12-27: HRM = the attendance table of the workers; Docker and Kubernetes = a whale with containers on its back and a ship's wheel of seven spokes */
 Object.assign(T, {
   shifts: () => { const q = [kaft(3.5, 2.6, .1, .16, 0, 0, 0, 0, .7), kaft(3.24, .34, .05, .08, 0, 1.03, .08, 1, 1.7)], C = [[1, 0, 0, 2, 0], [0, 1, 0, 0, 1], [0, 0, 2, 2, 0], [1, 0, 0, 1, 0]]; C.forEach((r, j) => { const y = .5 - j * .5; q.push([bir(kishi(-1.38, y - .04, .1, .25, 0).map(a => a[0])), j === 0 ? 1 : 0, { w: 2.4, e: .5 }]); });
     for (let i = 0; i < 5; i++) for (const c of [0, 1, 2]) { const L = C.map((r, j) => r[i] === c && kaft(.42, .34, .1, .08, -.8 + i * .53, .5 - j * .5, .12, 0, 1)[0]).filter(Boolean); q.push([L.length ? bir(L) : at(box(.05, .05, .02, .01), -.8 + i * .53, 0, 0), c, { w: L.length ? 1.7 : .01, e: .5 }]); } return { q, bur: [.1, -.42, 0], ay: .4 }; },
+  konteyner: () => { const s = new THREE.Shape(); s.moveTo(-1.78, .02); s.lineTo(.8, .02); s.bezierCurveTo(1.22, .04, 1.42, .22, 1.44, .6); s.bezierCurveTo(1.2, .62, 1.02, .8, 1, 1.04); s.bezierCurveTo(1.26, 1.04, 1.46, .97, 1.57, .82); s.bezierCurveTo(1.7, .97, 1.92, 1.04, 2.16, 1.02); s.bezierCurveTo(2.12, .78, 1.96, .63, 1.74, .59); s.bezierCurveTo(1.78, -.35, 1.2, -1.02, 0, -1.02); s.bezierCurveTo(-1.2, -1.02, -1.8, -.62, -1.78, .02);
+    const q = [[at(ext(s, .62, .05), 0, 0, 0), 0, { w: 1, e: .5 }], [at(sph(.075), -1.3, -.32, .38), 1, { w: 3 }], [tube([V(-1.72, -.52, .39), V(-1.35, -.62, .39), V(-.95, -.55, .39)], .022), 0, { w: 2.6 }]];
+    [[-1.33, 0, 0], [-.77, 0, 1], [-.21, 0, 0], [.35, 0, 0], [-1.05, 1, 0], [-.49, 1, 0], [.07, 1, 1], [-.49, 2, 0]].forEach(([x, j, c]) => { const y = .32 + j * .47; q.push([bir([at(box(.5, .4, .56, .02), x, y, 0), ...[-.16, -.055, .055, .16].map(d => at(box(.035, .3, .04, .01), x + d, y, .3))]), c, { w: 1.3, e: .6 }]); });
+    const X = 1.1, Y = -.72, Z = .62, w = [at(new THREE.TorusGeometry(.42, .05, 12, 70), X, Y, Z), at(cyl(.13, .13, .12, 30), X, Y, Z, PI / 2)]; for (let i = 0; i < 7; i++) { const a = PI / 2 + i * 2 * PI / 7, c = Math.cos(a), d = Math.sin(a); w.push(rod(V(X + c * .1, Y + d * .1, Z), V(X + c * .62, Y + d * .62, Z), .032), at(sph(.06, 14), X + c * .64, Y + d * .64, Z)); } q.push([bir(w), 2, { w: 2.4 }]);
+    return { q, bur: [.1, -.3, 0], ay: .4 }; }
 });
 /* every service: its own sign first, then the sign of each of its kinds in the order of the home (services.js; ai: its bosh list) */
 /* owner, 2026-12-27: data engineering, data science, data governance and the thirteenth service, IT specialists */

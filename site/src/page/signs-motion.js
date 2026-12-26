@@ -37,8 +37,9 @@ const board = new THREE.Matrix4().makeTranslation(-1.38, 0, .3).multiply(new THR
 const chart = t => wave(t, .45, 1.05, 1.1) - .05 * Math.sin(t * 2.9);
 
 /* kinds that share a drawing with another kind: name of the kind -> the drawing. Two names, because the word under a sign belongs to its name */
-export const SAME = { saas: 'bulut', moliya: 'hisob', logistika: 'yuk', vazifa: 'royxat', ishyoli: 'jarayon', dublyaj: 'karnay', xatlar: 'xabar', avtomark: 'jarayon', bilim: 'baza', oqish: 'hujjat', ovoz: 'tolqin', bashorat: 'ustun', yaratish: 'kontent', ozserver: 'server', katta: 'qatlam', jonli: 'spido', taxmin: 'maqsad', risk: 'spido', moslik: 'audit', kuzatuv: 'monitorlar', konteyner: 'ombor', bazaish: 'baza', kochirish: 'almashuv', yollash: 'kadr' };
+export const SAME = { saas: 'bulut', moliya: 'hisob', logistika: 'yuk', vazifa: 'royxat', ishyoli: 'jarayon', dublyaj: 'karnay', xatlar: 'xabar', avtomark: 'jarayon', bilim: 'baza', oqish: 'hujjat', ovoz: 'tolqin', bashorat: 'ustun', yaratish: 'kontent', ozserver: 'server', katta: 'qatlam', jonli: 'spido', taxmin: 'maqsad', risk: 'spido', moslik: 'audit', kuzatuv: 'monitorlar', bazaish: 'baza', kochirish: 'almashuv', yollash: 'kadr' };
 const PIPES = [.95, 0, -.95].map(y => new THREE.CatmullRomCurve3([[-1.26, y], [-.75, y], [-.2, y * .3], [.42, 0]].map(([a, b]) => new THREE.Vector3(a, b, 0))));
+const float = (M, t) => M.makeTranslation(0, .05 * Math.sin(t * 1.4), 0), LOAD = [[-1.33, .32], [-.77, .32], [-.21, .32], [.35, .32], [-1.05, .79], [-.49, .79], [.07, .79], [-.49, 1.26]];   // the middles of the containers
 export const MOTION = {
   // data runs from its sources into the store; the points of the study; the key turns; a specialist joins the team; the lid opens; the gears turn
   quvur: PIPES.map((c, i) => [[18 + i], (M, t) => { const u = frac(t / 3 + i / 3), p = c.getPointAt(u), k = Math.max(.02, Math.min(1, u / .1, (1 - u) / .1)); return around(M, -1.26, c.points[0].y, 0, B.makeScale(k, k, k)).premultiply(A.makeTranslation(p.x + 1.26, p.y - c.points[0].y, p.z)); }]),
@@ -48,8 +49,9 @@ export const MOTION = {
   guruh: [0, 1, 2, 3, 4].map(i => [[i * 2, i * 2 + 1], move(t => [0, .16 * turnOf(t, i, 5, 5), 0])]),
   quti: [[[2, 3], move(t => [0, .3 * soft(wave(t, 0, 1, 1.2)), 0])], [[4, 5], size(0, 1.22, 0, beat)]],
   rahbar: [[[2], turn(1.12, .72, t => t * .6)], [[3], turn(1.36, -.32, t => -t * .9)]],
-  // the days of the attendance table come forward in turn
+  // the days of the attendance table come forward in turn; the whale floats, its containers come onto its back one by one, the wheel turns
   shifts: range(0, 4).map(i => [range(6 + i * 3, 8 + i * 3), move(t => [0, 0, .28 * turnOf(t, i, 5, 5)])]),
+  konteyner: [[[0, 1, 2], float], ...LOAD.map(([x, y], i) => [[3 + i], (M, t) => { const u = frac(t / 8 + .7), k = Math.max(.001, soft((u - .03 - i * .045) / .06) * (1 - soft((u - .94) / .05))); around(M, x, y, 0, B.makeScale(k, k, k)); M.elements[13] += .05 * Math.sin(t * 1.4) - .2 * (1 - k) + (k < .14 ? 99 : 0); }]), [[11], (M, t) => { around(M, 1.1, -.72, 0, B.makeRotationZ(.9 * Math.sin(t * .8))); M.elements[13] += .05 * Math.sin(t * 1.4); }]],
   dastur: [4, 5, 6].map((k, i) => [[k], move(t => [0, 0, .3 * turnOf(t, i, 4, 4)])]),
   uchd: [[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], spin(0, 0, t => .5 * Math.sin(t * .8))]],
   harakat: [[[12], move(t => [0, .85 * Math.abs(Math.sin(t * 2)), 0])], ...[0, 1, 2, 3, 4].map(i => [[1 + i * 2, 2 + i * 2], move(t => [0, .1 * turnOf(t, i, 6, 3), 0])])],
