@@ -63,7 +63,7 @@
   /* the services as signs of dust (owner's pick, 2026-12-24), signs.js: the sign of the service comes first, then the sign of each kind in turn; ?ekran shows the earlier living screens */
   var TM = !/[?&]ekran\b/.test(location.search), SH = null;
   function timsol(R, X, P, L) {
-    P.classList.add('vr-tm'); var pz = 0, kz = false, cur = -1, tm = 0, MS = 4300, O = { ai: 'AI', veb: "Сайт и приложение", erp: "Единая система", uiux: "Дизайн", uy: "Интерьер", integratsiya: "Подключение", data: "Цифры", himoya: "Защита", devops: "Инфраструктура", yordam: "Помощь", konsalting: "Консультация", marketing: "Маркетинг" };
+    P.classList.add('vr-tm'); var pz = 0, kz = false, cur = -1, tm = 0, MS = 4300, O = { ai: 'AI', veb: "Сайт и приложение", erp: "Единая система", uiux: "Дизайн", uy: "Интерьер", integratsiya: "Подключение", data: "Цифры", himoya: "Защита", devops: "Инфраструктура", yordam: "Помощь", konsalting: "Консультация", mutaxassis: "Команда", marketing: "Маркетинг" };
     var NOM = X.map(function (x) { return [O[x.id] || x.nom].concat(x.ich.slice(0, 6).map(function (k) { return k[0] === "Процесс от начала до конца" ? "Автоматизация с ИИ" : k[0]; })); });
     function och() { if (SH || !window.RonnaTimsol) return; SH = RonnaTimsol(P, X.map(function (x) { return x.id; }), NOM); SH.p(pz); SH.kor(kz); }
     var hf = Promise.race([document.fonts && document.fonts.load ? document.fonts.load('700 120px Manrope', "AgЖж'") : 0, new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { }); addEventListener('ronna:timsol', function () { hf.then(och); }); hf.then(och);   // the names are cut from our own letters, so these must be here first

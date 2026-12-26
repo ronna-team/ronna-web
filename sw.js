@@ -1,7 +1,7 @@
 /* Keeps the site in the browser, so the second visit opens from this computer and not from the network.
    Files whose address changes with their content (?v=..., assets/, the sign drawings, letters) are taken from here at once; pages are always asked for first, the kept copy is used only when the network is silent.
    WORDS is filled in by the build: when a translation changes, everything kept is dropped. */
-const WORDS = '7893bcab47', NAME = 'ronna-' + WORDS, LIMIT = 220;
+const WORDS = '65a3450222', NAME = 'ronna-' + WORDS, LIMIT = 220;
 const forever = u => u.origin === location.origin ? u.searchParams.has('v') || /\/assets\/|\/services\/[\w.-]+-[\w-]{8}\.js$/.test(u.pathname) : u.host === 'fonts.gstatic.com';
 
 self.addEventListener('install', () => self.skipWaiting());

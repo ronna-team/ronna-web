@@ -1,9 +1,9 @@
-/* Ronna block: pages/services (owner's yes, 2026-12-24): twelve services (digital marketing added 2026-12-25): our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
+/* Ronna block: pages/services (owner's yes, 2026-12-24): thirteen services (digital marketing added 2026-12-25, IT specialists 2026-12-27): our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after service-types/texts.js and service-types/home-scene.js, before xona/block.js. */
 (function () {
   'use strict';
   var T = window.RonnaTur, Y = window.RonnaYangi = {};
-  Y.yon = ["Advice", "Build", "Make it smart", "Run reliably", "Find customers"];
+  Y.yon = ["Advice", "Build", "Make it smart", "Run reliably", "Find customers", "Team extension"];
   Y.X = [
     { id: 'veb', slug: 'web', y: 1, nom: "Web and mobile", gap: "Websites, online stores, iPhone and Android apps.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["MVP for startups", "We start with the most essential part to test the idea.", ['ek', 'h-startap']],
@@ -81,12 +81,15 @@
       ["Image and video creation", "AI prepares images, video and voice for ads and products.", ['ek', 'h-dizayn'], "Creation and deployment"],
       ["AI on your server", "The AI model runs on your internal server, and data does not leave it.", ['ek', 'h-server']]],
       bosh: [[7, ['koz', 'yolkam']], [0], [1], [2], [5], [8]] },
-    { id: 'data', y: 2, nom: "Data analytics", gap: "Scattered numbers become one clear answer.", uy: ['tahlil', 0], ich: [
-      ["BI reports", "Sales, costs and profit on one page for the manager.", ['ek', 'malumot']],
+    { id: 'data', y: 2, nom: "Data and analytics", gap: "Scattered numbers become one clear answer.", uy: ['tahlil', 0], ich: [
+      ["Data analytics and BI", "Sales, costs and profit on one page for the manager.", ['ek', 'malumot']],
+      ["Data warehouse (DWH)", "Data from every system and file is cleaned and brought into one warehouse.", ['ek', 'n-dwh']],
+      ["Data engineering", "Data flows from source to warehouse on its own, and errors show up at once.", ['ek', 'h-ulash']],
+      ["Data science", "Churn, demand, pricing and risk are calculated with models.", ['ek', 'h-tahlil']],
+      ["Data governance", "Every metric has an owner, a definition and clear access rights.", ['ek', 'xavfsizlik']],
       ["Questions and answers", "You ask a simple question and get a number in reply.", ['ek', 'h-tahlil']],
       ["Branch map", "See at once which city is ahead and which is behind.", ['ek', 'n-xarita']],
       ["Ad analytics", "See which ad brought the customer.", ['ek', 'n-mkt']],
-      ["Data warehouse", "Website, till and Excel records are cleaned and put in one place.", ['ek', 'n-dwh']],
       ["Big data", "Even very large data is quickly collected, cleaned and calculated.", ['ek', 'n-dwh']],
       ["Real-time reports", "The screen shows the numbers as they are right now.", ['ek', 'malumot']],
       ["Forecasting", "Next month's sales, demand and costs are estimated in advance.", ['ek', 'h-tahlil']]] },
@@ -112,6 +115,11 @@
       ["Performance tuning", "Slow queries are found and made faster.", ['ek', 'n-baza']],
       ["Testing", "We find and fix errors before customers do.", ['ek', 'sifat']],
       ["Technical support", "You ask, we find the problem and solve it.", ['tur', 'yordam', 0, 3]]] },
+    { id: 'mutaxassis', slug: 'specialists', y: 5, nom: "IT specialists", gap: "We add the right specialist to your team, or give you a whole team.", uy: ['konsalt', 0], ich: [
+      ["Staff augmentation", "The specialist you need joins your team and works to your plan.", ['ek', 'x-kadr']],
+      ["Dedicated team", "Developers, a tester, a designer and a lead work only on your project.", ['ek', 'tizim']],
+      ["Project outsourcing", "You set the task, and we do everything from analysis to launch.", ['ek', 'n-reja']],
+      ["Technical lead", "An experienced lead runs the architecture, the quality and the team's work.", ['ek', 'h-audit']]] },
     { id: 'konsalting', slug: 'consulting', y: 0, nom: "IT consulting", gap: "We study your business and show clearly where to start.", uy: ['konsalt', 0], ich: [
       ["System audit", "Extra steps are found and the process gets shorter.", ['ek', 'h-audit']],
       ["Digitalization plan", "The most useful work comes first, the rest follows.", ['ek', 'n-reja']],

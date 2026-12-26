@@ -1,9 +1,9 @@
-/* Ronna block: pages/services (owner's yes, 2026-12-24): twelve services (digital marketing added 2026-12-25): our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
+/* Ronna block: pages/services (owner's yes, 2026-12-24): thirteen services (digital marketing added 2026-12-25, IT specialists 2026-12-27): our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after service-types/texts.js and service-types/home-scene.js, before xona/block.js. */
 (function () {
   'use strict';
   var T = window.RonnaTur, Y = window.RonnaYangi = {};
-  Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish', 'Mijoz topish'];
+  Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish', 'Mijoz topish', "Jamoani to'ldirish"];
   Y.X = [
     { id: 'veb', slug: 'web', y: 1, nom: 'Web va mobil', gap: "Sayt, onlayn do'kon, iPhone va Android ilovalari.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["Startap uchun MVP", "G'oyani sinash uchun eng kerakli qismidan boshlaymiz.", ['ek', 'h-startap']],
@@ -81,12 +81,15 @@
       ["Rasm va video yaratish", "Reklama va mahsulot uchun rasm, video va ovozni AI tayyorlaydi.", ['ek', 'h-dizayn'], "Yaratish va joylashtirish"],
       ["O'z serveringizdagi AI", "AI modeli ichki serveringizda ishlaydi, ma'lumot tashqariga chiqmaydi.", ['ek', 'h-server']]],
       bosh: [[7, ['koz', 'yolkam']], [0], [1], [2], [5], [8]] },
-    { id: 'data', y: 2, nom: 'Data analitika', gap: "Tarqoq raqamlar bitta aniq javobga aylanadi.", uy: ['tahlil', 0], ich: [
-      ["BI hisobotlar", "Savdo, xarajat va foyda rahbar uchun bitta sahifada.", ['ek', 'malumot']],
+    { id: 'data', y: 2, nom: 'Data va analitika', gap: "Tarqoq raqamlar bitta aniq javobga aylanadi.", uy: ['tahlil', 0], ich: [
+      ["Data analytics va BI", "Savdo, xarajat va foyda rahbar uchun bitta sahifada.", ['ek', 'malumot']],
+      ["Ma'lumotlar ombori (DWH)", "Barcha tizim va fayllardagi ma'lumot tozalanib, bitta omborga yig'iladi.", ['ek', 'n-dwh']],
+      ["Data engineering", "Ma'lumot manbadan omborgacha o'zi oqib keladi, xatosi darhol ko'rinadi.", ['ek', 'h-ulash']],
+      ["Data science", "Mijoz ketishi, talab, narx va xavf modellar yordamida hisoblanadi.", ['ek', 'h-tahlil']],
+      ["Data governance", "Har bir raqamning egasi, ta'rifi va kirish huquqi aniq bo'ladi.", ['ek', 'xavfsizlik']],
       ["Savol va javob", "Oddiy savol berasiz, raqam bilan javob olasiz.", ['ek', 'h-tahlil']],
       ["Filiallar xaritasi", "Qaysi shahar oldinda, qaysi biri ortda, darhol ko'rinadi.", ['ek', 'n-xarita']],
       ["Reklama tahlili", "Qaysi reklama mijoz olib kelgani ko'rinadi.", ['ek', 'n-mkt']],
-      ["Ma'lumotlar ombori", "Sayt, kassa va Excel yozuvlari tozalanib, bitta joyga tushadi.", ['ek', 'n-dwh']],
       ["Katta ma'lumotlar", "Juda ko'p yozuv ham tez yig'iladi, tozalanadi va hisoblanadi.", ['ek', 'n-dwh']],
       ["Real vaqt hisoboti", "Raqam hozir qanday bo'lsa, ekranda ham shunday ko'rinadi.", ['ek', 'malumot']],
       ["Bashorat", "Keyingi oy savdosi, talab va xarajat oldindan taxmin qilinadi.", ['ek', 'h-tahlil']]] },
@@ -112,6 +115,11 @@
       ["Tezlikni oshirish", "Sekin so'rov topiladi va tezlashtiriladi.", ['ek', 'n-baza']],
       ["Testlash", "Xatoni mijozdan oldin topib, tuzatamiz.", ['ek', 'sifat']],
       ["Texnik yordam", "Savol yozasiz, muammo topilib hal qilinadi.", ['tur', 'yordam', 0, 3]]] },
+    { id: 'mutaxassis', slug: 'specialists', y: 5, nom: 'IT mutaxassislar', gap: "Jamoangizga kerakli mutaxassis yoki tayyor jamoa beramiz.", uy: ['konsalt', 0], ich: [
+      ["Bitta mutaxassis", "Kerakli mutaxassis jamoangizga qo'shiladi va sizning rejangiz bilan ishlaydi.", ['ek', 'x-kadr']],
+      ["Tayyor jamoa", "Dasturchi, sinovchi, dizayner va rahbardan iborat jamoa faqat sizning loyihangizda ishlaydi.", ['ek', 'tizim']],
+      ["Loyihani to'liq topshirish", "Vazifani berasiz, tahlildan ishga tushirishgacha hammasini biz qilamiz.", ['ek', 'n-reja']],
+      ["Texnik rahbar", "Tajribali rahbar arxitektura, sifat va jamoa ishini boshqaradi.", ['ek', 'h-audit']]] },
     { id: 'konsalting', slug: 'consulting', y: 0, nom: 'IT konsalting', gap: "Ishingizni o'rganamiz va nimadan boshlashni aniq ko'rsatamiz.", uy: ['konsalt', 0], ich: [
       ["Tizim auditi", "Ortiqcha qadamlar topiladi va jarayon qisqaradi.", ['ek', 'h-audit']],
       ["Raqamlashtirish rejasi", "Eng foydali ish birinchi turadi, qolgani keyinga qoladi.", ['ek', 'n-reja']],
