@@ -19,6 +19,7 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const spin = (x, z, f) => (M, t) => around(M, x, 0, z, B.makeRotationY(f(t))), hinge = spin;   // about an upright line: a coin, a door on its hinge
 const turnOf = (t, i, n, period) => { const u = frac(t / period - i / n) * n / 1.6; return u < 1 ? Math.sin(u * PI) ** 2 : 0; };   // 0..1..0 when the turn of the i-th of n comes
 const drop = (t, late, h) => { const u = frac(t / 5 - late); return h * (u < .14 ? 1 - soft(u / .14) : u < .72 ? 0 : soft((u - .72) / .16)); };
+const goods = i => { const x = [-.9, -.42, .06][i % 3], y = i < 3 ? -.12 : -.68; return (M, t) => { const u = frac(t / 7 + .75), k = Math.max(.001, soft((u - .04 - i * .07) / .08) * (1 - soft((u - .9) / .07))); around(M, x, y, .7, B.makeScale(k, k, k)); M.elements[14] -= .45 * (1 - k); }; };   // at the start all of them stand there
 const blink = t => { const u = frac(t / 3.4); return 1 - .92 * Math.exp(-(((u - .5) / .035) ** 2)); };
 const look = t => Math.tanh(2.2 * Math.sin(t * .92)) / .976;   // to one side, a short stay, to the other side
 const signed = t => { const u = frac(t / 4.4); return u < .6 ? soft(u / .6) : u < .88 ? 1 : 1 - soft((u - .88) / .12); };
@@ -35,7 +36,13 @@ const runs = u0 => { const back = onLoop(u0).invert(); return (M, t) => M.copy(o
 const board = new THREE.Matrix4().makeTranslation(-1.38, 0, .3).multiply(new THREE.Matrix4().makeRotationY(.5)), boardBack = board.clone().invert(), C = new THREE.Matrix4();
 const chart = t => wave(t, .45, 1.05, 1.1) - .05 * Math.sin(t * 2.9);
 
+/* kinds that share a drawing with another kind: name of the kind -> the drawing. Two names, because the word under a sign belongs to its name */
+export const SAME = { saas: 'bulut', moliya: 'hisob', logistika: 'yuk', vazifa: 'royxat', ishyoli: 'jarayon', dublyaj: 'karnay', xatlar: 'xabar', avtomark: 'jarayon', bilim: 'baza', oqish: 'hujjat', ovoz: 'tolqin', bashorat: 'ustun', yaratish: 'kontent', ozserver: 'server', katta: 'qatlam', jonli: 'spido', taxmin: 'maqsad', risk: 'spido', moslik: 'audit', kuzatuv: 'monitorlar', konteyner: 'ombor', bazaish: 'baza', kochirish: 'almashuv' };
 export const MOTION = {
+  dastur: [4, 5, 6].map((k, i) => [[k], move(t => [0, 0, .3 * turnOf(t, i, 4, 4)])]),
+  uchd: [[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], spin(0, 0, t => .5 * Math.sin(t * .8))]],
+  harakat: [[[12], move(t => [0, .85 * Math.abs(Math.sin(t * 2)), 0])], ...[0, 1, 2, 3, 4].map(i => [[1 + i * 2, 2 + i * 2], move(t => [0, .1 * turnOf(t, i, 6, 3), 0])])],
+  oyin: [[[3], size(.92, .42, .3, t => 1 - .3 * turnOf(t, 0, 4, 3.2))], [[4], size(1.14, .2, .3, t => 1 - .3 * turnOf(t, 1, 4, 3.2))], [[5], size(.92, -.02, .3, t => 1 - .3 * turnOf(t, 2, 4, 3.2))], [[6], size(.7, .2, .3, t => 1 - .3 * turnOf(t, 3, 4, 3.2))], [[7], move(t => [.07 * Math.sin(t * 1.6), .07 * Math.cos(t * 1.6), 0])], [[8], move(t => [.07 * Math.sin(t * 1.3 + 2), .05 * Math.cos(t * 1.9), 0])]],
   // a thing that opens on its hinge, a thing that comes forward when its turn comes (turnOf), a thing that falls into its place (drop)
   miya: [[[14, 15], size(.12, 0, 0, beat)], [[11, 12, 13], (M, t) => around(M, -.1, .9, -.06, B.makeRotationY(.12 * Math.sin(t * .8)))]],
   veb: [[[0], spin(0, 0, t => t * .35)], [[2, 3], move(t => [0, .13 * Math.sin(t * 1.3), .06 * Math.sin(t * .9)])], [[4, 5], move(t => [0, -.13 * Math.sin(t * 1.3 + .5), 0])]],
@@ -47,7 +54,7 @@ export const MOTION = {
   mijoz: [[range(31, 35), move(t => { const k = soft(wave(t, 0, 1, .95)); return [-.5 + 1.14 * k, .1 * Math.sin(k * PI), .1]; })]],
   qatlam: [[[4, 10, 16], move(t => [0, .16 * turnOf(t, 0, 4, 3.6), 0])], [[5, 6, 11, 12, 17, 18], move(t => [0, .16 * turnOf(t, 1, 4, 3.6), 0])], ...[7, 13, 19].map((k, i) => [[k], grow(.41, t => wave(t, .4, 1.15, 1.3, i * 1.6))]), [[8, 9, 14, 15, 20, 21], move(t => [0, .16 * turnOf(t, 3, 4, 3.6), 0])]],
   ombor: [[[14, 19], move(t => [0, 0, -.34 + .85 * soft(wave(t, 0, 1, 1.1))])]],
-  dokon: [[[1], hinge(.41, .48, t => -1.15 * soft(wave(t, 0, 1, 1)))], [[4], turn(0, 1.45, t => .05 * Math.sin(t * 1.7))], [[6, 10, 14], move(t => [0, .045 * Math.sin(t * 2.4), 0])], [[8, 12, 16], move(t => [0, -.045 * Math.sin(t * 2.4), 0])]],
+  dokon: [[[1], hinge(.41, .48, t => -1.15 * soft(wave(t, 0, 1, 1)))], [[4], turn(0, 1.45, t => .05 * Math.sin(t * 1.7))], [[6, 10, 14], move(t => [0, .045 * Math.sin(t * 2.4), 0])], [[8, 12, 16], move(t => [0, -.045 * Math.sin(t * 2.4), 0])], ...[[18, 19], [20, 21], [22], [23, 24], [25, 26], [27, 28]].map((L, i) => [L, goods(i)])],   // the goods come out into the window one by one
   yuk: [[[0, 1, 2], move(t => [0, .035 * Math.sin(t * 5.2), 0])], [[10], move(t => [0, .2 * Math.abs(Math.sin(t * 1.9)), 0])], ...[11, 12, 13].map((k, i) => [[k], move(t => [.3 - .6 * frac(t * .9 + i * .33), 0, 0])])],
   savat: [7, 8, 9].map((k, i) => [[k], move(t => [0, drop(t, i * .09, 1), 0])]),
   tolov: [[[8, 10], spin(1.15, .5, t => .9 * Math.sin(t * 1.4))], [[9], move(t => [0, .22 * Math.abs(Math.sin(t * 1.9)), 0])]],
@@ -136,6 +143,6 @@ export const GROUPS = 12;
 
 /* the groups of a drawing with n parts: which group each part is in (0 = stands still) and how the groups move */
 export function motionOf(id, n) {
-  const list = id === 'oqim' ? bars(n - 11, 11, -1.5) : MOTION[id]; if (!list) return null;
+  const list = id === 'oqim' ? bars(n - 11, 11, -1.5) : MOTION[SAME[id] || id]; if (!list) return null;
   const part = new Uint8Array(n); list.forEach(([L], g) => L.forEach(k => { part[k < 0 ? n + k : k] = g + 1; })); return { part, moves: list.map(a => a[1]) };
 }

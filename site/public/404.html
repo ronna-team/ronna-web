@@ -15,6 +15,9 @@
     .replace(/\/ronna-web\/(?:iplar-ronna-yangi\/)?aloqa\/?$/, BASE + 'contact/')
     .replace(/\/ronna-web\/iplar-ronna-yangi(?:\/.*)?$/, BASE);
   if (next !== path) location.replace(next + location.search + location.hash);
+  else if (window.RonnaLang && RonnaLang.now === 'uz') {   // GitHub Pages knows only this one page for lost addresses
+    var lang = (/\/ronna-web\/(ru|en)\//.exec(path) || [])[1] || RonnaLang.want; if (lang !== 'uz') location.replace(BASE + lang + '/404.html');
+  }
 })('/ronna-web/', location.pathname);
 </script>
 <link rel="icon" href="/ronna-web/app-icon.svg" type="image/svg+xml">
