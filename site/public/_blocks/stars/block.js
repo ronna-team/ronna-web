@@ -33,9 +33,10 @@
   function to(t, st) { t.st = st; t.t = 0; if (st === 'out' || st === 'hid') CH('och', t.el); if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
   /* ---- offers under the big Ronna: both halves leave as dust together, the next phrase gathers in their place (owner, 2026-12-26) ---- */
   var OF = null, oi = 0;
+  var VAQT = { out: .7, in: 1.3, show: 2.2 };   // seconds: leaves, gathers, stays to be read (owner, 2026-12-26: faster, just enough to read)
   function shares(S) { var n = 0, all = 0; S.forEach(function (t, j) { all += (OF ? OF[oi][j] : t.el.textContent).length; }); S.forEach(function (t, j) { t.f0 = n / all; n += (OF ? OF[oi][j] : t.el.textContent).length; t.f1 = n / all; }); }
   function offers() {
-    var S = T.filter(function (t) { return t.sm; }); if (!OF || !S.length || !S.every(function (t) { return t.st === 'show' && t.t > 3.4; })) return;
+    var S = T.filter(function (t) { return t.sm; }); if (!OF || !S.length || !S.every(function (t) { return t.st === 'show' && t.t > VAQT.show; })) return;
     oi = (oi + 1) % OF.length; S.forEach(function (t) { to(t, 'out'); }); shares(S);
   }
   function stepWord(t, dt, on) {
@@ -44,7 +45,7 @@
     if (!on) { if (t.st !== 'hid') { if (t.sm && OF) t.el.textContent = OF[oi][t.oj]; t.st = 'hid'; CH('och', t.el); t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
     if (t.st === 'show') { if (t.t > 13 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 5.6 : 7)) to(t, 'out'); return; }
-    var sh = t.sm && t.st === 'in' ? (window.RonnaBelgi || {}).sh || 0 : 0, D = t.st === 'in' ? [2.1, 2.6, 2.9, 2.5, 2.6][sh] : 1.35, u = t.t / D, red = t.cls === 'r';
+    var sh = t.sm && t.st === 'in' ? (window.RonnaBelgi || {}).sh || 0 : 0, D = t.sm && OF ? VAQT[t.st] : t.st === 'in' ? [2.1, 2.6, 2.9, 2.5, 2.6][sh] : 1.35, u = t.t / D, red = t.cls === 'r';
     if (t.st === 'in' && u > (sh ? .8 : .72) && t.el.classList.contains('yz-off')) { t.el.classList.remove('yz-off'); CH('yon', t.el); }
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else if (t.sm) { t.el.textContent = OF[oi][t.oj]; to(t, 'hid'); } else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = LQ ? 'source-over' : 'lighter'; var G = t.g, kk = t.yur ? .5 : 1; if (!G) return;
@@ -92,9 +93,9 @@
   /* ---- the red cursor after the motto: a terminal's blinking block, but of dust; it scatters when it goes out and gathers when it lights (owner, 2026-12-24) ---- */
   var KZ = Array.from({ length: 420 }, function () { return [Math.random(), Math.random(), Math.random() * TAU, Math.random(), Math.random()]; }), kq = 0, kt = 0, ko = 0;
   function kursor(dt) {
-    var M = T.filter(function (t) { return t.sm; }), z = M[M.length - 1]; if (!z || RM) return; var o = +z.ln.style.opacity || 0, sh = (window.RonnaBelgi || {}).sh || 0, yoz = sh === 2 && z.st === 'in', bor = o > .3 && (z.st === 'show' || yoz || z.st === 'in' && z.t > 1.7);
-    ko += ((bor ? 1 : 0) - ko) * (1 - Math.exp(-dt * 7)); if (ko < .01) { kt = 0; return; } kt += dt; var on = yoz || kt % 1.1 < .62; kq += ((on ? 1 : 0) - kq) * (1 - Math.exp(-dt * (on ? 16 : 9)));
-    var s = stage.getBoundingClientRect(), w = z, u = 1; if (yoz) { var g = cl(z.t / 2.9 / .74); w = M.filter(function (t) { return g <= t.f1; })[0] || z; u = cl((g - w.f0) / (w.f1 - w.f0)); }
+    var M = T.filter(function (t) { return t.sm; }), z = M[M.length - 1]; if (!z || RM) return; var o = +z.ln.style.opacity || 0, sh = (window.RonnaBelgi || {}).sh || 0, yoz = sh === 2 && z.st === 'in', bor = o > .3 && (z.st === 'show' || yoz || z.st === 'in' && z.t > (OF ? VAQT.in * .8 : 1.7));
+    ko += ((bor ? 1 : 0) - ko) * (1 - Math.exp(-dt * 7)); if (ko < .01) { kt = 0; return; } kt += dt; var on = yoz || kt % .72 < .42; kq += ((on ? 1 : 0) - kq) * (1 - Math.exp(-dt * (on ? 24 : 15)));
+    var s = stage.getBoundingClientRect(), w = z, u = 1; if (yoz) { var g = cl(z.t / (OF ? VAQT.in : 2.9) / .74); w = M.filter(function (t) { return g <= t.f1; })[0] || z; u = cl((g - w.f0) / (w.f1 - w.f0)); }
     var q = w.el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(w.el).fontSize), cw = fs * .4, ch = fs * .86, X = q.left - s.left + q.width * u + fs * .16, Y = q.top - s.top + (q.height - ch) / 2 + fs * .02, A = ko * o; if (X + cw > W - 4) X = W - 4 - cw;
     x.globalCompositeOperation = LQ ? 'source-over' : 'lighter'; x.globalAlpha = 1; var gr = x.createRadialGradient(X + cw / 2, Y + ch / 2, 0, X + cw / 2, Y + ch / 2, ch * 1.25); gr.addColorStop(0, 'rgba(225,0,20,' + (LQ ? 0 : .5) * kq * A + ')'); gr.addColorStop(1, 'rgba(225,0,20,0)'); x.fillStyle = gr; x.fillRect(X - ch * 1.3, Y - ch, cw + ch * 2.6, ch * 3); x.fillStyle = 'rgba(225,0,20,' + (LQ ? 1 : .42) * kq * A + ')'; x.fillRect(X, Y, cw, ch);
     var n = Math.min(KZ.length, Math.round(cw * ch * .75)); for (var i = 0; i < n; i++) { var k = KZ[i], d = (1 - kq) * fs * (.12 + .5 * k[3]), r = .8 + k[4] * 1.1; x.globalAlpha = A * cl(kq * 1.25 - k[3] * .25) * (.6 + .4 * Math.sin(nowS * (2 + 4 * k[3]) + k[2])); if (x.globalAlpha < .01) continue; x.fillStyle = K(k[4] > .9 ? '#FFD9C4' : k[4] > .5 ? '#FF4A36' : '#FF1A28'); x.fillRect(X + k[0] * cw + Math.cos(k[2]) * d - r / 2, Y + k[1] * ch + Math.sin(k[2]) * d - r / 2, r, r); } x.globalAlpha = 1;
@@ -103,7 +104,7 @@
     stage = document.getElementById('stage') || document.querySelector('#story .stage'); if (!stage) return; var GAL = !document.getElementById('stage'), de = document.documentElement; pos = GAL ? (de.dataset.variant === 'a' ? POS.gala : POS.gal) : POS[de.dataset.shakl] || null; cv = document.createElement('canvas'); LQ = de.dataset.theme === 'light'; cv.id = 'yz-cv'; cv.setAttribute('aria-hidden', 'true'); stage.appendChild(cv); x = cv.getContext('2d'); spr = sprite();
     stage.querySelectorAll('.stg').forEach(function (st, i) { var h = st.querySelector('h1,h2'); if (!h) return; h.setAttribute('aria-label', [].map.call(h.querySelectorAll('.ln'), function (l) { return l.textContent; }).join(' ') || h.textContent); h.querySelectorAll('.ln').forEach(function (ln, j, all) { var em = ln.querySelector('em'); T.push(word(em || ln, em ? 'r' : ln.classList.contains('dim') ? 'd' : 'w', i === 0 && j === all.length - 1)); T[T.length - 1].ln = ln; }); });
     var S4 = document.documentElement.dataset.belgi === 'soz' ? T.filter(function (t) { return t.el.closest('.s4'); }) : []; S4.forEach(function (t, j) { t.sm = true; t.oj = j; }); if (S4.length === 2 && window.RonnaOffers) OF = window.RonnaOffers; shares(S4);
-    if (OF && RM) setInterval(function () { if (document.hidden) return; oi = (oi + 1) % OF.length; S4.forEach(function (t, j) { t.el.textContent = OF[oi][j]; }); }, 7000);   // less motion asked: the words just change
+    if (OF && RM) setInterval(function () { if (document.hidden) return; oi = (oi + 1) % OF.length; S4.forEach(function (t, j) { t.el.textContent = OF[oi][j]; }); }, 5000);   // less motion asked: the words just change
     if (GAL) {   // Galaktika: its own engine moves the headlines; here only the first line changes word by word and the stars are born
       var p0 = document.getElementById('p0'), h1 = p0.querySelector('h1'), p1 = document.getElementById('p1'), hl = p1 && p1.querySelector('.hl'), em; h1.setAttribute('aria-label', h1.textContent); h1.innerHTML = '<span style="display:block">' + BOSH + '</span><em style="display:block;white-space:nowrap">' + ROT[0] + '</em>'; em = h1.querySelector('em'); T.push(word(em, 'r', true)); T[0].ln = p0;
       var num = function (e) { return e.style.opacity === '' ? 1 : +e.style.opacity; }; gate = function (k) { return k ? !!hl && p1.style.opacity !== '' && num(p1) * num(hl) > .4 : num(p0) > .5; };
