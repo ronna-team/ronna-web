@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/engine-DmtYmh9B.js","assets/three.module-j0Xygcxp.js","assets/preload-helper-C87s-9hO.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/engine-k94Tjds4.js","assets/three.module-j0Xygcxp.js","assets/preload-helper-C87s-9hO.js"])))=>i.map(i=>d[i]);
 import{t as e}from"./preload-helper-C87s-9hO.js";var t=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports);(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n)}})();var n=`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ronna-logo" viewBox="0 0 480 120"><rect x="0" y="0" width="12" height="120" fill="#E10014"/><g fill="currentColor"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" stroke="currentColor" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></symbol>
 </svg>
@@ -84,7 +84,7 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
   var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
 })();
 `},{code:`window.RonnaBelgi = { o: 6, sh: 1 };
-`},{src:`./_blocks/stars/block.js?v=2b016d57`},{src:`./_blocks/pages/scene-steps.js?v=8932292b`},{load:()=>e(()=>import(`./engine-DmtYmh9B.js`),__vite__mapDeps([0,1,2]))},{code:`(() => {
+`},{src:`./_blocks/stars/block.js?v=2b016d57`},{src:`./_blocks/pages/scene-steps.js?v=8932292b`},{load:()=>e(()=>import(`./engine-k94Tjds4.js`),__vite__mapDeps([0,1,2]))},{code:`(() => {
   const nav = document.getElementById('nav'), story = document.getElementById('story'), solid = () => nav.classList.toggle('solid', story.getBoundingClientRect().bottom < 20);
   addEventListener('scroll', solid, { passive: true }); document.addEventListener('ronna:theme', solid);
   const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) { RonnaChang.qur(document.getElementById('body')); } solid(); };
