@@ -49,14 +49,15 @@ Error generating stack: `+e.message+`
 (function () {
   var C = window.RonnaCopy; if (!C) return;
 C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'minot, biznes tizimlari, integratsiya, sun'iy intellekt, kiberxavfsizlik va DevOps. Maslahatdan qo'llab-quvvatlashgacha."; C.slogan = "Kelajak siz o'ylagandan yaqin.";   /* the motto: one place, change it here */
-  /* what stands under the big Ronna and changes every few seconds (owner, 2026-12-26). One place, change it here. A phone shows a phrase in two lines: keep each half under 23 letters */
-  C.offers = ["G'oya sizdan, dastur bizdan.", "Daftar va Excel'dan charchadingizmi?", "Siz uxlaysiz, savdo davom etadi.", "Takroriy ishni dasturga topshiring.", "Do'koningiz mijozning telefonida.", "Omborda nima qolganini bir qarashda biling.", "Mijoz savoliga AI darhol javob beradi.", "Biznesingizga qanday dastur kerak?"];
+  /* what stands under the big Ronna and changes every few seconds (picked by the owner, 2026-12-26). One place, change it here. "|" is where a phone breaks the line: keep each half under 28 letters */
+  C.offers = ["Biznesingizni yangi|bosqichga olib chiqing.", "Qo'l mehnatini kamaytiring,|samarani oshiring.", "Biznesingizni|avtomatlashtiring.", "Loyihangizni ishonchli|jamoada amalga oshiring.", "Biznesingizga mos|dasturiy yechim yarating.", "G'oyangizni tayyor|mahsulotga aylantiring."];
   var WORD = document.documentElement.dataset.opening === 'word';
   C.hero = [{ h: "Biznes uchun IT yechimlar.", s: "Ronna dasturiy mahsulotlarni loyihalaydi, ishlab chiqadi va qo'llab-quvvatlaydi." }, { h: "Biznesingizni o'rganamiz.", s: "Jarayonlar va yo'qotishlarni tahlil qilib, texnik topshiriq tayyorlaymiz." }, { h: "Yechimni yaratamiz.", s: "Mobil ilova, web-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." }, { h: WORD ? C.offers[0] : C.slogan, s: '', cta: true }];
   var E = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var AR = ' <span class="rn-ar">→</span>';
   // two lines, broken near the middle; the second line carries Signal's accent
   function halves(h) {
+    if (String(h).indexOf('|') > 0) return h.split('|');
     var w = String(h).split(' '), best = 1, half = h.length / 2; if (w.length < 2) return [h, ''];
     for (var i = 2; i < w.length; i++) if (Math.abs(w.slice(0, i).join(' ').length - half) < Math.abs(w.slice(0, best).join(' ').length - half)) best = i;
     return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
@@ -83,7 +84,7 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
   var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
 })();
 `},{code:`window.RonnaBelgi = { o: 6, sh: 1 };
-`},{src:`./_blocks/stars/block.js?v=de7afca4`},{src:`./_blocks/pages/scene-steps.js?v=8932292b`},{load:()=>e(()=>import(`./engine-CCosVXSu.js`),__vite__mapDeps([0,1,2]))},{code:`(() => {
+`},{src:`./_blocks/stars/block.js?v=2b016d57`},{src:`./_blocks/pages/scene-steps.js?v=8932292b`},{load:()=>e(()=>import(`./engine-CCosVXSu.js`),__vite__mapDeps([0,1,2]))},{code:`(() => {
   const nav = document.getElementById('nav'), story = document.getElementById('story'), solid = () => nav.classList.toggle('solid', story.getBoundingClientRect().bottom < 20);
   addEventListener('scroll', solid, { passive: true }); document.addEventListener('ronna:theme', solid);
   const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) { RonnaChang.qur(document.getElementById('body')); } solid(); };
