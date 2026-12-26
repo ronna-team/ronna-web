@@ -262,7 +262,6 @@ form.tez .rn-toast{max-width:none}
   .steps5{grid-template-columns:1fr 1fr 1fr}
   .why{grid-template-columns:1fr 1fr}
   .lead{grid-template-columns:1fr}
-  .rn-nav__links{display:none!important}
   .card.hide-m{display:none}
 }
 @media (max-width:700px){
@@ -365,3 +364,5 @@ html[data-opening=word] .s4 h2 .ln{white-space:nowrap}
 @media (orientation:landscape) and (max-height:500px){html[data-opening=word] .s4 h2{font-size:clamp(20px,3.2vw,30px)}}
 /* the menu words start right after the logo (owner, 2026-12-26) */
 .nav .rn-nav__links{margin-right:auto;margin-left:18px}
+/* the menu words give way to the Menyu button at one and the same width (service-rooms: 900px); between 900 and 1100 there was neither (owner, 2026-12-26) */
+@media (max-width:900px){.rn-nav__links{display:none!important}}
