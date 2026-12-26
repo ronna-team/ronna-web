@@ -357,11 +357,11 @@ form.tez .sw{font-size:16px}
 html[data-opening=word] #story{height:100vh;height:100svh}html[data-opening=word] :is(.s1,.s2,.s3){display:none}
 /* the offers under Ronna: the longest half fits a phone in one line */
 html[data-opening=word] .s4 h2 .ln{white-space:nowrap}
-@media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4 h2{font-size:clamp(22px,7.3vw,42px)}}
+@media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4 h2{font-size:clamp(22px,7.3vw,68px)}}
 @media (orientation:landscape) and (min-width:701px){html[data-opening=word] .s4 h2 .ln+.ln{margin-left:.14em}}
 /* Ronna and the words under it are one sentence, so they stand close; the buttons keep their place (owner's wording, 2026-12-26) */
-@media (orientation:landscape) and (min-width:701px) and (min-height:501px){html[data-opening=word] .s4{bottom:auto;top:63vh}}
-@media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4{top:44svh;display:flex;flex-direction:column}html[data-opening=word] .s4 .cta{margin-top:auto}}
+@media (orientation:landscape) and (min-width:701px) and (min-height:501px){html[data-opening=word] .s4{bottom:auto;top:calc(var(--word-bottom,55vh) + 7.5vh)}}
+@media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4{top:calc(var(--word-bottom,40svh) + max(20px,3svh));display:flex;flex-direction:column}html[data-opening=word] .s4 .cta{margin-top:auto}}
 @media (orientation:landscape) and (max-height:500px){html[data-opening=word] .s4 h2{font-size:clamp(20px,3.2vw,30px)}}
 /* the menu words start right after the logo (owner, 2026-12-26) */
 .nav .rn-nav__links{margin-right:auto;margin-left:18px}
