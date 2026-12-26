@@ -9,7 +9,7 @@
 /* earlier addresses open the same page at its new place */
 (function (BASE, path) {
   window.RONNA_ASOS = BASE;
-  var renamed = { veb: 'web', uy: 'home-design', konsalting: 'consulting', integratsiya: 'integration', himoya: 'security', yordam: 'support' };
+  var renamed = { veb: 'web', uy: 'home-design', konsalting: 'consulting', mutaxassis: 'specialists', integratsiya: 'integration', himoya: 'security', yordam: 'support' };
   var next = path
     .replace(/\/ronna-web\/(?:iplar-ronna-yangi\/)?(?:yangi-)?xizmat\/([\w-]+)\/?$/, function (all, id) { return BASE + 'services/' + (renamed[id] || id) + '/'; })
     .replace(/\/ronna-web\/(?:iplar-ronna-yangi\/)?aloqa\/?$/, BASE + 'contact/')
