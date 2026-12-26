@@ -54,6 +54,9 @@ function buildAtlas(){
 const LOGO_SAMPLES = 256;
 // <html data-belgi="soz">: the threads draw the whole word with Galaktika's moon-rim "o" instead of the R (owner, 2026-12-23)
 const NUR = document.documentElement.hasAttribute('data-nur');   // the finished word keeps its glow and breathes softly (owner, 2026-12-24)
+/* the pointer over the big Ronna (owner, 2026-12-26: "let every piece move, like the old Signal strands"): the grains part around it, are drawn along behind it and come back. The same piece for both looks */
+const TEG = { uMp: { value: new THREE.Vector2(99, 99) }, uMv: { value: new THREE.Vector2() }, uMa: { value: 0 } };
+const UMO = { value: new THREE.Vector2(99, 99) }, TEGU = 'uniform vec2 uMp, uMv; uniform float uMa; vec2 qoch(vec2 p, vec4 s, float t){ vec2 d = p - uMp; float l = length(d) + 1e-4, f = exp(-l*l*1.5)*uMa; return f*(d/l*(.34 + .5*s.w*s.w) + vec2(-d.y, d.x)/l*(.1 + .3*s.x)*sin(t*(.7 + .9*s.z) + s.y*6.3) + uMv*(.35 + 1.1*s.z)); }';
 const SOZ = document.documentElement.dataset.belgi === 'soz', MW = SOZ ? 480 : 104, MARK_S = SOZ ? 0.0215 : 0.042;   // mark is 104 x 120 units -> world units
 // The mark is rasterised into a mask. Grey/white ribbons become horizontal scanlines across the
 // bowl+leg (the fragment shader masks them to the shape); red ribbons become vertical lines that
@@ -90,6 +93,7 @@ function resample(pts, n){
 }
 
 const ribbonVS = /* glsl */`
+${TEGU}
 uniform float uTime, uP, uMouseAmt, uLogoRows;
 uniform vec3 uMouse;
 uniform sampler2D uLogo;
@@ -162,6 +166,7 @@ void main(){
   float f = exp(-dot(dm, dm)*0.38)*uMouseAmt*(1.0 - k3)*(1.0 - k1*(1.0 - k2));
   p.xy += normalize(dm + 1e-4)*f*0.75;
   p.z += f*0.6;
+  p.xy += k3*qoch(p.xy, vec4(aSeed.x, aSeed.y, .5, .6), uTime);
 
   vec3 view = normalize(cameraPosition - p);
   vec3 sideV = cross(view, tg);
@@ -259,7 +264,7 @@ base.instanceCount = N_RIBBONS;
 const ribbonMat = new THREE.ShaderMaterial({
   vertexShader: ribbonVS, fragmentShader: ribbonFS,
   uniforms: {
-    uTime:{value:0}, uP:{value:0}, uMouse:{value:new THREE.Vector3(99,99,0)}, uMouseAmt:{value:0},
+    ...TEG, uTime:{value:0}, uP:{value:0}, uMouse:{value:new THREE.Vector3(99,99,0)}, uMouseAmt:{value:0},
     uKind:{value:0}, uQol:{value:SOZ ? .2 : 1}, uLogo:{value:logoTex}, uMask:{value:MARK.tex}, uBox:{value:MARK.box}, uLogoRows:{value:N_RIBBONS}, uAtlas:{value:atlas},
     uIntensity:{value:0}, uZone:{value:new THREE.Vector4(0,0,1,1)}, uZk:{value:0}, uWhite:{value:new THREE.Color(0xF2F1EE)}, uGrey:{value:new THREE.Color(0x8a8986)}, uRed:{value:new THREE.Color(0xE10014)},
   },
@@ -321,20 +326,20 @@ if (SOZ) {
   while (n < N) { const x = rnd()*MW, y = rnd()*120, al = markMask.al(x, y); if (rnd() > al) continue; const far1 = rnd() < .07 ? 5.5 : .55, red = x < 13 ? 1 : 0, X = x + gs()*far1*(red ? .6 : 1), Y = y + gs()*far1;
     P.set([(X - MW/2)*MARK_S, -(Y - 60)*MARK_S, (rnd() - .5)*.12], n*3); Sd.set([rnd(), rnd(), rnd(), rnd()], n*4); F.set([red, x > 122 && x < 214 ? 1 : 0], n*2); n++; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('s', new THREE.BufferAttribute(Sd, 4)); g.setAttribute('f', new THREE.BufferAttribute(F, 2));
-  dona = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 1 }, uKind: { value: 0 } },
-    vertexShader: `uniform float uP, uTime, uPx, uKind; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
+  dona = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { ...TEG, uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 1 }, uKind: { value: 0 } },
+    vertexShader: TEGU + `uniform float uP, uTime, uPx, uKind; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
     void main(){ float q = smoothstep(.675 + s.x*.05, .785 + s.x*.05, uP), c = floor(s.y*4.), h = fract(s.y*4.), e = 1. - q;
       vec3 a = vec3(mix(-15., 15., s.z), (1.5 - c)*1.45 + .33 + sin(s.z*6. + c*1.3 + uTime*.45)*.2 + (h - .5)*.8, -2.), p = mix(a, position, q);
       p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
-      p.xy += q*.007*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
+      p.xy += q*.007*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.)); p.xy += q*qoch(p.xy, s, uTime);
       vec4 mv = viewMatrix*vec4(p, 1.); gl_Position = projectionMatrix*mv; float big = pow(s.w, 9.);
       gl_PointSize = (1.05 + .75*s.z + 2.3*big)*uPx;
       float tw = .62 + .38*sin(uTime*(1.2 + 3.*s.x) + s.y*60.), oq = .72 + .28*sin(position.x*1.15 - uTime*1.1 + sin(position.y*2.4 + uTime*.6)*1.2);   // light runs through the grains, like the stream
       vC = f.x > .5 ? mix(vec3(1., .0, .03), vec3(1., .2, .14), step(.9, s.z)) : s.x > .84 ? vec3(1., .2, .16) : s.x > .45 ? vec3(1., .93, .89) : vec3(.72, .62, .6);
       vA = (.16 + .84*s.w*s.w*s.w + 2.6*big)*tw*oq*smoothstep(0., .35, q)*(1. - f.y*step(.5, uKind))*(f.x > .5 ? 1.1 + 1.3*pow(.5 + .5*sin(position.y*2.1 - uTime*1.9), 6.) : 1.); }`,
     fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vC*vA*uI*smoothstep(.5, .12, d), 1.); }` })); dona.frustumCulled = false; dona.renderOrder = 2; scene.add(dona);
-  jism = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, o: { value: 0 }, kind: { value: 0 }, px: { value: .02 }, oq: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = (uv - .5)*7.; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
-    fragmentShader: `varying vec2 v; uniform float t, o, kind, px, oq;
+  jism = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uMa: TEG.uMa, uMo: UMO, t: { value: 0 }, o: { value: 0 }, kind: { value: 0 }, px: { value: .02 }, oq: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = (uv - .5)*7.; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+    fragmentShader: `varying vec2 v; uniform float t, o, kind, px, oq; uniform vec2 uMo; uniform float uMa; vec2 lin(vec2 v){ vec2 d = v - uMo; return v - d*.62*uMa*exp(-dot(d, d)*1.3); }
     float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
     float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
     float fb(vec2 p){ float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k*ns(p); p = p*2.07 + 7.3; k *= .5; } return a; }
@@ -344,7 +349,7 @@ if (SOZ) {
     float yulduz(vec2 d, float L){ float r = length(d); return exp(-r*9.)*1.6 + (exp(-abs(d.y)*46.)*exp(-abs(d.x)*L) + exp(-abs(d.x)*46.)*exp(-abs(d.y)*L*1.5))*.9; }
     const vec3 OQ = vec3(1., .95, .9), QZ = vec3(1., .07, .06), OL = vec3(1., .42, .2);
     void main(){
-      vec2 p = v; float r = length(p), a = atan(p.y, p.x), D = .34 + 1.05*chang(p); vec3 c = vec3(0.);
+      vec2 p = lin(v); float r = length(p), a = atan(p.y, p.x), D = .34 + 1.05*chang(p); vec3 c = vec3(0.);
       if (kind < 1.5) {   // eclipse: a black disc, the corona all round, one diamond of light
         vec2 yn = p/max(r, .001); float nur = fb(yn*2.6 + vec2(9., t*.1)) + .45*pow(ns(yn*7. + t*.12), 3.), x = r - .82; float K = smoothstep(0., .02, x);
         c = OQ*g2(x - .03, .035)*2.4 + K*(mix(OQ, QZ, smoothstep(0., .5, x))*exp(-x*(6.6 - 3.6*nur))*(.25 + 1.5*nur)) + QZ*K*exp(-x*2.6)*.16; c *= D;
@@ -373,12 +378,12 @@ if (SOZ) {
       c = mix(c, min(c, vec3(1.1))*vec3(1., .2, .06), oq); gl_FragColor = vec4(c*o*(1. - smoothstep(2.6, 3.4, r)), 1.); }` }));
   jism.position.set((168 - MW/2)*MARK_S, -(78 - 60)*MARK_S, 0); jism.scale.setScalar(7*42*MARK_S); jism.renderOrder = 3; jism.visible = false; scene.add(jism);
   /* the same planet for the light look (owner, 2026-12-26: "the o is smeared with red"): a ball of black dust, the sun coming up behind it. Drawn over the finished picture, because the ink pass can only make things darker */
-  kun = new THREE.Mesh(jism.geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, premultipliedAlpha: true, uniforms: { t: { value: 0 }, o: { value: 0 }, px: { value: .02 } }, vertexShader: jism.material.vertexShader,
-    fragmentShader: `varying vec2 v; uniform float t, o, px;
+  kun = new THREE.Mesh(jism.geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, premultipliedAlpha: true, uniforms: { uMa: TEG.uMa, uMo: UMO, t: { value: 0 }, o: { value: 0 }, px: { value: .02 } }, vertexShader: jism.material.vertexShader,
+    fragmentShader: `varying vec2 v; uniform float t, o, px; uniform vec2 uMo; uniform float uMa; vec2 lin(vec2 v){ vec2 d = v - uMo; return v - d*.62*uMa*exp(-dot(d, d)*1.3); }
     float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
     float dona(vec2 p, float zich){ float bo = 1.; for (int k = 0; k < 5; k++) { float f = float(k), cs = max(px*1.7, .0105)*(1. + .16*f), b = .6 + f*1.13; vec2 q = mat2(cos(b), sin(b), -sin(b), cos(b))*p/cs + f*7.3, id = floor(q); float n = h(id + f*17.1); vec2 c = fract(q) - .5 - (vec2(h(id + 3.7), h(id + 9.1)) - .5)*.6; bo *= 1. - step(n, zich)*(1. - smoothstep(.3, .56, length(c))); } return 1. - bo; }
     void ust(inout vec4 c, vec3 rang, float a){ a = clamp(a, 0., 1.); c = vec4(rang*a + c.rgb*(1. - a), a + c.a*(1. - a)); }
-    void main(){ vec2 p = v, S = vec2(cos(2.3), sin(2.3)); float R0 = .86, r = length(p), x = r - R0, w = dot(p/max(r, .001), S), k = smoothstep(-.75, .45, sin(t*.7)), kn = mix(.62, 1., k);
+    void main(){ vec2 p = lin(v), S = vec2(cos(2.3), sin(2.3)); float R0 = .86, r = length(p), x = r - R0, w = dot(p/max(r, .001), S), k = smoothstep(-.75, .45, sin(t*.7)), kn = mix(.62, 1., k);
       vec2 d = p - S*(R0 + mix(-.16, .03, k)); float l = length(d), yon = pow(max(0., .5 + .5*w), 4.), tash = smoothstep(-.012, .012, x); vec4 c = vec4(0.);
       vec3 QZ = vec3(.88, .0, .08), OL = vec3(1., .36, .1), SR = vec3(1., .72, .3);
       float nur = exp(-max(0., l - .12)*3.7)*kn; vec3 rg = mix(QZ, OL, smoothstep(.34, .8, nur)); 
@@ -396,12 +401,12 @@ if (SOZ) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('s', new THREE.Float32BufferAttribute(sd, 4)); g.setAttribute('f', new THREE.Float32BufferAttribute(fl, 2)); return g; };
   // one standard word for every screen: the same grains, their size tied to the size of the word, so it only scales, like a picture (owner, 2026-12-26)
   {
-    harf = new THREE.Points(harfDon(HARF_Q), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 0 }, uOr: { value: 0 }, uCh: { value: new THREE.Vector2((6.5 - MW / 2) * MARK_S, 6.5 * MARK_S) } },
-      vertexShader: `uniform float uP, uTime, uPx, uOr; uniform vec2 uCh; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
+    harf = new THREE.Points(harfDon(HARF_Q), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { ...TEG, uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 0 }, uOr: { value: 0 }, uCh: { value: new THREE.Vector2((6.5 - MW / 2) * MARK_S, 6.5 * MARK_S) } },
+      vertexShader: TEGU + `uniform float uP, uTime, uPx, uOr; uniform vec2 uCh; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
       void main(){ float q = smoothstep(.675 + s.x*.05, .785 + s.x*.05, uP), c = floor(s.y*4.), h = fract(s.y*4.), e = 1. - q;
         vec3 a = vec3(mix(-15., 15., s.z), (1.5 - c)*1.45 + .33 + sin(s.z*6. + c*1.3 + uTime*.45)*.2 + (h - .5)*.8, -2.), p = mix(a, position, q);
         p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
-        p.xy += q*.005*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
+        p.xy += q*.005*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.)); p.xy += q*qoch(p.xy, s, uTime);
         gl_Position = projectionMatrix*viewMatrix*vec4(p, 1.); gl_PointSize = max(1.3, (2.2 + .5*s.z)*uOr);
         float ch = abs(position.x - uCh.x)/uCh.y, nf = .5 + .5*sin(uTime*(1.4 + 3.*s.x) + s.y*60.), ol = .5 + .5*sin(position.y*1.7 - uTime*1.5 + s.z*.9), qizg = (1. - smoothstep(.1, .95, ch + .35*(s.w - .5)))*(.62 + .38*ol);   // the red bar burns as in the dark look: an ember core, pure red at the sides (owner, 2026-12-26); the black letters are left as they were
         vC = f.x > .5 ? mix(vec3(.96, .0, .05), mix(vec3(1., .3, .16), vec3(1., .74, .6), nf*nf), qizg) : s.w > .95 ? vec3(.88, .0, .08) : vec3(.012, .012, .016);
@@ -448,6 +453,14 @@ let born = 0; const wordAt = dt => { born += dt; const u = cl(born / 2.1); retur
 let at = 0, last = 0, time = 0, dustT = 0, inten = 0, vis = true, mA = 0, n = 0, slow = 0; const mN = new THREE.Vector2(), mS = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 2), hit = new THREE.Vector3(), v = new THREE.Vector3();
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { mN.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); mA = 1; }, { passive: true });
 new IntersectionObserver(([e]) => { vis = e.isIntersecting; last = 0; }).observe(story);
+const yer = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), mT = new THREE.Vector2(), nq = new THREE.Vector3(); let ust = false;
+if (matchMedia('(hover:hover)').matches && !RM) { addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = cv.getBoundingClientRect(); mT.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ust = true; }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { ust = false; }); addEventListener('blur', () => { ust = false; }); }
+function tegish(dt) {   // where the pointer is on the word, and how fast it goes
+  const m = TEG.uMp.value, w = TEG.uMv.value; let on = 0; ray.setFromCamera(mT, camera);
+  if (ust && SOZ && born > 2 && ray.ray.intersectPlane(yer, nq) && Math.abs(nq.y) < 2.1 && Math.abs(nq.x) < MW * MARK_S / 2 + .9) { on = 1; if (TEG.uMa.value < .02) m.set(nq.x, nq.y); const k = 1 - Math.exp(-dt * 13), x = (nq.x - m.x) * k, y = (nq.y - m.y) * k; m.x += x; m.y += y; const e = 1 - Math.exp(-dt * 7), c = q => Math.max(-.7, Math.min(.7, q)); w.x += (c(x / dt * .09) - w.x) * e; w.y += (c(y / dt * .09) - w.y) * e; } else w.multiplyScalar(Math.exp(-dt * 5));
+  TEG.uMa.value += (on - TEG.uMa.value) * (1 - Math.exp(-dt * (on ? 7 : 2.6)));   // back to its place more slowly than it parted
+  if (jism) UMO.value.set((m.x - jism.position.x) / (42 * MARK_S), (m.y - jism.position.y) / (42 * MARK_S));
+}
 function frame(now) {
   requestAnimationFrame(frame); if (!vis || document.hidden || last && now - last < 9.6) return; const raw = last ? (now - last) / 1000 : 1 / 60, dt = Math.min(.05, raw); last = now; if (!RM) time += dt;
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); if (WORD && pin === null) at = RM ? .9 : wordAt(dt); else at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
@@ -461,7 +474,7 @@ function frame(now) {
   if (harf && p > .7) { const y0 = (v.set(0, -60 * MARK_S, 0).project(camera).y), y1 = v.set(0, 60 * MARK_S, 0).project(camera).y, sb = (.5 - y0 * .5) * H_; harf.material.uniforms.uOr.value = (y1 - y0) * .5 * H_ / 120 * harf.userData.q * DPR * q01; dona.material.uniforms.uPx.value = Math.max(dona.material.uniforms.uPx.value, harf.material.uniforms.uOr.value * (MOBILE ? 2.8 : 1.85));   // uOr: the step between the grains in pixels
     if (p > .85 && Math.abs(sb - wordB) > 8) { wordB = sb; story.style.setProperty('--word-bottom', Math.round(sb) + 'px'); } }   // where the word really ends: the text stands under it on every screen
   if (jism && p > .7) { v.copy(jism.position).project(camera); BELGI.x = (v.x * .5 + .5) * W_; BELGI.y = (-v.y * .5 + .5) * H_; jism.material.uniforms.px.value = 7 * 42 * MARK_S / Math.max(1, Math.abs(v.set(jism.position.x + 3.5 * 42 * MARK_S, jism.position.y, 0).project(camera).x * .5 * W_ + .5 * W_ - BELGI.x) * 2 * DPR * q01) / (42 * MARK_S); }
-  ray.setFromCamera(mS, camera); if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); U.uMouseAmt.value += ((mA && !MOBILE ? 1 : 0) - U.uMouseAmt.value) * (1 - Math.exp(-dt * 3));
+  tegish(dt); ray.setFromCamera(mS, camera); if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); U.uMouseAmt.value += ((mA && !MOBILE ? 1 : 0) - U.uMouseAmt.value) * (1 - Math.exp(-dt * 3));
   LB.forEach((e, i) => { const o = band(p, .52 + i * .012, .56 + i * .012, .635, .665); e.style.opacity = o.toFixed(3); if (o > .003) { const x = MOBILE ? -4.5 : -3.4 + i * 1.5; v.set(x, (1.5 - i) * 1.45 + .33 + Math.sin(x * .2 + i * 1.3 + time * .45) * .2 + .48, -2).project(camera); e.style.transform = `translate(${Math.max(MOBILE ? 40 : 60, (v.x * .5 + .5) * W_).toFixed(1)}px,${((-v.y * .5 + .5) * H_ + (1 - o) * 14).toFixed(1)}px) translateY(-60%)`; } });
   { const u = rang.uniforms.uOq, q = +yorug(); u.value = RM || Math.abs(q - u.value) < .01 ? q : u.value + (q - u.value) * (1 - Math.exp(-dt * 9)); }
   bloom.strength *= 1 - .93 * rang.uniforms.uOq.value; if (jism) jism.material.uniforms.oq.value = rang.uniforms.uOq.value;   // no smoke round the ink; the sun is red there

@@ -38,5 +38,5 @@
 .oy svg.oi .q{animation:oy-yon 5.6s ease-in-out infinite}.oy li:nth-child(2) .q{animation-delay:.5s}.oy li:nth-child(3) .q{animation-delay:1s}.oy li:nth-child(4) .q{animation-delay:1.5s}.oy li:nth-child(5) .q{animation-delay:2s}@keyframes oy-yon{0%,24%,100%{opacity:.75;filter:none}10%{opacity:1;filter:drop-shadow(0 0 5px #FF3A3E) drop-shadow(0 0 2px #FF3A3E)}}
 @media (max-width:560px){.oy .oy-t{min-height:430px;padding:56px 20px 130px;gap:26px}.oy .oy-t::after{height:110px;background:radial-gradient(130% 90px at 50% 100%,var(--yer) 98%,#FFD9BE 99%,#FF3A36 100%,rgba(255,40,40,.5) 102%,rgba(225,0,20,.16) 108%,transparent 118%)}.oy .oy-t .rn-btn,.oy .oy-t .tu-b{width:auto}}
 @media (prefers-reduced-motion:reduce){.oy .oy-t::before,.oy svg.oi .q{animation:none}}
-/* on paper the cursor is a solid red block with a clean edge */
-html[data-theme=light] :is(.vr-i h3,.oy .oy-t h2):not(.chg-y)::after{background:linear-gradient(#E10014,#E10014) center/40% 64% no-repeat}
+/* on paper the cursor is the same as under the big Ronna: pure red with a few darker grains */
+html[data-theme=light] :is(.vr-i h3,.oy .oy-t h2):not(.chg-y)::after{background-image:var(--kursor-light)}
