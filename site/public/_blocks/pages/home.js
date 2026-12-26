@@ -18,7 +18,7 @@
     try { sessionStorage.setItem('ronna-uy', location.pathname + location.search); } catch (e) {}   // service pages come back to this home
     var products = window.RonnaProducts && RonnaProducts.section(Y.ok), form = document.getElementById('aloqa');
     if (products && form) { form.before(products); if (window.RonnaChang) RonnaChang.yig(products.querySelector('h2')); }
-    var H = [['#xizmatlar', 'Xizmatlar']].concat(products ? [['#' + RonnaProducts.id, RonnaProducts.name]] : [], [[Y.aloqaYol ? Y.aloqaYol() : '#aloqa', 'Aloqa']]).map(function (a) { return '<a href="' + a[0] + '">' + a[1] + '</a>'; }).join('');
+    var H = [['#xizmatlar', 'Xizmatlar']].concat(products ? [['#' + RonnaProducts.id, RonnaProducts.name]] : [], [[Y.kompaniyaYol ? Y.kompaniyaYol() : 'company/', 'Kompaniya'], [Y.aloqaYol ? Y.aloqaYol() : '#aloqa', 'Aloqa']]).map(function (a) { return '<a href="' + a[0] + '">' + a[1] + '</a>'; }).join('');
     [].forEach.call(document.querySelectorAll('#nav .rn-nav__links,#hdr .rn-nav__links,#hdr nav:not(.rn-nav),#xo-mn'), function (n) { n.innerHTML = H; });
     var n = 0; (function pas() { [].forEach.call(document.querySelectorAll('.rb-foot p, footer p'), function (q) { if (/^Ronna: dasturiy/.test(q.textContent)) q.textContent = q.textContent.replace(/^Ronna:.*?kompaniya\./, "Ronna: to'liq siklli IT kompaniya."); }); var ey = document.querySelector('footer.rb-foot'); if (ey && Y.oyoq && document.documentElement.hasAttribute('data-xiz')) Y.oyoq(ey); var f = document.querySelector('.rb-foot__nav'); if (f) f.innerHTML = H + map(Y.X, function (x) { return '<a href="' + Y.manzil(x.id) + '">' + x.nom + '</a>'; });
       Y.oklar(document); if (++n < 12) setTimeout(pas, 250); })();
