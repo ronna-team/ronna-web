@@ -1,0 +1,11 @@
+/* Ronna block: pages/not-found. The page for a wrong address (owner, 2026-12-25): 404 in dust, its 0 is the sunrise of our O */
+body{margin:0;background:#060506}html[data-theme=light] body{background:#F2F1EE}
+.xt{min-height:100svh;display:flex;flex-direction:column;background:transparent;color:#F5F4F2;font-family:Manrope,sans-serif}html[data-theme=light] .xt{color:#0B0B0C}
+.xt main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 20px 40px}
+.xt-r{position:relative;width:min(860px,100%);height:clamp(190px,38svh,400px);touch-action:pan-y}.xt-r canvas.k{position:absolute;inset:0;width:100%;height:100%}
+.xt h1{margin:clamp(10px,3svh,30px) 0 0;font:700 clamp(34px,4.6vw,68px)/1.12 Manrope,sans-serif;letter-spacing:-.02em;text-wrap:balance}.xt main p{margin:14px 0 0;max-width:36ch;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#B9B6B2;text-wrap:balance}html[data-theme=light] .xt main p{color:#4d4c50}
+.xt-t{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.xt main{position:relative;overflow:hidden}.xt main>*{position:relative;z-index:1}.xt main>.oqm,.xt main>canvas{position:absolute;z-index:0}
+.xt main .yx-g{display:block;margin:14px 0 0!important}
+.xt .yo{display:inline-flex}.xt .yo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){.xt .tu-b:hover .yo svg{translate:4px 0}}
+@media (max-width:900px){.xt .tu-cta{display:none!important}}

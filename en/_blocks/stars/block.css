@@ -1,0 +1,40 @@
+/* Ronna block: stars. Words made of star dust, labels that are born as new stars, and the order form as a small constellation. */
+#yz-cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.yz-t{display:inline-block;white-space:nowrap;background:linear-gradient(100deg,var(--a) 0 42%,#fff 47%,var(--g,#FFC9A8) 50%,#fff 53%,var(--a) 58% 100%) 120% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;--a:currentColor;transition:opacity .8s ease;padding:.08em .04em .14em 0;margin:-.08em 0 -.14em}
+.yz-t.yz-w{--a:#F7F6F3}.yz-t.yz-r{--a:#FF2A2F;--g:#FFE3C8}.yz-t.yz-d{--a:#B9B6B0}.yz-t.yz-go{animation:yz-gl 4.6s cubic-bezier(.45,.05,.4,1) .5s 1 both}
+@keyframes yz-gl{from{background-position:120% 0}to{background-position:-20% 0}}
+.yz-t.yz-off{opacity:0}
+.yz-l{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;font-weight:700;font-size:clamp(18px,1.85vw,34px);letter-spacing:-.025em;color:#FFF4EC;opacity:0;text-shadow:0 0 18px rgba(255,90,50,.75),0 0 4px rgba(5,5,6,.9),0 0 26px rgba(5,5,6,.9)}
+.yz-l span{display:inline-block;opacity:0;filter:blur(9px);transform:scale(1.7);transition:opacity .5s,filter .55s,transform .55s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*26ms)}.yz-l.on span{opacity:1;filter:none;transform:none}
+@media (max-width:700px){.yz-l{font-size:17px}}
+/* ---------- order form ---------- */
+#aloqa.yz-f{position:relative;isolation:isolate;overflow:hidden;background:#060507;color:#F2F1EE;--ink:#F2F1EE;--ink-muted:#B5B2AD;--line:rgba(242,241,238,.16);padding-block:clamp(90px,14vh,170px)}
+.yz-f>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.yz-f .rb-contact{align-items:center;grid-template-columns:minmax(0,.92fr) minmax(0,1fr)}
+.yz-f .rb-methods{gap:0;max-width:520px}.yz-f .rb-methods a,.yz-f .rb-methods div{position:relative;background:none;border:0;border-bottom:1px solid rgba(242,241,238,.16);border-radius:0;padding:20px 2px;overflow:hidden}
+.yz-f .rb-methods a::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,transparent,#FF7A4A 40%,#fff 50%,#FF7A4A 60%,transparent);transform:translateX(-101%)}.yz-f .rb-methods a:hover::after{transform:translateX(101%);transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.yz-f .rb-methods .k{font-size:16px;color:#B5B2AD}.yz-f .rb-methods .v{font-size:clamp(20px,1.6vw,26px);letter-spacing:-.02em}
+.yz-f .rb-form{position:relative;gap:26px;padding:clamp(24px,3vw,46px);border:0;border-radius:28px;background:rgba(14,11,13,.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 60px 140px -50px rgba(225,0,20,.55)}
+@property --yb{syntax:"<angle>";initial-value:0deg;inherits:false}
+.yz-f .rb-form::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--yb),rgba(242,241,238,.13) 0 60%,#E10014 76%,#FF8A54 88%,#fff 95%,rgba(242,241,238,.13) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:yz-r 7s linear infinite;pointer-events:none}
+@keyframes yz-r{to{--yb:360deg}}
+.yz-f .rn-field{position:relative;display:block}.yz-f .rn-input,.yz-f .rn-textarea{width:100%;background:none!important;border:0!important;border-bottom:1px solid rgba(242,241,238,.24)!important;border-radius:0!important;box-shadow:none!important;padding:26px 0 12px!important;font-size:19px!important;color:#fff!important;outline:none!important}
+.yz-f .rn-textarea{min-height:104px;resize:vertical}.yz-f .rn-input::placeholder,.yz-f .rn-textarea::placeholder{color:#8F8B88;opacity:0;transition:opacity .25s}.yz-f .rn-field:focus-within ::placeholder{opacity:1}
+.yz-f label.rn-field>.rn-label{position:absolute;left:0;top:25px;font-size:19px!important;font-weight:500;color:#C9C6C1;pointer-events:none;transform-origin:0 0;transition:transform .28s cubic-bezier(.2,.8,.2,1),color .28s}.yz-f label.rn-field:is(:focus-within,.has)>.rn-label{transform:translateY(-24px) scale(.79);color:#FF9A78}
+.yz-f label.rn-field::after{content:"";position:absolute;left:0;right:0;top:var(--ly,62px);height:2px;background:linear-gradient(90deg,#E10014,#FF7A4A 70%,#fff);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(255,80,40,.8)}.yz-f label.rn-field:focus-within::after{transform:scaleX(1)}
+.yz-f .rb-tags{margin-top:14px;gap:10px}.yz-f .rb-form .rn-tag{background:none;border:1px solid rgba(242,241,238,.24);color:#EDEBE7;border-radius:99px;font-size:16px;padding:11px 17px;transition:border-color .25s,box-shadow .35s,background .25s}.yz-f .rb-form .rn-tag:hover{border-color:#FF8A64}
+.yz-f .rb-form .rn-tag[aria-pressed=true]{background:rgba(225,0,20,.24);border-color:#FF5A3C;color:#fff;box-shadow:0 0 26px -4px rgba(255,70,40,.85)}
+.yz-f .rb-send{position:relative;overflow:hidden;min-height:62px;font-size:19px}.yz-f .rb-send::before{content:"";position:absolute;top:-40%;bottom:-40%;width:34%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,226,205,.75),transparent);transform:rotate(18deg);animation:yz-b 4.6s cubic-bezier(.5,0,.2,1) infinite}@keyframes yz-b{0%,55%{left:-50%}100%{left:130%}}
+.yz-f .rn-toast{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,138,100,.5)}
+.yz-st{display:flex;align-items:center;gap:22px;margin-top:40px}.yz-st svg{width:104px;height:118px;overflow:visible;flex:none}.yz-st p{margin:0;font-size:17px;line-height:1.45;color:#C9C6C1;max-width:26ch}
+.yz-st line,.yz-st path{fill:none;stroke:rgba(242,241,238,.2);stroke-width:2;stroke-linecap:round;transition:stroke .6s,filter .6s}.yz-st .on{stroke:#fff;filter:drop-shadow(0 0 6px #FF6A3C)}.yz-st .rd.on{stroke:#FF2230;filter:drop-shadow(0 0 8px #FF2230)}
+.yz-st circle{fill:#6C6967;transition:fill .5s,r .5s cubic-bezier(.2,2,.4,1)}.yz-st circle.on{fill:#fff;r:5px;filter:drop-shadow(0 0 8px #FF7A4A)}
+.yz-st.ok svg{animation:yz-ok 1.2s ease}@keyframes yz-ok{35%{filter:drop-shadow(0 0 26px #FF5A3C) brightness(1.8);transform:scale(1.14)}}
+@media (max-width:900px){.yz-f .rb-contact{grid-template-columns:1fr}.yz-st{margin-top:28px}}
+@media (prefers-reduced-motion:reduce){.yz-f *,.yz-f *::before,.yz-t{animation:none!important}}
+/* a soft shade under a star label: the glowing dust stays readable on a bright stream */
+.yz-l::before{content:"";position:absolute;z-index:-1;inset:-12px -20px;background:radial-gradient(closest-side,rgba(5,5,6,.72) 40%,rgba(5,5,6,.4) 70%,transparent)}
+/* ---------- light look of the opening: the same dust as ink on paper ---------- */
+#story[data-theme=light] .yz-t.yz-w{--a:#0B0B0C;--g:#E10014}#story[data-theme=light] .yz-t.yz-r{--a:#E10014;--g:#FF7A4A}#story[data-theme=light] .yz-t.yz-d{--a:#3A3836}
+#story[data-theme=light] .yz-l{color:#0B0B0C;text-shadow:0 0 5px #F2F1EE,0 0 14px #F2F1EE,0 0 26px #F2F1EE}
+#story[data-theme=light] .yz-l::before{background:radial-gradient(closest-side,rgba(242,241,238,.9) 45%,rgba(242,241,238,.6) 70%,transparent)}

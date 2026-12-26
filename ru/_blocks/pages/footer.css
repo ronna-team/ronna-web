@@ -1,0 +1,42 @@
+/* Ronna block: pages/footer. The footer (owner, 2026-12-24): the line and the button, a divider, four orderly columns, a divider, the logo row */
+.oy{--yon:max(4.2vw,calc((100vw - 1280px)/2));position:relative;padding:clamp(56px,8vh,96px) var(--yon) 34px;background:var(--surface);color:var(--ink);border-top:1px solid var(--line)}.oy *{box-sizing:border-box}.oy :is(h2,h3,p,ul){margin:0;padding:0;list-style:none}
+.oy-t{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}.oy-t h2{font-size:clamp(34px,4.2vw,66px);line-height:1.05;letter-spacing:-.05em;font-weight:700}
+.oy-q{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.05fr);gap:40px clamp(28px,4vw,64px);margin-top:clamp(36px,5vh,56px);padding:clamp(32px,4.6vh,48px) 0;border-block:1px solid var(--line)}
+.oy h3{font-size:15px;line-height:1.3;font-weight:600;color:var(--ink-muted);letter-spacing:-.01em;margin-bottom:18px}.oy li{font-size:17px;line-height:1.35;font-weight:500;letter-spacing:-.015em}.oy li a{display:inline-block;padding:6px 0;color:inherit;text-decoration:none;transition:color .2s}.oy-x ul{columns:2;column-gap:28px}.oy-x li{break-inside:avoid}
+@media (hover:hover){.oy li a:hover{color:var(--signal)}}.oy a:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:6px}
+.oy :is(.oy-b,.oy-i) li a{display:flex;align-items:center;gap:13px;min-height:36px;padding:6px 0}.oy svg.oi{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.oy svg.oi .q{stroke:var(--signal)}
+.oy-p{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding-top:28px;color:var(--ink-muted);font-size:15px}.oy-p .oy-l{color:var(--ink);display:block}.oy-p .oy-l svg{display:block;height:30px;width:auto}.oy-p>a:last-child{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}.oy-p>a:last-child svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;rotate:-90deg;transition:translate .3s}@media (hover:hover){.oy-p>a:last-child:hover svg{translate:0 -4px}}
+@media (max-width:1000px){.oy-q{grid-template-columns:1fr 1fr}.oy-x{grid-column:1/-1}}
+@media (max-width:560px){.oy{padding:52px 20px calc(28px + env(safe-area-inset-bottom))}.oy-t .rn-btn{width:100%;justify-content:center}.oy-q{gap:34px 20px}.oy li{font-size:16px}.oy-x ul{column-gap:20px}.oy-b{grid-column:1/-1}.oy-i{grid-column:1/-1;order:5}.oy-i ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.oy-k{grid-column:1/-1}.oy-k ul{columns:2;column-gap:20px}.oy-p p{order:3;width:100%}}
+/* the menu says where the visitor is */
+#nav .rn-nav__links a{position:relative}#nav .rn-nav__links a[aria-current]{color:var(--ink)}#nav .rn-nav__links a::after{content:"";position:absolute;left:50%;bottom:-7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--signal);scale:0;transition:scale .3s}#nav .rn-nav__links a[aria-current]::after{scale:1}
+/* the motto's red dust cursor stands after the chosen service and the chosen field (owner, 2026-12-24) */
+:is(.vr-i h3,.oy .oy-t h2):not(.chg-y)::after{content:"";background:var(--kursor) center/100% 100% no-repeat;animation:oy-kur 1.1s linear infinite;pointer-events:none}
+:is(.vr-i h3,.oy .oy-t h2):not(.chg-y)::after{position:absolute;width:1.05em;height:1.37em;margin:-.17em 0 0 -.14em}
+
+@keyframes oy-kur{0%,54%{opacity:1}64%,92%{opacity:0}100%{opacity:1}}
+.vr-i[data-ton=qizil] h3::after{filter:brightness(0) invert(1)}
+
+@media (prefers-reduced-motion:reduce){.vr-i h3::after{animation:none!important}}
+.oy-p p{line-height:1.5}.yx .oy .tu-b{min-height:52px;padding:0 26px;font-size:17px}
+@media (min-width:561px){.yx .oy{--yon:max(24px,4vw)}}
+@media (max-width:900px){.oy :is(.oy-b,.oy-i) li a{min-height:44px}}
+
+/* the footer as a sunrise (owner, 2026-12-24: it was dull): the line stands in the sky over a red horizon, dust runs behind it, the links lie on the dark ground below */
+.oy.oy{--yer:#070506;--osm:#0A0608;padding-top:0;border-top:0;background:var(--yer);overflow:hidden}html[data-theme=light] .oy.oy{--yer:#fff;--osm:#F2EEEA}
+.oy .oy-t{position:relative;isolation:isolate;flex-direction:column;justify-content:center;gap:34px;text-align:center;min-height:clamp(480px,74svh,760px);margin:0 calc(var(--yon)*-1);padding:70px var(--yon) 190px;background:linear-gradient(180deg,var(--osm),transparent)}
+.oy .oy-t h2{translate:-.2em 0;font-size:clamp(44px,7.6vw,138px);line-height:1;letter-spacing:-.055em;text-wrap:balance}.oy .oy-t h2 span:not(.chg-q){color:#FF2B3D}html[data-theme=light] .oy .oy-t h2 span:not(.chg-q){color:#E10014}
+.oy .oy-t .yx-oq{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.8}
+.oy .oy-t::before,.oy .oy-t::after{content:"";position:absolute;left:0;right:0;bottom:0;pointer-events:none;z-index:-1}
+.oy .oy-t::before{height:100%;background:radial-gradient(56% 62% at 50% 100%,rgba(255,70,40,.5),rgba(225,0,20,.3) 42%,transparent);animation:yx-nafas 7s ease-in-out infinite}html[data-theme=light] .oy .oy-t::before{opacity:.5}
+.oy .oy-t::after{height:170px;background:radial-gradient(96% 150px at 50% 100%,var(--yer) 98.4%,#FFD9BE 99.2%,#FF3A36 100%,rgba(255,40,40,.5) 101.5%,rgba(225,0,20,.16) 106%,transparent 113%)}
+@keyframes yx-nafas{50%{opacity:.6}}
+.oy .oy-q{margin-top:0;border-top:0;padding-top:14px}
+.oy h3{color:var(--ink);font-size:17px;letter-spacing:-.02em}.oy .oy-q li a{color:var(--ink-muted);transition:color .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.oy .oy-q nav li a{position:relative}.oy .oy-q nav li a::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#FF2B3D;box-shadow:0 0 12px 3px rgba(255,40,50,.75);scale:0;transition:scale .3s}
+@media (hover:hover){.oy .oy-q li a:hover{color:var(--ink)}.oy .oy-q nav li a:hover{translate:14px 0}.oy .oy-q nav li a:hover::before{scale:1}.oy .oy-q li a:hover svg.oi{filter:drop-shadow(0 0 7px rgba(255,50,50,.9))}}
+.oy svg.oi .q{animation:oy-yon 5.6s ease-in-out infinite}.oy li:nth-child(2) .q{animation-delay:.5s}.oy li:nth-child(3) .q{animation-delay:1s}.oy li:nth-child(4) .q{animation-delay:1.5s}.oy li:nth-child(5) .q{animation-delay:2s}@keyframes oy-yon{0%,24%,100%{opacity:.75;filter:none}10%{opacity:1;filter:drop-shadow(0 0 5px #FF3A3E) drop-shadow(0 0 2px #FF3A3E)}}
+@media (max-width:560px){.oy .oy-t{min-height:430px;padding:56px 20px 130px;gap:26px}.oy .oy-t::after{height:110px;background:radial-gradient(130% 90px at 50% 100%,var(--yer) 98%,#FFD9BE 99%,#FF3A36 100%,rgba(255,40,40,.5) 102%,rgba(225,0,20,.16) 108%,transparent 118%)}.oy .oy-t .rn-btn,.oy .oy-t .tu-b{width:auto}}
+@media (prefers-reduced-motion:reduce){.oy .oy-t::before,.oy svg.oi .q{animation:none}}
+/* on paper the cursor is the same as under the big Ronna: pure red with a few darker grains */
+html[data-theme=light] :is(.vr-i h3,.oy .oy-t h2):not(.chg-y)::after{background-image:var(--kursor-light)}

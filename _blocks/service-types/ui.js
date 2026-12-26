@@ -6,11 +6,11 @@
   var svg = U.svg = function (n, c) { return '<svg class="r-i ' + (c || '') + '" data-i="' + n + '" viewBox="0 0 32 32" aria-hidden="true">' + (I[n] || '') + '</svg>'; };
   var XZ = U.xizmat = { "Sun'iy intellekt": 'ai', 'Web va mobil': 'web', 'ERP va CRM': 'erp', 'HRM': 'hrm', 'UI/UX dizayn': 'uiux', 'Uy dizayni': 'uy', 'Integratsiya': 'integ', 'Data analitika': 'data', 'Kiberxavfsizlik': 'himoya', 'DevOps': 'devops', "Qo'llab-quvvatlash": 'yordam', 'IT konsalting': 'kons', 'Raqamli marketing': 'marketing', 'Maslahat kerak': 'maslahat' };
   var raqam = function (v) { return v.replace(/\D/g, '').length >= 9 && !/[^\d\s()+.-]/.test(v); }, AL = {   // icon, label, sample, keyboard, autocomplete, error, check
-    Telefon: ['telefon', 'Telefon raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", raqam],
-    Telegram: ['telegram', 'Telegram nomingiz', '@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,})$/.test(v) || raqam(v); }],
-    WhatsApp: ['whatsapp', 'WhatsApp raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "WhatsApp raqamini to'liq yozing.", raqam],
-    Email: ['email', 'Email manzilingiz', 'ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
-    Boshqa: ['boshqa', 'Aloqa manzilingiz', 'Masalan: Instagram nomi', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
+    'Telefon': ['telefon', 'Telefon raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", raqam],
+    'Telegram': ['telegram', 'Telegram nomingiz', '@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,})$/.test(v) || raqam(v); }],
+    'WhatsApp': ['whatsapp', 'WhatsApp raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "WhatsApp raqamini to'liq yozing.", raqam],
+    'Email': ['email', 'Email manzilingiz', 'ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
+    'Boshqa': ['boshqa', 'Aloqa manzilingiz', 'Masalan: Instagram nomi', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
   U.field = function (o) { return '<div class="u-m ' + (o.c || '') + '"><label class="u-f' + (/<textarea/.test(o.inp) ? ' k' : '') + '">' + (o.ikon ? svg(o.ikon) : '') + '<span><b>' + o.nom + '</b>' + o.inp + '</span>' + (o.keyin || '') + '</label><small hidden></small></div>'; };
   // a drop-down with icons; R = {label: icon name}, the contact kinds when it is left out
   U.royxat = function (nom, sarlavha, R, nomi) { R = R || Object.keys(AL).reduce(function (o, k) { o[k] = AL[k][0]; return o; }, {}); return '<div class="u-s"><button type="button" aria-expanded="false"><i class="t"></i><span>' + (sarlavha ? '<b>' + sarlavha + '</b>' : '') + '<em></em></span>' + svg('past', 'p m') + '</button><fieldset class="u-l" aria-label="' + (nomi || sarlavha || 'Aloqa turi') + '" hidden>' + Object.keys(R).map(function (k, n) { return '<label><input type="radio" name="' + nom + '" value="' + k + '"' + (n ? '' : ' checked') + '><span>' + svg(R[k]) + k + svg('belgi', 'p m') + '</span></label>'; }).join('') + '</fieldset></div>'; };
@@ -80,7 +80,7 @@
   /* a message from the top in the dust look; the kit is fetched with the first message (_blocks/chang/). The line in the form stays too, so nothing is lost if it does not load */
   var kitY = null;
   U.xabar = function (o) {
-    if (window.RonnaKit) return window.RonnaKit.toast(o); var m = /^.*?\/ronna-web\//.exec(location.pathname); if (!m) return;
+    if (window.RonnaKit) return window.RonnaKit.toast(o); var m = /^.*?\/ronna-web\/(?:(?:ru|en)\/)?/.exec(location.pathname); if (!m) return;
     var yo = function (f) { return new Promise(function (ok, xato) { var css = /css$/.test(f), e = D.createElement(css ? 'link' : 'script'); if (css) { e.rel = 'stylesheet'; e.href = m[0] + '_blocks/dust/' + f; } else e.src = m[0] + '_blocks/dust/' + f; e.onload = ok; e.onerror = xato; D.head.appendChild(e); }); };
     kitY = kitY || Promise.all([yo('kit.css'), yo('icons.js')]).then(function () { return yo('kit.js'); }); kitY.then(function () { window.RonnaKit.toast(o); }, function () { kitY = null; });
   };

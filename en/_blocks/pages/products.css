@@ -1,0 +1,10 @@
+/* Ronna block: pages/products (pd-). One product stands wide, picture beside words; from two on they share the row */
+.pd{position:relative;padding:clamp(88px,13vh,150px) max(4.2vw,calc((100vw - 1280px)/2)) clamp(64px,10vh,120px);background:var(--surface);color:var(--ink)}
+.pd :is(h2,h3,p){margin:0}.pd h2{font-size:clamp(38px,5vw,78px);line-height:1.05;letter-spacing:-.05em;font-weight:700;width:fit-content}
+.pd-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(48px,6vw,84px) clamp(24px,3.4vw,52px);margin-top:clamp(32px,5vh,56px)}
+.pd-i{display:grid;gap:26px;align-content:start}.pd-i img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:22px;background:var(--surface-raised);box-shadow:0 0 0 1px var(--line),0 40px 90px -50px rgba(225,0,20,.55)}
+.pd-i:only-child:not(.pd-x){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.pd h3{font-size:clamp(25px,2.4vw,38px);line-height:1.12;letter-spacing:-.04em;font-weight:700}.pd p{margin-top:12px;max-width:44ch;font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:var(--ink-muted)}.pd .rn-btn{margin-top:24px}
+.pd small{display:inline-block;margin-bottom:14px;padding:5px 13px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:14px;font-weight:600}
+@media (max-width:900px){.pd{padding-inline:20px}.pd-i:only-child:not(.pd-x){grid-template-columns:1fr}.pd-i img{border-radius:16px}}
+html:not([data-theme=light]) .pd{background:#070607}
