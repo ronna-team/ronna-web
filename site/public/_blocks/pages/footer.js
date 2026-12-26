@@ -18,10 +18,16 @@
     var g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * .5); g.addColorStop(0, 'rgba(225,0,20,.5)'); g.addColorStop(1, 'rgba(225,0,20,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(225,0,20,.45)'; x.fillRect(X, Yk, W, H);
     for (var i = 0; i < 620; i++) { var q = Math.random(), o = i % 9 ? 0 : 3 * k, r = (.35 + Math.random() * .5) * k; x.globalAlpha = .55 + Math.random() * .45; x.fillStyle = q > .92 ? '#FFD9C4' : q > .5 ? '#FF4A36' : '#FF1A28'; x.fillRect(X + Math.random() * W + (Math.random() - .5) * o * 2, Yk + Math.random() * H + (Math.random() - .5) * o * 2, r, r); }
     document.documentElement.style.setProperty('--kursor', 'url(' + c.toDataURL() + ')');
-    // on paper: the very red and the very grains of the cursor under the big Ronna, stars/block.js (owner, 2026-12-26)
-    x.globalAlpha = 1; x.clearRect(0, 0, w, h); x.fillStyle = '#E10014'; x.fillRect(X, Yk, W, H);
-    for (i = 0; i < 420; i++) { q = Math.random(); r = (.8 + q * 1.1) * k; x.globalAlpha = .6 + Math.random() * .4; x.fillStyle = q > .9 ? '#A3000F' : '#E10014'; x.fillRect(X + Math.random() * W - r / 2, Yk + Math.random() * H - r / 2, r, r); }
-    document.documentElement.style.setProperty('--kursor-light', 'url(' + c.toDataURL() + ')');
+    // on paper: the red of the cursor under the big Ronna, stars/block.js, with fine dark grains; every time it lights they lie in other places (owner, 2026-12-26)
+    var R = document.documentElement; k = 5; w = 46 * k; h = 60 * k; X = 14 * k; Yk = 11 * k; W = 18 * k; H = 38 * k; c.width = w; c.height = h;
+    function yangi() {
+      x.globalAlpha = 1; x.clearRect(0, 0, w, h); x.fillStyle = '#E10014'; x.fillRect(X, Yk, W, H);
+      for (var i = 0; i < 520; i++) { var r = (.5 + Math.random() * .7) * k; x.globalAlpha = .6 + Math.random() * .4; x.fillRect(X + Math.random() * W - r / 2, Yk + Math.random() * H - r / 2, r, r); }
+      x.fillStyle = '#7E000C'; for (i = 0; i < 120; i++) { r = (.3 + Math.random() * .4) * k; x.globalAlpha = .55 + Math.random() * .45; x.fillRect(X + Math.random() * (W - r), Yk + Math.random() * (H - r), r, r); }
+      return 'url(' + c.toDataURL() + ')';
+    }
+    R.style.setProperty('--kursor-light', yangi());
+    document.addEventListener('animationiteration', function (e) { if (e.animationName !== 'oy-kur' || R.getAttribute('data-theme') !== 'light') return; var m = e.target.closest('.vr-m'); if (m && m.style.visibility === 'hidden') return; setTimeout(function () { e.target.style.setProperty('--kursor-light', yangi()); }, 820); });   // changed while it is out
   }
   // o: uy = address of the home ('' on the home itself), aloqa = the form, tug = classes of the button, logo, izoh = a small note
   Y.oyoqHtml = function (o) { return '<div class="oy-t"><h2>Kelajak sari <span>birga</span></h2><a class="' + o.tug + '" href="' + o.aloqa + '">Biz bilan bog\'laning ' + Y.ok + '</a></div><div class="oy-q"><nav class="oy-x" aria-label="Xizmatlar"><h3>Xizmatlar</h3><ul>' + map(Y.X, function (x) { return '<li><a href="' + Y.manzil(x.id) + '">' + x.nom + '</a></li>'; }) + '</ul></nav><nav class="oy-k" aria-label="Sahifa bo\'limlari"><h3>Ronna</h3><ul>' + map(BOLIM, function (b) { return '<li><a href="' + (b[0] === 'company' ? Y.kompaniyaYol() : b[0] ? o.uy + b[0] : Y.aloqaYol()) + '">' + b[1] + '</a></li>'; }) + '</ul></nav><div class="oy-b"><h3>Bog\'lanish</h3><ul>' + map(ALOQA, function (a) { return '<li><a href="' + (a[2] || o.aloqa) + '"' + (/^http/.test(a[2] || '') ? ' target="_blank" rel="noopener"' : '') + '>' + ik(a[0]) + a[1] + '</a></li>'; }) + '</ul></div><div class="oy-i"><h3>Ijtimoiy tarmoqlar</h3><ul>' + map(TARMOQ, function (a) { return '<li><a href="' + a[2] + '" target="_blank" rel="noopener">' + ik(a[0]) + a[1] + '</a></li>'; }) + '</ul></div></div><div class="oy-p"><a class="oy-l" href="' + (o.uy || '#top') + '" aria-label="Ronna bosh sahifasi">' + o.logo + '</a><p>© 2026 Ronna. To\'liq siklli IT kompaniya.' + (o.izoh ? '<br>' + o.izoh : '') + '</p><a class="qs-tp" href="#top">Tepaga <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></a></div>'; };
