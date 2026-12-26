@@ -391,20 +391,24 @@ if (SOZ) {
   kun.position.copy(jism.position); kun.scale.copy(jism.scale); kun.frustumCulled = false; ustki.add(kun);
   /* the letters of the light look (owner, 2026-12-26: "make the dust of the word like the other parts, it is blurred"): small even grains inside a clean edge, as in the signs of the services. The same path as the dark grains */
   { const Q = MOBILE ? .5 : .24, pos = [], sd = [], fl = [], R = Math.random, ich = (x, y) => markMask.al(x, y) > .5;
-    for (let y = 0; y < 120; y += Q) for (let x = 0; x < MW; x += Q) { const X = x + (R() - .5)*Q*1.1, Y = y + (R() - .5)*Q*1.1; if (!ich(X, Y)) continue; const e = MOBILE ? 1.9 : 1.3, chet = !(ich(X - e, Y) && ich(X + e, Y) && ich(X, Y - e) && ich(X, Y + e)); if (R() < (chet ? .12 : 0.2)) continue;
+    for (let y = 0; y < 120; y += Q) for (let x = 0; x < MW; x += Q) { const X = x + (R() - .5)*Q*1.1, Y = y + (R() - .5)*Q*1.1; if (!ich(X, Y)) continue; const e = MOBILE ? 1.9 : 1.3, chet = !(ich(X - e, Y) && ich(X + e, Y) && ich(X, Y - e) && ich(X, Y + e)); if (R() < (X < 13 ? .04 : chet ? .12 : .2)) continue;
       pos.push((X - MW/2)*MARK_S, -(Y - 60)*MARK_S, 0); sd.push(R(), R(), R(), R()); fl.push(X < 13 ? 1 : 0, X > 122 && X < 214 ? 1 : 0); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('s', new THREE.Float32BufferAttribute(sd, 4)); g.setAttribute('f', new THREE.Float32BufferAttribute(fl, 2));
-    harf = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 0 } },
-      vertexShader: `uniform float uP, uTime, uPx; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
+    harf = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 0 }, uCh: { value: new THREE.Vector2((6.5 - MW / 2) * MARK_S, 6.5 * MARK_S) } },
+      vertexShader: `uniform float uP, uTime, uPx; uniform vec2 uCh; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
       void main(){ float q = smoothstep(.675 + s.x*.05, .785 + s.x*.05, uP), c = floor(s.y*4.), h = fract(s.y*4.), e = 1. - q;
         vec3 a = vec3(mix(-15., 15., s.z), (1.5 - c)*1.45 + .33 + sin(s.z*6. + c*1.3 + uTime*.45)*.2 + (h - .5)*.8, -2.), p = mix(a, position, q);
         p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
         p.xy += q*.005*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
         gl_Position = projectionMatrix*viewMatrix*vec4(p, 1.); gl_PointSize = max(1.3, (.95 + .3*s.z)*uPx);
-        vC = f.x > .5 ? mix(vec3(.88, .0, .08), vec3(.7, .0, .06), step(.86, s.z)) : s.w > .95 ? vec3(.88, .0, .08) : vec3(.012, .012, .016);
+        float ch = abs(position.x - uCh.x)/uCh.y, nf = .5 + .5*sin(uTime*(1.4 + 3.*s.x) + s.y*60.), ol = .5 + .5*sin(position.y*1.7 - uTime*1.5 + s.z*.9), qizg = (1. - smoothstep(.1, .95, ch + .35*(s.w - .5)))*(.62 + .38*ol);   // the red bar burns as in the dark look: an ember core, pure red at the sides (owner, 2026-12-26); the black letters are left as they were
+        vC = f.x > .5 ? mix(vec3(.96, .0, .05), mix(vec3(1., .3, .16), vec3(1., .74, .6), nf*nf), qizg) : s.w > .95 ? vec3(.88, .0, .08) : vec3(.012, .012, .016);
         vA = (.95 + .05*sin(uTime*(1.2 + 3.*s.x) + s.y*60.))*smoothstep(0., .35, q)*(1. - f.y); }`,
       fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float a = vA*uI*(1. - smoothstep(.34, .52, length(gl_PointCoord - .5))); if (a < .01) discard; gl_FragColor = vec4(vC, a); }` }));
-    harf.frustumCulled = false; harf.renderOrder = -1; ustki.add(harf); }
+    harf.frustumCulled = false; harf.renderOrder = -1; ustki.add(harf);
+    const nur = new THREE.Mesh(new THREE.PlaneGeometry(133, 240), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uI: harf.material.uniforms.uI, uP: harf.material.uniforms.uP, uTime: harf.material.uniforms.uTime }, vertexShader: 'varying vec2 v; void main(){ v = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+      fragmentShader: 'uniform float uI, uP, uTime; varying vec2 v; void main(){ vec2 d = max(abs(v) - vec2(5., 58.), 0.); float l = length(d), n = .86 + .14*sin(uTime*1.3), a = (.42*exp(-l*l/60.) + .2*exp(-l/13.))*n*(1. - smoothstep(36., 60., l)); gl_FragColor = vec4(.95, .0, .05, a*uI*smoothstep(.76, .84, uP)); }' }));
+    nur.position.set((6.5 - MW / 2) * MARK_S, 0, 0); nur.scale.setScalar(MARK_S); nur.renderOrder = -2; harf.add(nur); }   // the light around the burning bar
 }
 
 /* scroll (0..1) -> the original story time; the end holds on the finished R instead of blowing it apart */
