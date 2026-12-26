@@ -20,6 +20,7 @@ const spin = (x, z, f) => (M, t) => around(M, x, 0, z, B.makeRotationY(f(t))), h
 const turnOf = (t, i, n, period) => { const u = frac(t / period - i / n) * n / 1.6; return u < 1 ? Math.sin(u * PI) ** 2 : 0; };   // 0..1..0 when the turn of the i-th of n comes
 const drop = (t, late, h) => { const u = frac(t / 5 - late); return h * (u < .14 ? 1 - soft(u / .14) : u < .72 ? 0 : soft((u - .72) / .16)); };
 const blink = t => { const u = frac(t / 3.4); return 1 - .92 * Math.exp(-(((u - .5) / .035) ** 2)); };
+const look = t => Math.tanh(2.2 * Math.sin(t * .92)) / .976;   // to one side, a short stay, to the other side
 const signed = t => { const u = frac(t / 4.4); return u < .6 ? soft(u / .6) : u < .88 ? 1 : 1 - soft((u - .88) / .12); };
 const line = new THREE.CatmullRomCurve3([[-1.7, -1], [-1, -1.72], [0, -1.6], [.9, -1.2], [1.7, -1.7]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
 // the blades of the three cabinets: the board, its light and, in some, the red line
@@ -56,7 +57,7 @@ export const MOTION = {
   hisob: [...range(0, 8).map(i => [i < 3 ? [4 + i, 13 + i] : [4 + i], move(t => [0, 0, .24 * turnOf(t, i * 5 % 9, 9, 5)])]), [[16, 17], spin(1, .5, t => .9 * Math.sin(t * 1.4))]],
   kadr: [[[9, 10, 11], move(t => [-.55 + .55 * Math.cos(t * .8), .55 + .55 * Math.sin(t * .8 - PI / 2), 0])]],
   pazl: [[[0], move(t => [-.3 * press(t), 0, 0])], [[2], move(t => [.3 * press(t), 0, 0])], [range(3, 9), size(-.56, 0, 0, t => 1.12 - .3 * press(t))], [range(10, 16), size(.56, 0, 0, t => 1.12 - .3 * press(t))]],
-  koz: [[[0, 3], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1))], [[1, 2, 4], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1)).multiply(A.makeTranslation(.3 * Math.sin(t * .9), .08 * Math.sin(t * 1.4), 0))], [range(5, 9), move(t => [0, -.5 * (1 - blink(t)), 0])]],
+  koz: [[[0], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1))], [[1, 2, 3], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1)).multiply(A.makeTranslation(.05 + .17 * look(t), 0, -.1)).multiply(B.makeRotationY(.42 + .44 * look(t))).multiply(A.makeRotationX(-.14 * Math.sin(t * .7))).multiply(A.makeTranslation(0, 0, .1))], [range(4, 8), move(t => [0, -.5 * (1 - blink(t)), 0])]],   // the eyeball turns as one, nothing stays behind it; .42 takes back the turn of the whole drawing, so it looks to both sides alike
   // screens and drawing
   ekran: [[range(0, 3), move(t => [0, 0, wave(t, .12, -.18, .9)])], [[10, 12, 13], move(t => [0, 0, wave(t, -.12, .18, .9)])], [[11], move(t => [0, 0, wave(t, -.12, .18, .9) - .1 * press(t)])], [[14], move(t => { const k = 1 - press(t); return [.45 * k, -.3 * k, wave(t, -.12, .18, .9) + .1 * k]; })]],
   pero: [[[0, 1, 2, 3], move(t => { const p = line.getPointAt(wave(t, .2, .88, .8)); return [p.x, p.y + 1.6, 0]; })]],
