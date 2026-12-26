@@ -27,9 +27,9 @@ print('stamped', count, '+ list of', len(marks))
 # an older copy is fetched again at once. It never reloads a page where somebody has typed, or is reading further down; but whoever comes back to a tab left open gets the new version, wherever the page stands
 # (the owner kept seeing old colours in such a tab, 2026-12-26). Once per version.
 pages = [f for f in sorted(root.rglob('*.html')) if f.name != '404.html']
-version = hashlib.sha256(b''.join(f.read_bytes() for f in pages)).hexdigest()[:12]
-(root / 'version.txt').write_text(version)
 check = """<script>(function(){var V='%s',R='%s';function look(back){fetch(R+'version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!/^[0-9a-f]{12}$/.test(n)||n===V||!back&&scrollY>40||[].some.call(document.querySelectorAll('input,textarea'),function(e){return e.value&&e.type!=='hidden'&&e.type!=='checkbox'&&e.type!=='radio'}))return;try{if(sessionStorage.getItem('ronna-version')===n)return;sessionStorage.setItem('ronna-version',n)}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})}look();document.addEventListener('visibilitychange',function(){if(!document.hidden)look(1)});addEventListener('pageshow',function(e){if(e.persisted)look(1)})})()</script>"""
+version = hashlib.sha256(b''.join(f.read_bytes() for f in pages) + check.encode()).hexdigest()[:12]
+(root / 'version.txt').write_text(version)
 for f in pages:
     up = '../' * (len(f.relative_to(root).parts) - 1) or './'
     text = f.read_text(encoding='utf-8')
