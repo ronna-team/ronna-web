@@ -2,7 +2,8 @@
      <html lang="uz" data-theme="dark">            <- the design's native theme
      <script src="../_blocks/shared/theme.js"></script>
    Then put <button data-theme-toggle></button> anywhere (the header). An empty button gets the icon and label.
-   - Sets data-theme="dark|light" on <html>; remembers the visitor's choice per design (localStorage, key by page path).
+   - Sets data-theme="dark|light" on <html>; remembers the visitor's choice per design (sessionStorage, key by page path).
+   - The choice lives as long as the tab: every new visit opens light (owner, 2026-12-26).
    - ?theme=light|dark overrides (for screenshots) without saving.
    - window.RonnaTheme = { get(), set(t), toggle(), native }; fires 'ronna:theme' on document with detail {theme}. */
 (function () {
@@ -13,7 +14,7 @@
   var native = html.getAttribute('data-theme') === 'light' ? 'light' : (html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   var ok = function (t) { return t === 'light' || t === 'dark'; };
   var saved = null, q = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
   try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
   var cur = ok(q) ? q : ok(saved) ? saved : native;
   html.setAttribute('data-theme', cur);
@@ -37,7 +38,7 @@
   function set(t, keep) {
     if (!ok(t)) return;
     cur = t; html.setAttribute('data-theme', t);
-    if (keep !== false) { try { localStorage.setItem(KEY, t); } catch (e) {} }
+    if (keep !== false) { try { sessionStorage.setItem(KEY, t); } catch (e) {} }
     paint();
     try { document.dispatchEvent(new CustomEvent('ronna:theme', { detail: { theme: t } })); } catch (e) {}
   }
