@@ -1,4 +1,4 @@
-/* What moves inside the signs of the light look, and only where the motion has a meaning: figures rise and fall, needles swing, gears turn, the heart beats (owner, 2026-12-26). The dark look is left alone.
+/* What moves inside the signs of the light look, and only where the motion has a meaning: figures rise and fall, needles swing, gears turn, the heart beats (owner, 2026-12-26). Both looks move the same way.
    MOTION[sign] = [[numbers of the parts in the drawing, (matrix, seconds) => changes the matrix], ...]; at most 11 groups in one sign. */
 import * as THREE from 'three';
 
@@ -16,6 +16,14 @@ const needle = t => .7 + .95 * Math.sin(t * .95) + .2 * Math.sin(t * 2.7);
 const press = t => { const u = frac(t / 2.6); return u < .55 ? soft(u / .55) : 1 - soft((u - .55) / .45); };
 const waves = (x, y) => i => size(x, y, 0, t => wave(t, .86, 1.12, 4.2, -i * 1.1));
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const spin = (x, z, f) => (M, t) => around(M, x, 0, z, B.makeRotationY(f(t))), hinge = spin;   // about an upright line: a coin, a door on its hinge
+const turnOf = (t, i, n, period) => { const u = frac(t / period - i / n) * n / 1.6; return u < 1 ? Math.sin(u * PI) ** 2 : 0; };   // 0..1..0 when the turn of the i-th of n comes
+const drop = (t, late, h) => { const u = frac(t / 5 - late); return h * (u < .14 ? 1 - soft(u / .14) : u < .72 ? 0 : soft((u - .72) / .16)); };
+const blink = t => { const u = frac(t / 3.4); return 1 - .92 * Math.exp(-(((u - .5) / .035) ** 2)); };
+const signed = t => { const u = frac(t / 4.4); return u < .6 ? soft(u / .6) : u < .88 ? 1 : 1 - soft((u - .88) / .12); };
+const line = new THREE.CatmullRomCurve3([[-1.7, -1], [-1, -1.72], [0, -1.6], [.9, -1.2], [1.7, -1.7]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+// the blades of the three cabinets: the board, its light and, in some, the red line
+const BLADES = ((bar, k, L) => { [1, 20, 38].forEach(a => { k = a; for (let i = 0; i < 8; i++) { const n = bar.includes(k + 2) ? 3 : 2; L.push(range(k, k + n - 1)); k += n; } }); return L; })([5, 16, 28, 40, 51], 0, []);
 
 // the endless loop of CI/CD: the same line as in the drawing, the arrows run along it
 const loop = new THREE.CatmullRomCurve3(Array.from({ length: 80 }, (_, i) => { const t = i / 80 * 2 * PI, d = 1 + Math.sin(t) ** 2; return new THREE.Vector3(1.85 * Math.cos(t) / d, 1.95 * Math.sin(t) * Math.cos(t) / d, .22 * Math.sin(t)); }), true);
@@ -27,8 +35,59 @@ const board = new THREE.Matrix4().makeTranslation(-1.38, 0, .3).multiply(new THR
 const chart = t => wave(t, .45, 1.05, 1.1) - .05 * Math.sin(t * 2.9);
 
 export const MOTION = {
+  // a thing that opens on its hinge, a thing that comes forward when its turn comes (turnOf), a thing that falls into its place (drop)
+  miya: [[[14, 15], size(.12, 0, 0, beat)], [[11, 12, 13], (M, t) => around(M, -.1, .9, -.06, B.makeRotationY(.12 * Math.sin(t * .8)))]],
+  veb: [[[0], spin(0, 0, t => t * .35)], [[2, 3], move(t => [0, .13 * Math.sin(t * 1.3), .06 * Math.sin(t * .9)])], [[4, 5], move(t => [0, -.13 * Math.sin(t * 1.3 + .5), 0])]],
+  tarmoq: [[[2, 3, 4], size(0, 0, 0, t => wave(t, .86, 1.04, 1.5))]],
+  suhbat: [...[6, 7, 8].map((k, i) => [[k], move(t => [0, .2 * turnOf(t, i, 6, 1.5), 0])]), [[9, 10], size(1.05, -1, .5, beat)]],
+  monitorlar: [...[[0, 1, 2], [3, 4, 5], [6, 7, 8], [15, 16, 17], [24, 25, 26], [21, 22, 23], [18, 19, 20], [9, 10, 11]].map((L, i) => [L, move(t => [0, 0, .42 * turnOf(t, i, 8, 6.4)])]), [[13, 14], size(0, 0, .06, beat)]],
+  royxat: [4, 7, 10].map((k, i) => [[k], size(-.61, .79 - i * .54, .2, t => { const u = frac(t / 5.2); return Math.max(.02, soft((u - .08 - i * .2) / .07) * (1 - soft((u - .92) / .06))); })]),
+  kub: [[[0, 1], size(0, 0, .1, beat)], ...[[2, 5], [6, 10], [11, 14], [15, 18], [19, 24], [25, 27]].map(([a, b], i) => [range(a, b), move(t => { const k = .2 * turnOf(t, i, 6, 4.8), r = i * PI / 3; return [Math.cos(r) * k, Math.sin(r) * k, k]; })])],
+  mijoz: [[range(31, 35), move(t => { const k = soft(wave(t, 0, 1, .95)); return [-.5 + 1.14 * k, .1 * Math.sin(k * PI), .1]; })]],
+  qatlam: [[[4, 10, 16], move(t => [0, .16 * turnOf(t, 0, 4, 3.6), 0])], [[5, 6, 11, 12, 17, 18], move(t => [0, .16 * turnOf(t, 1, 4, 3.6), 0])], ...[7, 13, 19].map((k, i) => [[k], grow(.41, t => wave(t, .4, 1.15, 1.3, i * 1.6))]), [[8, 9, 14, 15, 20, 21], move(t => [0, .16 * turnOf(t, 3, 4, 3.6), 0])]],
+  ombor: [[[14, 19], move(t => [0, 0, -.34 + .85 * soft(wave(t, 0, 1, 1.1))])]],
+  dokon: [[[1], hinge(.41, .48, t => -1.15 * soft(wave(t, 0, 1, 1)))], [[4], turn(0, 1.45, t => .05 * Math.sin(t * 1.7))], [[6, 10, 14], move(t => [0, .045 * Math.sin(t * 2.4), 0])], [[8, 12, 16], move(t => [0, -.045 * Math.sin(t * 2.4), 0])]],
+  yuk: [[[0, 1, 2], move(t => [0, .035 * Math.sin(t * 5.2), 0])], [[10], move(t => [0, .2 * Math.abs(Math.sin(t * 1.9)), 0])], ...[11, 12, 13].map((k, i) => [[k], move(t => [.3 - .6 * frac(t * .9 + i * .33), 0, 0])])],
+  savat: [7, 8, 9].map((k, i) => [[k], move(t => [0, drop(t, i * .09, 1), 0])]),
+  tolov: [[[8, 10], spin(1.15, .5, t => .9 * Math.sin(t * 1.4))], [[9], move(t => [0, .22 * Math.abs(Math.sin(t * 1.9)), 0])]],
+  telefon: [[[3], move(t => [0, 0, .3 * turnOf(t, 0, 6, 5.4)])], ...[4, 5, 6, 7].map((k, i) => [[k], move(t => [0, 0, .34 * turnOf(t, i + 1, 6, 5.4)])]), [[8], size(0, -1.02, .13, t => 1 - .14 * turnOf(t, 5, 6, 5.4))]],
+  taqvim: [[[17], move(t => [0, 0, .3 * press(t)])], [[24, 25], size(1.05, -1, .48, beat)]],
+  hujjat: [[range(7, 12), move(t => [(signed(t) - 1) * 1.2, .09 * Math.sin(t * 8) * (signed(t) < 1 ? 1 : 0), 0])], [[6], (M, t) => around(M, -.92, 0, 0, B.makeScale(Math.max(.02, signed(t)), 1, 1))]],
+  hisob: [...range(0, 8).map(i => [i < 3 ? [4 + i, 13 + i] : [4 + i], move(t => [0, 0, .24 * turnOf(t, i * 5 % 9, 9, 5)])]), [[16, 17], spin(1, .5, t => .9 * Math.sin(t * 1.4))]],
+  kadr: [[[9, 10, 11], move(t => [-.55 + .55 * Math.cos(t * .8), .55 + .55 * Math.sin(t * .8 - PI / 2), 0])]],
+  pazl: [[[0], move(t => [-.3 * press(t), 0, 0])], [[2], move(t => [.3 * press(t), 0, 0])], [range(3, 9), size(-.56, 0, 0, t => 1.12 - .3 * press(t))], [range(10, 16), size(.56, 0, 0, t => 1.12 - .3 * press(t))]],
+  koz: [[[0, 3], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1))], [[1, 2, 4], (M, t) => around(M, 0, 0, 0, B.makeScale(1, blink(t), 1)).multiply(A.makeTranslation(.3 * Math.sin(t * .9), .08 * Math.sin(t * 1.4), 0))], [range(5, 9), move(t => [0, -.5 * (1 - blink(t)), 0])]],
+  // screens and drawing
+  ekran: [[range(0, 3), move(t => [0, 0, wave(t, .12, -.18, .9)])], [[10, 12, 13], move(t => [0, 0, wave(t, -.12, .18, .9)])], [[11], move(t => [0, 0, wave(t, -.12, .18, .9) - .1 * press(t)])], [[14], move(t => { const k = 1 - press(t); return [.45 * k, -.3 * k, wave(t, -.12, .18, .9) + .1 * k]; })]],
+  pero: [[[0, 1, 2, 3], move(t => { const p = line.getPointAt(wave(t, .2, .88, .8)); return [p.x, p.y + 1.6, 0]; })]],
+  // houses
+  uy: [[[8], hinge(-.63, .78, t => -1.15 * soft(wave(t, 0, 1, .95)))]],
+  ichki: [[range(17, 20), turn(-1.14, -.74, t => .1 * Math.sin(t * 1.5))], [range(21, 25), turn(-1.14, -.74, t => .1 * Math.sin(t * 1.5 + 1.1))], [[11], size(1.32, .55, -.9, t => wave(t, .9, 1.12, 1.6))], [[12], turn(.1, .75, t => .05 * Math.sin(t * 1.2))]],
+  landshaft: [[[2, 3], -1, -.9], [[4, 5], .95, -.9], [[6, 7], -1.5, -.9], [[8], -.1, -.8], [[9], .42, -.8]].map(([L, x, y], i) => [L, turn(x, y, t => .07 * Math.sin(t * 1.3 + i * .8))]).concat([[[22], size(1.42, -.39, .02, t => wave(t, .8, 1.35, 1.8))], [[24], size(-.72, -.39, 1.2, t => wave(t, .8, 1.35, 1.8, 1))]]),
+  kecha: [[[16], move(t => [.12 * Math.sin(t * .6), .12 * Math.sin(t * .8), 0])], [[11, 12], size(-1.4, .18, 1.1, t => wave(t, .8, 1.03, 1.5))], [[14, 15], size(1.4, .18, 1.1, t => wave(t, .8, 1.03, 1.5, 1.2))]],
+  // integration
+  almashuv: [...[[0, 1], [2, 3], [4, 5]].map((L, i) => [L, move(t => [.2 * turnOf(t, i, 7, 4.2), 0, 0])]), ...[[10, 11], [8, 9], [6, 7]].map((L, i) => [L, move(t => [-.2 * turnOf(t, i + 3.5, 7, 4.2), 0, 0])]), [[12, 13], turn(0, 0, t => -.14 * Math.sin(t * 1.5))], [[14, 15], turn(0, 0, t => -.14 * Math.sin(t * 1.5))]],
+  vilka: [[range(0, 4), move(t => [wave(t, .1, -.24, 1.4), 0, 0])], [range(5, 8), move(t => [wave(t, 0, .16, 1.4), 0, 0])]],
+  // data
+  halqa: [[[0], move(t => [.2 * wave(t, 0, 1, 1.2), .42 * wave(t, 0, 1, 1.2), 0])], [[1], move(t => [-.14 * wave(t, 0, 1, 1.2, -1), .01, 0])]],
+  tolqin: [...[[1, 2], [3, 4], [5, 6]].map((L, i) => [L, move(t => [0, .13 * Math.sin(t * 1.7 + i * 2), 0])]), [[7], size(.75, -.07, -.15, t => wave(t, .7, 1.15, 1.7))]],
+  baza: [[[0, 1, 2], spin(0, 0, t => .5 * Math.sin(t * .9))], [[3, 4, 5], spin(0, 0, t => -.6 * Math.sin(t * .9))], [[6, 7, 8], (M, t) => M.makeTranslation(0, wave(t, 0, .2, .9), 0).multiply(B.makeRotationY(.5 * Math.sin(t * .9)))]],
+  tahlil: [...[[-.5, 1.75, .2], [.3, 1.95, -.3], [.62, 1.7, .3], [-.1, 1.7, -.1]].map(([x, y, z], i) => [[9 + i], (M, t) => { const u = frac(t / 3.4 + i * .25), k = Math.max(.05, Math.min(1, u / .08, (1 - u) / .08)); return around(M, x, y, z, B.makeScale(k, k, k)).premultiply(A.makeTranslation(-x * u, -(y + 1.05) * u ** 1.4, -z * u)); }]), [[13], size(0, -1.22, 0, beat)]],
+  // security
+  himoya: [[[2], move(t => [0, .95 * Math.sin(t * 1.1), 0])], [[1], size(0, .04, .3, t => wave(t, .93, 1.07, 2.2))]],
+  gumbaz: [[-1.1, .62, .82], [.78, .86, .73], [-.04, 1.1, .53], [1.77, .06, -.18], [-1.85, -.12, -.11]].map(([x, y, z], i) => { const d = Math.hypot(x, y + .8, z); return [[6 + i * 2, 7 + i * 2], move(t => { const k = .3 * Math.abs(Math.sin(t * 1.5 + i * 1.25)) / d; return [x * k, (y + .8) * k, z * k]; })]; }),
+  antifraud: [[[7], move(t => [0, .3 * press(t), 0])]],
+  // servers: the blades come forward one after another
+  server: Array.from({ length: 11 }, (_, g) => [BLADES.flatMap((L, k) => k % 11 === g ? L : []), move(t => [0, 0, .3 * turnOf(t, g * 4 % 11, 11, 5.5)])]),
+  serverlar: [[range(7, 13), move(t => [wave(t, -.42, .22, 1.1), 0, 0])], [[21, 22], move(t => [0, .1 * Math.sin(t * 1.6), 0])]],
+  // consulting
+  lampa: [[[6, 8, 10, 12], size(0, .62, 0, t => wave(t, .9, 1.14, 2.4))], [[7, 9, 11, 13], size(0, .62, 0, t => wave(t, .9, 1.14, 2.4, PI))], [[1], size(0, -.6, 0, t => wave(t, .94, 1.06, 2.4))]],
+  bino: [[0, 1, 2], [3, 4, 5], [11, 12, 13], [19, 20, 21], [7], [9], [15], [17], [23], [25]].map((L, i) => [L, move(t => [0, 0, .34 * turnOf(t, i ? i < 4 ? 1.6 : 3.2 + i * .12 : 0, 5, 3.6)])]),
+  strategiya: [[range(16, 21), move(t => { const k = press(t / 1.5); return [-.7 * k, .35 * Math.sin(k * PI), 0]; })], [[22, 23], move(t => { const k = press(t / 1.5 + 1.3); return [0, .15 * Math.sin(k * PI), .7 * k]; })]],
+  jamoa: [[5, 9, 13, 17, 21].map((k, i) => [range(k, k + 3), -.52 + i * .34]), [25, 28, 31, 34].map((k, i) => [[...range(k, k + 2), ...range(k + 12, k + 14)], -1.02 + i * .34])].flat().map(([L, y], i) => [L, grow(y, t => 1 - .85 * turnOf(t, i * 4 % 9, 9, 6.3))]).concat([[[4], hinge(-.18, .52, t => -1.1 * soft(wave(t, 0, 1, 1)))]]),
   // DevOps
   puls: [[[5], (M, t) => M.copy(board).multiply(around(C, 0, .1, 0, B.makeRotationZ(needle(t)))).multiply(boardBack)], [[8], grow(-.42, chart)], [[13], move(t => [0, (chart(t) - 1) * .92, 0])], ...bars(14, 4, -.62)],
+  pulsDark: [[[4], (M, t) => around(M, 0, .25, 0, B.makeScale(1, .45 + .6 * (beat(t) - 1) / .09, 1))]],   // the dark look has another drawing here: a screen with a heart line
   cheksiz: [.06, .32, .56, .82].map((u, i) => [[2 + i], runs(u)]),
   bulut: [[5, 0], [11, 1.1], [16, 2.2]].map(([k, late]) => [[k], move(t => [0, wave(t, -.26, .1, 2.2, -late), 0])]),
   // data
