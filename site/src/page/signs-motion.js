@@ -39,6 +39,8 @@ const chart = t => wave(t, .45, 1.05, 1.1) - .05 * Math.sin(t * 2.9);
 /* kinds that share a drawing with another kind: name of the kind -> the drawing. Two names, because the word under a sign belongs to its name */
 export const SAME = { saas: 'bulut', moliya: 'hisob', logistika: 'yuk', vazifa: 'royxat', ishyoli: 'jarayon', dublyaj: 'karnay', xatlar: 'xabar', avtomark: 'jarayon', bilim: 'baza', oqish: 'hujjat', ovoz: 'tolqin', bashorat: 'ustun', yaratish: 'kontent', ozserver: 'server', katta: 'qatlam', jonli: 'spido', taxmin: 'maqsad', risk: 'spido', moslik: 'audit', kuzatuv: 'monitorlar', konteyner: 'ombor', bazaish: 'baza', kochirish: 'almashuv' };
 export const MOTION = {
+  // the days of the attendance table come forward in turn
+  shifts: range(0, 4).map(i => [range(6 + i * 3, 8 + i * 3), move(t => [0, 0, .28 * turnOf(t, i, 5, 5)])]),
   dastur: [4, 5, 6].map((k, i) => [[k], move(t => [0, 0, .3 * turnOf(t, i, 4, 4)])]),
   uchd: [[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], spin(0, 0, t => .5 * Math.sin(t * .8))]],
   harakat: [[[12], move(t => [0, .85 * Math.abs(Math.sin(t * 2)), 0])], ...[0, 1, 2, 3, 4].map(i => [[1 + i * 2, 2 + i * 2], move(t => [0, .1 * turnOf(t, i, 6, 3), 0])])],

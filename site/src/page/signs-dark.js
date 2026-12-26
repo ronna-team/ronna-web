@@ -195,10 +195,15 @@ const T2 = {
 };
 function doiraYot(r, x, y, z) { return at(new THREE.TorusGeometry(r, .025, 10, 90), x, y, z); }
 Object.assign(T, T2);
+/* owner, 2026-12-27: HRM = the attendance table of the workers */
+Object.assign(T, {
+  shifts: () => { const q = [kaft(3.5, 2.6, .1, .16, 0, 0, 0, 0, .7), kaft(3.24, .34, .05, .08, 0, 1.03, .08, 1, 1.7)], C = [[1, 0, 0, 2, 0], [0, 1, 0, 0, 1], [0, 0, 2, 2, 0], [1, 0, 0, 1, 0]]; C.forEach((r, j) => { const y = .5 - j * .5; q.push([bir(kishi(-1.38, y - .04, .1, .25, 0).map(a => a[0])), j === 0 ? 1 : 0, { w: 2.4, e: .5 }]); });
+    for (let i = 0; i < 5; i++) for (const c of [0, 1, 2]) { const L = C.map((r, j) => r[i] === c && kaft(.42, .34, .1, .08, -.8 + i * .53, .5 - j * .5, .12, 0, 1)[0]).filter(Boolean); q.push([L.length ? bir(L) : at(box(.05, .05, .02, .01), -.8 + i * .53, 0, 0), c, { w: L.length ? 1.7 : .01, e: .5 }]); } return { q, bur: [.1, -.42, 0], ay: .4 }; },
+});
 /* every service: its own sign first, then the sign of each of its kinds in the order of the home (services.js; ai: its bosh list) */
 for (const k in SAME) T[k] = T[SAME[k]];
 const SH = {
-  ai: ['miya', 'oqim', 'jamoa', 'suhbat', 'operator', 'jarayon', 'monitorlar'], veb: ['veb', 'raketa', 'savat', 'telefon', 'yuk', 'dokon', 'taqvim', 'sayt', 'saas', 'dastur', 'oyin'], erp: ['kub', 'mijoz', 'qatlam', 'ombor', 'qalpoq', 'hujjat', 'odamlar', 'moliya', 'logistika', 'vazifa', 'ishyoli'],
+  ai: ['miya', 'oqim', 'jamoa', 'suhbat', 'operator', 'jarayon', 'monitorlar'], veb: ['veb', 'raketa', 'savat', 'telefon', 'yuk', 'dokon', 'taqvim', 'sayt', 'saas', 'dastur', 'oyin'], erp: ['kub', 'mijoz', 'qatlam', 'ombor', 'qalpoq', 'hujjat', 'shifts', 'moliya', 'logistika', 'vazifa', 'ishyoli'],
   aiToliq: ['miya', 'jamoa', 'suhbat', 'operator', 'hisob', 'kadr', 'jarayon', 'pazl', 'oqim', 'monitorlar', 'zavod', 'yurak', 'nihol', 'bilim', 'oqish', 'ovoz', 'bashorat', 'yaratish', 'ozserver'],   // the page of AI shows all twelve kinds
   uiux: ['kursor', 'mobildiz', 'webdiz', 'koz', 'aylana', 'ekran', 'pero', 'uchd', 'harakat'], uy: ['ichki', 'ichki', 'uy', 'landshaft', 'kecha'], integratsiya: ['pazl', 'almashuv', 'tolov', 'xabar', 'vilka'], data: ['ustun', 'halqa', 'savol', 'tolqin', 'karnay', 'baza', 'katta', 'jonli', 'taxmin'],
   himoya: ['himoya', 'gumbaz', 'antifraud', 'barmoq', 'qongiz', 'risk', 'moslik', 'kuzatuv'], devops: ['server', 'serverlar', 'cheksiz', 'bulut', 'puls', 'tarmoq', 'konteyner', 'bazaish', 'kochirish'], yordam: ['garnitura', 'yangilash', 'spido', 'royxat', 'gayka'], konsalting: ['lampa', 'audit', 'zina', 'tahlil', 'bino'],
