@@ -51,13 +51,55 @@
     if (before) before.insertAdjacentElement('beforebegin', d); else after.insertAdjacentElement('afterend', d);
     var b = d.firstChild, open = function (y) { d.classList.toggle('on', y); b.setAttribute('aria-expanded', y); };
     b.addEventListener('click', function () { open(!d.classList.contains('on')); });
+    ['pointerover', 'pointerdown', 'focusin'].forEach(function (n) { d.addEventListener(n, function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('data-t') !== L.now) bring(a.getAttribute('data-t')); }, { passive: true }); });
     document.addEventListener('click', function (e) { if (!d.contains(e.target)) open(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); b.focus(); } });
     d.addEventListener('click', function (e) {
       var a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); var t = a.getAttribute('data-t'); open(false); if (t === L.now) return;
-      var kept = L.keep(t); location.href = L.to(t) + (kept ? '' : '?lang=' + t) + location.hash;
+      if (d.dataset.busy) return; d.dataset.busy = 1; d.lastChild.style.transition = 'none'; setTimeout(function () { delete d.dataset.busy; d.lastChild.style.transition = ''; }, 6000);   // the list goes at once: it must not stay in the old picture
+      // this page stays alive until the other one is in the browser, at most three seconds
+      Promise.race([bring(t), new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
+        var kept = L.keep(t); try { sessionStorage.setItem('ronna-swap', JSON.stringify(place(t, !e.detail))); } catch (e) { }
+        var s = document.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; document.head.appendChild(s);
+        location.href = L.to(t) + (kept ? '' : '?lang=' + t) + location.hash;
+      });
     });
   }
+  /* the files of the same page in the other language: the ones this page has used, under their addresses there */
+  var brought = {};
+  function bring(t) {
+    if (brought[t]) return brought[t];
+    var home = L.to(L.now).slice(0, L.to(L.now).length - L.page.length), there = L.to(t).slice(0, L.to(t).length - L.page.length), text = '', get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); };
+    var F = performance.getEntriesByType('resource').map(function (r) { return r.name.split(/[?#]/)[0]; }).filter(function (u, i, A) { return u.indexOf(home) === 0 && /\.(js|css)$/.test(u) && A.indexOf(u) === i; }).map(function (u) { return u.slice(home.length); }), own = F.filter(function (f) { return /^assets\//.test(f); });
+    return brought[t] = Promise.all([L.to(t), there].concat(own.map(function (f) { return there + f; })).map(get)).then(function (A) {
+      text = A.join('\n'); var marks = {}, m = /RonnaV=(\{[^}]*\})/.exec(text); try { marks = JSON.parse(m[1]); } catch (e) { }
+      return Promise.all(F.filter(function (f) { return own.indexOf(f) < 0; }).map(function (f) { var v = marks[f.replace(/^_blocks\//, '')], q = v ? 0 : text.indexOf(f.replace(/^services\//, '') + '?v='); if (!v && q >= 0) v = text.substr(q + f.replace(/^services\//, '').length + 3, 8); return get(there + f + (v ? '?v=' + v : '')); }));
+    });
+  }
+  /* where the visitor stands: the section on the screen and how far into it, the kind of service, the line under the word, what is typed */
+  var PARTS = 'section,footer,#story,.vr-tr,.yx-tr';
+  function place(t, key) {
+    var A = [].slice.call(document.querySelectorAll(PARTS)), n = -1; A.forEach(function (e, i) { var r = e.getBoundingClientRect(); if (r.height && r.top <= 1 && r.bottom > 1) n = i; });
+    var r = n < 0 ? null : A[n].getBoundingClientRect(), P = document.querySelector('.vr-tm'), Z = window.RonnaYulduz;
+    return { to: t, key: key, at: Date.now(), y: scrollY, n: n, k: r ? -r.top / r.height : 0, tur: P && P.hozir ? P.hozir() : 0, oi: Z && Z.hozir ? Z.hozir() : 0, typed: [].map.call(document.querySelectorAll('form input,form textarea'), function (i) { return /checkbox|radio|file|hidden/.test(i.type) ? '' : i.value; }) };
+  }
+  /* the new page: brought to the same place under the old picture, then the old picture goes */
+  function settle() {
+    var W = L.swap, t0 = performance.now(), still = 0, was = -1, turned = false, typed = false, lead = null; if (!W) return;
+    (function look() {
+      var A = document.querySelectorAll(PARTS), e = A[W.n], r = e && e.getBoundingClientRect(), y = r && r.height ? r.top + scrollY + W.k * r.height : W.y, P = document.querySelector('.vr-tm'), n = performance.now();
+      if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' });
+      var stage = document.querySelector('.vr-tm,.yx-b'), q = stage && stage.getBoundingClientRect(), seen = q && q.height && q.top < innerHeight && q.bottom > 0, home = document.getElementById('story');
+      if (P && P.hozir && seen && W.tur && !turned && still > 6 && window.RonnaTimsol) turned = P.tur(W.tur) !== false;
+      var I = document.querySelectorAll('form input,form textarea'); if (!typed && I.length === W.typed.length) { typed = true; W.typed.forEach(function (v, i) { if (v) { I[i].value = v; I[i].dispatchEvent(new Event('input', { bubbles: true })); } }); }
+      still = Math.abs(scrollY - was) < 1 ? still + 1 : 0; was = scrollY;
+      var ready = document.readyState === 'complete' && still > 3 && (!home || document.getElementById('body') && document.getElementById('body').firstChild && (!window.RonnaBoot || RonnaBoot.open)) && (!seen || stage.querySelector('canvas:not(.yx-oq)') && (!P || !W.tur || turned));
+      if (!ready) lead = null; else if (lead === null) lead = n;
+      if (lead !== null && n - lead > (seen ? 620 : 260) || n - t0 > 4500) return done(); setTimeout(look, 16);
+    })();
+    function done() { L.swap = null; document.documentElement.classList.add('rl-go'); setTimeout(function () { var s = document.getElementById('ronna-swap'); if (s) s.remove(); document.documentElement.classList.remove('rl-go'); var b = W.key && document.querySelector('.lang-b'); if (b) b.focus({ preventScroll: true }); }, 500); }
+  }
+  settle();
   function go() { if (document.querySelector('.lang')) return; var h = document.querySelector('.ntools [data-theme-toggle]'), n = document.querySelector('.tu-top nav'); if (h) put(h); else if (n) put(null, n); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

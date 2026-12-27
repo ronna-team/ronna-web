@@ -51,7 +51,7 @@
   function boshla(el, tez) {
     var z = zarra(el, tez); if (!z || !z.P.length) { el.classList.remove('chg-y'); return; } toxta(el); spr = spr || sprite();
     var V = document.documentElement.clientWidth, a = Math.max(0, Math.min(130, z.B.left)), b = Math.max(0, Math.min(170, V - z.B.right)), t = 90, pr = Math.min(devicePixelRatio || 1, 2), c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.width = Math.round((z.w + a + b) * pr); c.height = Math.round((z.h + 2 * t) * pr);
-    c.style.cssText = 'left:' + -a + 'px;top:' + -t + 'px;width:' + (z.w + a + b) + 'px;height:' + (z.h + 2 * t) + 'px'; el.appendChild(c); G.push({ el: el, c: c, x: c.getContext('2d'), z: z, a: a, t: t, pr: pr, u: 0, D: tez ? 1.25 : 1.9 }); if (!raf) { last = 0; raf = requestAnimationFrame(kadr); }
+    c.style.cssText = 'left:' + -a + 'px;top:' + -t + 'px;width:' + (z.w + a + b) + 'px;height:' + (z.h + 2 * t) + 'px'; el.appendChild(c); G.push({ el: el, c: c, x: c.getContext('2d'), z: z, a: a, t: t, pr: pr, u: 0, D: window.RonnaLang && RonnaLang.swap ? .05 : tez ? 1.25 : 1.9 }); if (!raf) { last = 0; raf = requestAnimationFrame(kadr); }
   }
   function toxta(el) { G = G.filter(function (g) { if (g.el !== el) return true; g.c.remove(); return false; }); }
   function kadr(now) {

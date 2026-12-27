@@ -32,7 +32,7 @@
   var CH = function (n, e) { if (window.RonnaChang && RonnaChang[n]) RonnaChang[n](e); };   // the settled word stays dust and glows
   function to(t, st) { t.st = st; t.t = 0; if (st === 'out' || st === 'hid') CH('och', t.el); if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
   /* ---- offers under the big Ronna: both halves leave as dust together, the next phrase gathers in their place (owner, 2026-12-26) ---- */
-  var OF = null, oi = 0;
+  var OF = null, oi = 0, SW = function () { return window.RonnaLang && RonnaLang.swap; };   // SW: the language was changed just now, the words stand at once
   var VAQT = { out: .7, in: 1.3, show: 2.2 };   // seconds: leaves, gathers, stays to be read (owner, 2026-12-26: faster, just enough to read)
   function shares(S) { var n = 0, all = 0; S.forEach(function (t, j) { all += (OF ? OF[oi][j] : t.el.textContent).length; }); S.forEach(function (t, j) { t.f0 = n / all; n += (OF ? OF[oi][j] : t.el.textContent).length; t.f1 = n / all; }); }
   function offers() {
@@ -45,7 +45,7 @@
     if (!on) { if (t.st !== 'hid') { if (t.sm && OF) t.el.textContent = OF[oi][t.oj]; t.st = 'hid'; CH('och', t.el); t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
     if (t.st === 'show') { if (t.t > 13 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 5.6 : 7)) to(t, 'out'); return; }
-    var sh = t.sm && t.st === 'in' ? (window.RonnaBelgi || {}).sh || 0 : 0, D = t.sm && OF ? VAQT[t.st] : t.st === 'in' ? [2.1, 2.6, 2.9, 2.5, 2.6][sh] : 1.35, u = t.t / D, red = t.cls === 'r';
+    var sh = t.sm && t.st === 'in' ? (window.RonnaBelgi || {}).sh || 0 : 0, D = t.sm && OF ? VAQT[t.st] : t.st === 'in' ? [2.1, 2.6, 2.9, 2.5, 2.6][sh] : 1.35, u = t.t / (SW() && t.st === 'in' ? .04 : D), red = t.cls === 'r';
     if (t.st === 'in' && u > (sh ? .8 : .72) && t.el.classList.contains('yz-off')) { t.el.classList.remove('yz-off'); CH('yon', t.el); }
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else if (t.sm) { t.el.textContent = OF[oi][t.oj]; to(t, 'hid'); } else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = LQ ? 'source-over' : 'lighter'; var G = t.g, kk = t.yur ? .5 : 1; if (!G) return;
@@ -103,7 +103,7 @@
   function init() {
     stage = document.getElementById('stage') || document.querySelector('#story .stage'); if (!stage) return; var GAL = !document.getElementById('stage'), de = document.documentElement; pos = GAL ? (de.dataset.variant === 'a' ? POS.gala : POS.gal) : POS[de.dataset.shakl] || null; cv = document.createElement('canvas'); LQ = de.dataset.theme === 'light'; cv.id = 'yz-cv'; cv.setAttribute('aria-hidden', 'true'); stage.appendChild(cv); x = cv.getContext('2d'); spr = sprite();
     stage.querySelectorAll('.stg').forEach(function (st, i) { var h = st.querySelector('h1,h2'); if (!h) return; h.setAttribute('aria-label', [].map.call(h.querySelectorAll('.ln'), function (l) { return l.textContent; }).join(' ') || h.textContent); h.querySelectorAll('.ln').forEach(function (ln, j, all) { var em = ln.querySelector('em'); T.push(word(em || ln, em ? 'r' : ln.classList.contains('dim') ? 'd' : 'w', i === 0 && j === all.length - 1)); T[T.length - 1].ln = ln; }); });
-    var S4 = document.documentElement.dataset.belgi === 'soz' ? T.filter(function (t) { return t.el.closest('.s4'); }) : []; S4.forEach(function (t, j) { t.sm = true; t.oj = j; }); if (S4.length === 2 && window.RonnaOffers) OF = window.RonnaOffers; shares(S4);
+    var S4 = document.documentElement.dataset.belgi === 'soz' ? T.filter(function (t) { return t.el.closest('.s4'); }) : []; S4.forEach(function (t, j) { t.sm = true; t.oj = j; }); if (S4.length === 2 && window.RonnaOffers) OF = window.RonnaOffers; if (OF && SW() && OF[SW().oi]) { oi = SW().oi; S4.forEach(function (t, j) { t.el.textContent = OF[oi][j]; }); } shares(S4);
     if (OF && RM) setInterval(function () { if (document.hidden) return; oi = (oi + 1) % OF.length; S4.forEach(function (t, j) { t.el.textContent = OF[oi][j]; }); }, 5000);   // less motion asked: the words just change
     if (GAL) {   // Galaktika: its own engine moves the headlines; here only the first line changes word by word and the stars are born
       var p0 = document.getElementById('p0'), h1 = p0.querySelector('h1'), p1 = document.getElementById('p1'), hl = p1 && p1.querySelector('.hl'), em; h1.setAttribute('aria-label', h1.textContent); h1.innerHTML = '<span style="display:block">' + BOSH + '</span><em style="display:block;white-space:nowrap">' + ROT[0] + '</em>'; em = h1.querySelector('em'); T.push(word(em, 'r', true)); T[0].ln = p0;
@@ -130,6 +130,6 @@
       for (var i = 0; i < S.length; i++) { var s = S[i], r = R0 * (.42 + .75 * s[1]), a = s[0] + ang * (1.9 - s[1]) * 2 + 1.7 * Math.log(.4 + s[1]), X = ox + Math.cos(a) * r, Y = oy + Math.sin(a) * r * .56, z = .7 + s[2] * 1.7; if (X < -5 || Y < -5 || X > w + 5 || Y > h + 5) continue; g.globalAlpha = (.25 + .6 * s[3]) * (.7 + .3 * Math.sin(t / 1000 * (1 + 2 * s[2]) + s[0] * 9)); g.fillStyle = s[3] > .72 ? '#FFF1E8' : s[3] > .35 ? '#FF7A55' : '#D31A20'; g.fillRect(X, Y, z, z); if (s[2] > .97) { g.globalAlpha *= .9; g.drawImage(spr, X - 9, Y - 9, 18, 18); } } g.globalAlpha = 1; if (RM) vis = false; }
     new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !vis) { vis = true; last = 0; requestAnimationFrame(tick); } else if (!v) vis = false; }).observe(sec); new ResizeObserver(sz).observe(sec); sz();
   }
-  window.RonnaYulduz = { qayta: function () { T.forEach(function (t) { if (t.sm) { CH('och', t.el); t.st = 'hid'; t.el.classList.add('yz-off'); } }); ko = kt = 0; }, frame: frame, forma: forma, qosh: function (el) { var t = word(el, 'w'); t.yur = true; T.push(t); YL.push({ w: t, i: YL.length, k: [2, 3, 1, 0][YL.length % 4], t: -1, d: Array.from({ length: 64 }, function () { return [Math.random() * TAU, Math.random(), Math.random()]; }) }); } };   // qosh: a small moving label also gathers from dust
+  window.RonnaYulduz = { hozir: function () { return oi; }, qayta: function () { T.forEach(function (t) { if (t.sm) { CH('och', t.el); t.st = 'hid'; t.el.classList.add('yz-off'); } }); ko = kt = 0; }, frame: frame, forma: forma, qosh: function (el) { var t = word(el, 'w'); t.yur = true; T.push(t); YL.push({ w: t, i: YL.length, k: [2, 3, 1, 0][YL.length % 4], t: -1, d: Array.from({ length: 64 }, function () { return [Math.random() * TAU, Math.random(), Math.random()]; }) }); } };   // qosh: a small moving label also gathers from dust
   init();
 })();
