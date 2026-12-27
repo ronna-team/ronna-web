@@ -17,7 +17,7 @@ The website of Ronna, a full-cycle IT company. The interface language is Uzbek.
 | `site/public/_blocks` | Shared parts: pages, service types, dust effects, screens |
 | `site/public/_ds` | Design system tokens and styles |
 | `site/public/_blocks/shared/send-request.js` | Sends both order forms, with Google reCAPTCHA |
-| `site/public/_blocks/shared/analytics.js` | Google Analytics for every page; the measurement ID goes here |
+| `site/public/_blocks/shared/analytics.js` | Google Tag Manager for every page, with Google Analytics inside it; the container ID goes here |
 | `forms` | The Go service that checks reCAPTCHA and mails each request |
 | `build.sh` | Builds the site into `site-<time>/ronna-web` |
 
@@ -36,4 +36,4 @@ npm run build
 - Search engines are kept out until the repository variable `SITE_INDEXABLE` is `true`; the release then also has a `sitemap.xml`.
 - The contact details are samples.
 - The order forms send only on ronna.uz, and only once `SITE_KEY` is set in `send-request.js`. Everywhere else they say they are a sample. Setup: `forms/README.md`.
-- Google Analytics counts only on ronna.uz (`ID` in `analytics.js`).
+- Google Tag Manager loads only on ronna.uz (`ID` in `analytics.js`). Google Analytics is set up in the container, so its own tag must not be added to the site.
