@@ -1,0 +1,48 @@
+(ronna) {
+	encode zstd gzip
+
+	handle /api/* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy 127.0.0.1:8090
+	}
+
+	handle {
+		root /srv/ronna/current/site
+
+		# These addresses change with their content, so browsers may keep them. Everything else is asked for again.
+		@hashed expression `{query.v} != "" || path_regexp('/(assets/|services/[^/]+-[A-Za-z0-9_-]{8}[.]js$)')`
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header ?Cache-Control no-cache
+
+		file_server
+	}
+
+	handle_errors 404 {
+		root /srv/ronna/current/site
+		rewrite /404.html
+		header Cache-Control no-store
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+ronna.uz {
+	header Strict-Transport-Security max-age=31536000
+	import ronna
+}
+
+www.ronna.uz {
+	redir https://ronna.uz{uri} permanent
+}
+
+# Only reachable from the server itself: the release check, and a preview before DNS points here.
+http://localhost:8080 {
+	bind 127.0.0.1
+	import ronna
+}
