@@ -9,7 +9,7 @@ A version tag on `main` builds the site, prepares it for the root of ronna.uz an
 | `prepare.mjs` | rewrites `/ronna-web/` and GitHub Pages addresses to `https://ronna.uz/`; stops the release if one is left or leads nowhere |
 | `ronna-release` | on the server: unpack, switch, check, keep the last 5. The deploy key can run nothing else |
 | `remote.sh` | calls `ronna-release` over SSH with the pinned host key |
-| `server-setup.sh` | Caddy, users, firewall, SSH with keys only |
+| `server-setup.sh` | Caddy, users, firewall, SSH with keys only, logs kept for 30 days |
 | `Caddyfile`, `ronna-forms.service`, `ronna-forms.env.example` | HTTPS and files, the form receiver, its settings |
 
 ## Set up once
@@ -38,6 +38,8 @@ ssh -t user@server 'sudo bash deploy/server-setup.sh "$(cat ronna-deploy.pub)"'
 6. Add a tag ruleset for `v*`, so that only the people who may release can create, move or delete these tags.
 
 ## Release
+
+Before the first one, write the company's 9-digit tax number between the quotes in `site/company.json`. The privacy policy shows it, and a release stops while it is missing.
 
 ```bash
 git tag v1.0.0 && git push origin v1.0.0

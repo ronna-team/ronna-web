@@ -19,13 +19,17 @@ type request struct {
 	Details     string    `json:"details"`
 	Page        string    `json:"page"`
 	Language    string    `json:"language"`
+	Consent     bool      `json:"consent"` // the visitor ticked the consent box
 	Score       float64   `json:"score"`
 }
 
 var errInvalid = errors.New("invalid request")
 
-// clean trims every field, keeps single-line fields on one line and checks lengths.
+// clean refuses a request without consent, trims every field, keeps single-line fields on one line and checks lengths.
 func (r *request) clean() error {
+	if !r.Consent {
+		return errInvalid
+	}
 	for _, f := range []struct {
 		value    *string
 		min, max int

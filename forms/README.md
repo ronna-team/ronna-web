@@ -25,15 +25,15 @@ Both send through `site/public/_blocks/shared/send-request.js`, in all three lan
 ## How a request travels
 
 1. The visitor starts to fill the form, and the page fetches Google's script. A page nobody types on loads nothing from Google.
-2. On send, the page gets a token and posts it with the fields to `POST /api/request`.
+2. The visitor ticks the consent box; without it nothing is sent. On send, the page gets a token and posts it with the fields and `consent: true` to `POST /api/request`.
 3. The service checks the token with Google: valid, action `request`, our host, score 0.5 or more.
-4. The request is written to disk, and only then does the visitor see "sent".
+4. The request is written to disk, with the consent, and only then does the visitor see "sent".
 5. The mail goes out at once. If the mail server refuses, it is tried again after 1, 2, 4 ... up to 60 minutes. The file is deleted after the mail server has taken it.
 
 | Answer | When | The visitor is told |
 | --- | --- | --- |
 | 202 | saved | sent, we will contact you |
-| 400 | wrong or oversized fields | check the details |
+| 400 | wrong or oversized fields, or no consent | check the details |
 | 403 | no token, or Google said no | press again or call |
 | 429 | more than 10 tries in 10 minutes from one address | try in 10 minutes |
 | 503 | Google cannot be reached, wrong secret, disk trouble | try a little later or call |

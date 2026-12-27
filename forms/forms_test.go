@@ -8,6 +8,7 @@ import (
 	"errors"
 	"io"
 	"mime"
+	"mime/quotedprintable"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -36,7 +37,7 @@ type stubStore struct {
 func (s *stubStore) add(r request) error { s.got = append(s.got, r); return s.err }
 func (s *stubStore) status() string      { return "ok" }
 
-const goodForm = `{"token":"t","name":" Aziz ","contactType":"Telefon","contact":"+998 90 123 45 67","service":"ERP va CRM","details":"Ombor\nva savdo","page":"/services/erp/","language":"uz"}`
+const goodForm = `{"token":"t","name":" Aziz ","contactType":"Telefon","contact":"+998 90 123 45 67","service":"ERP va CRM","details":"Ombor\nva savdo","page":"/services/erp/","language":"uz","consent":true}`
 
 func post(h http.Handler, body string, edit ...func(*http.Request)) int {
 	r := httptest.NewRequest("POST", "/api/request", strings.NewReader(body))
@@ -66,6 +67,8 @@ func TestHandlerStatus(t *testing.T) {
 		"disk full":          {captcha: ok, body: goodForm, saveErr: errors.New("full"), want: 503, saved: 1},
 		"not json":           {captcha: ok, body: `name=x`, want: 400},
 		"no name":            {captcha: ok, body: strings.Replace(goodForm, " Aziz ", " ", 1), want: 400},
+		"no consent":         {captcha: ok, body: strings.Replace(goodForm, `"consent":true`, `"consent":false`, 1), want: 400},
+		"consent left out":   {captcha: ok, body: strings.Replace(goodForm, `,"consent":true`, "", 1), want: 400},
 		"too large":          {captcha: ok, body: strings.Replace(goodForm, "Ombor", strings.Repeat("x", maxBody), 1), want: 400},
 		"details too long":   {captcha: ok, body: strings.Replace(goodForm, "Ombor", strings.Repeat("x", 3001), 1), want: 400},
 		"form from elsewhere": {captcha: ok, body: goodForm, want: 400,
@@ -263,13 +266,16 @@ func TestQueueIsBounded(t *testing.T) {
 }
 
 func TestMessageCannotBeForged(t *testing.T) {
-	r := request{ID: "1", Name: "Aziz\r\nBcc: x@evil.uz", ContactType: "Email", Contact: "aziz@example.uz", Service: "Sun'iy intellekt", Details: "Salom\r\n.\r\nBcc: y@evil.uz", Received: time.Now()}
+	r := request{ID: "1", Name: "Aziz\r\nBcc: x@evil.uz", ContactType: "Email", Contact: "aziz@example.uz", Service: "Sun'iy intellekt", Details: "Salom\r\n.\r\nBcc: y@evil.uz", Received: time.Now(), Consent: true}
 	if err := r.clean(); err != nil {
 		t.Fatal(err)
 	}
 	m, err := mail.ReadMessage(strings.NewReader(string(smtpSender{From: "sayt@ronna.uz", To: "ariza@ronna.uz"}.message(r))))
 	if err != nil {
 		t.Fatal(err)
+	}
+	if body, _ := io.ReadAll(quotedprintable.NewReader(m.Body)); !strings.Contains(string(body), "Rozilik: berilgan") {
+		t.Errorf("the mail does not say that consent was given:\n%s", body)
 	}
 	subject, _ := new(mime.WordDecoder).DecodeHeader(m.Header.Get("Subject"))
 	if m.Header.Get("Bcc") != "" || m.Header.Get("Reply-To") != "<aziz@example.uz>" || subject != "Yangi ariza: Aziz Bcc: x@evil.uz, Sun'iy intellekt" {
