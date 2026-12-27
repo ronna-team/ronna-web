@@ -9,6 +9,7 @@ The website of Ronna, a full-cycle IT company. The interface language is Uzbek.
 | Path | What it holds |
 | --- | --- |
 | `site/index.html` | Entry page and the opening loader |
+| `site/i18n/translate.mjs` | Makes the Russian and English pages, and what search engines read: canonical and language links, schema.org data. All of it comes from each page's own `<title>` and description |
 | `site/src/page` | Home page: markup, styles, animation engine, dust signs |
 | `site/public/services` | One page per service |
 | `site/public/contact` | Contact page |
@@ -32,6 +33,7 @@ npm run build
 
 ## Status
 
+- Search engines are kept out until the repository variable `SITE_INDEXABLE` is `true`; the release then also has a `sitemap.xml`.
 - The contact details are samples.
 - The order forms send only on ronna.uz, and only once `SITE_KEY` is set in `send-request.js`. Everywhere else they say they are a sample. Setup: `forms/README.md`.
 - Google Analytics counts only on ronna.uz (`ID` in `analytics.js`).
