@@ -50,13 +50,15 @@
     d.innerHTML = '<button type="button" class="lang-b" aria-expanded="false" aria-label="' + NAMES[L.now] + '">' + FLAGS[L.now] + '</button><div class="lang-m">' + Object.keys(NAMES).map(function (t) { return '<a href="' + L.to(t) + '" data-t="' + t + '" lang="' + t + '" hreflang="' + t + '" title="' + NAMES[t] + '"' + (t === L.now ? ' aria-current="true"' : '') + '>' + FLAGS[t] + '<span>' + NAMES[t] + '</span></a>'; }).join('') + '</div>';
     if (before) before.insertAdjacentElement('beforebegin', d); else after.insertAdjacentElement('afterend', d);
     var b = d.firstChild, open = function (y) { d.classList.toggle('on', y); b.setAttribute('aria-expanded', y); };
-    b.addEventListener('click', function () { open(!d.classList.contains('on')); });
+    b.addEventListener('click', function () { open(!d.classList.contains('on')); ready(); });   // the other languages come while the list is being read
+    var ready = function () { if (navigator.connection && navigator.connection.saveData) return; Object.keys(NAMES).filter(function (t) { return t !== L.now; }).reduce(function (p, t) { return p.then(function () { return bring(t); }); }, Promise.resolve()); };
+    if (matchMedia('(hover:hover)').matches) b.addEventListener('pointerenter', ready, { once: true });
     ['pointerover', 'pointerdown', 'focusin'].forEach(function (n) { d.addEventListener(n, function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('data-t') !== L.now) bring(a.getAttribute('data-t')); }, { passive: true }); });
     document.addEventListener('click', function (e) { if (!d.contains(e.target)) open(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); b.focus(); } });
     d.addEventListener('click', function (e) {
       var a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); var t = a.getAttribute('data-t'); open(false); if (t === L.now) return;
-      if (d.dataset.busy) return; d.dataset.busy = 1; d.lastChild.style.transition = 'none'; setTimeout(function () { delete d.dataset.busy; d.lastChild.style.transition = ''; }, 6000);   // the list goes at once: it must not stay in the old picture
+      if (d.dataset.busy) return; d.dataset.busy = 1; d.lastChild.style.transition = 'none'; b.innerHTML = FLAGS[t]; setTimeout(function () { delete d.dataset.busy; d.lastChild.style.transition = ''; b.innerHTML = FLAGS[L.now]; }, 6000);   // the list goes at once: it must not stay in the old picture
       // this page stays alive until the other one is in the browser, at most three seconds
       Promise.race([bring(t), new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
         var kept = L.keep(t); try { sessionStorage.setItem('ronna-swap', JSON.stringify(place(t, !e.detail))); } catch (e) { }
