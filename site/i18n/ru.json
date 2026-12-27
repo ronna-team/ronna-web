@@ -1858,5 +1858,11 @@
 "Bitta mutaxassis, tayyor jamoa, texnik rahbar va boshqalar": "Один специалист, выделенная команда, технический руководитель и другое",
 "Audit, biznes tahlil, raqamlashtirish rejasi va boshqalar": "Аудит, бизнес-анализ, план цифровизации и другое",
 "Testlash, tezlik, yangilash, texnik yordam va boshqalar": "Тестирование, скорость, обновление, техподдержка и другое",
-"Ma'lumotlar ombori": "Хранилище данных"
+"Ma'lumotlar ombori": "Хранилище данных",
+"Bu sayt reCAPTCHA bilan himoyalangan.": "Сайт защищён reCAPTCHA.",
+"Google tekshiruvi ochilmadi. Internetni va reklama to'sqichini tekshirib, qayta bosing.": "Проверка Google не открылась. Проверьте интернет и блокировщик рекламы и нажмите ещё раз.",
+"Ma'lumotlar qabul qilinmadi. Ularni tekshirib, qayta bosing.": "Данные не приняты. Проверьте их и нажмите ещё раз.",
+"Google tekshiruvi arizani o'tkazmadi. Qayta bosing yoki bizga qo'ng'iroq qiling.": "Проверка Google не пропустила заявку. Нажмите ещё раз или позвоните нам.",
+"Juda ko'p urinish bo'ldi. 10 daqiqadan keyin qayta bosing.": "Слишком много попыток. Нажмите ещё раз через 10 минут.",
+"Ariza hozir qabul qilinmayapti. Birozdan keyin qayta bosing yoki bizga qo'ng'iroq qiling.": "Сейчас заявки не принимаются. Попробуйте чуть позже или позвоните нам."
 }

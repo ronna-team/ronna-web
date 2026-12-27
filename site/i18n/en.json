@@ -1850,5 +1850,11 @@
 "Bitta mutaxassis, tayyor jamoa, texnik rahbar va boshqalar": "Staff augmentation, dedicated team, technical lead and more",
 "Audit, biznes tahlil, raqamlashtirish rejasi va boshqalar": "Audit, business analysis, digitalisation plan and more",
 "Testlash, tezlik, yangilash, texnik yordam va boshqalar": "Testing, speed, updates, technical support and more",
-"Ma'lumotlar ombori": "Data warehouse"
+"Ma'lumotlar ombori": "Data warehouse",
+"Bu sayt reCAPTCHA bilan himoyalangan.": "This site is protected by reCAPTCHA.",
+"Google tekshiruvi ochilmadi. Internetni va reklama to'sqichini tekshirib, qayta bosing.": "Google's check did not open. Check your internet and ad blocker, then press again.",
+"Ma'lumotlar qabul qilinmadi. Ularni tekshirib, qayta bosing.": "The details were not accepted. Check them and press again.",
+"Google tekshiruvi arizani o'tkazmadi. Qayta bosing yoki bizga qo'ng'iroq qiling.": "Google's check did not let the request through. Press again or call us.",
+"Juda ko'p urinish bo'ldi. 10 daqiqadan keyin qayta bosing.": "Too many tries. Press again in 10 minutes.",
+"Ariza hozir qabul qilinmayapti. Birozdan keyin qayta bosing yoki bizga qo'ng'iroq qiling.": "Requests are not being accepted right now. Try again a little later or call us."
 }
