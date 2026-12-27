@@ -28,7 +28,7 @@ for (const t of LANGS) {
     const p = page(f, D), lost = p === '404.html', up = '../'.repeat(p.split('/').length - 1 + (t === 'uz' ? 0 : 1)) || './';
     const alt = lost ? '' : LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${HOST + BASE + (l === 'uz' ? '' : l + '/') + p}">`).join('');
     const html = readFileSync(f, 'utf8'); if (html.split('<head>').length !== 2) throw new Error('head: ' + f);
-    writeFileSync(f, html.replace('<head>', () => `<head><script>${script}('${t}','${lost ? BASE : up}','${p}')</script>${alt}`));
+    writeFileSync(f, html.replace('<head>', () => `<head><script>${script}('${t}','${lost ? BASE : up}','${p}')</script>${lost ? '' : `<script defer src="${'../'.repeat(p.split('/').length - 1) || './'}_blocks/shared/analytics.js"></script>`}${alt}`));
   }
 }
 // what a standing page needs to change its words by itself (words.js): the dictionaries as the browser holds the texts, without marks of html

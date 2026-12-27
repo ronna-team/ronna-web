@@ -44,7 +44,7 @@
       button.disabled = true; status.textContent = 'Yuborilmoqda';
       return token().then(function (t) { return post(Object.assign({ token: t, name: form.ism.value.trim(), contactType: form.tur.value, contact: form.aloqa.value.trim(), page: location.pathname, language: D.documentElement.lang }, fields)); })
         .then(function (k) { empty(form); return k; }, function (k) { return k; })
-        .then(function (k) { button.disabled = false; tell(k); return k; });
+        .then(function (k) { button.disabled = false; tell(k); if (k === 'sent' && window.gtag) window.gtag('event', 'generate_lead'); return k; });   // counted in Google Analytics (shared/analytics.js)
     }
   };
 })();
