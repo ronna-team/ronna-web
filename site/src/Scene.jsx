@@ -32,7 +32,7 @@ export default function Scene({ markup, steps }) {
       if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
       if (window.RonnaTheme) window.RonnaTheme.refresh();   // theme.js ran before React: give its button an icon now
       const flush = lateEvents();
-      try { for (const s of steps) await (s.load ? s.load() : addScript(s)); } finally { flush(); }
+      try { for (const s of steps) if (!s.when || s.when()) await (s.load ? s.load() : addScript(s)); } finally { flush(); }
     })().catch(e => console.error(e));
   }, [steps]);
   return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: markup }} />;

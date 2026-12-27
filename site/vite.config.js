@@ -9,7 +9,7 @@ const preloadOpening = {
     order: 'post',
     handler(html, { bundle }) {
       if (!bundle) return html;
-      const scripts = [...readFileSync(new URL('./src/page/index.jsx', import.meta.url), 'utf8').matchAll(/src: '([^']+)'/g)].map(m => `<link rel="preload" as="script" href="${m[1]}">`);
+      const scripts = [...readFileSync(new URL('./src/page/index.jsx', import.meta.url), 'utf8').matchAll(/src: '([^']+)' \}/g)].map(m => `<link rel="preload" as="script" href="${m[1]}">`);
       const chunks = Object.keys(bundle).filter(f => /assets\/(engine|three\.module)-.*\.js$/.test(f)).map(f => `<link rel="modulepreload" crossorigin href="/ronna-web/${f}">`);
       /* The style files keep their order but no longer hold back the first picture: the loader is seen as soon as this page arrives. window.RonnaCss tells when all of them are in; the page starts after that. */
       let n = 0;

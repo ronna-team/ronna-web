@@ -449,9 +449,8 @@ let wordB = -99, W_ = 1, H_ = 1, top = 0, len = 1, far = 1;
 function measure() { top = story.getBoundingClientRect().top + scrollY; len = Math.max(1, story.offsetHeight - innerHeight); }
 function size() { const r = stage.getBoundingClientRect(); W_ = r.width; H_ = r.height; const asp = W_ / H_, pr = DPR * q01; camera.aspect = asp; camera.fov = asp < 1.6 ? Math.min(64, 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * 1.6 / asp) * 180 / Math.PI) : 45; far = asp < 1 ? Math.max(1.0001, .75 / asp) : 1; renderer.setPixelRatio(pr); renderer.setSize(W_, H_, false); composer.setPixelRatio(pr); composer.setSize(W_, H_); measure(); zones(); }
 /* the word gathers by the clock: f runs from the scattered grains to the finished word */
-const SWAP = window.RonnaLang && window.RonnaLang.swap;   // the language was changed just now: the word already stands
-let born = SWAP ? 2.1 : 0; const wordAt = dt => { born += dt; const u = cl(born / 2.1); return .645 + .255 * (1 - Math.pow(1 - u, 1.7)); };
-let at = 0, last = 0, time = 0, dustT = 0, inten = SWAP ? .34 : 0, vis = true, mA = 0, n = 0, slow = 0; const mN = new THREE.Vector2(), mS = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 2), hit = new THREE.Vector3(), v = new THREE.Vector3();
+let born = 0; const wordAt = dt => { born += dt; const u = cl(born / 2.1); return .645 + .255 * (1 - Math.pow(1 - u, 1.7)); };
+let at = 0, last = 0, time = 0, dustT = 0, inten = 0, vis = true, mA = 0, n = 0, slow = 0; const mN = new THREE.Vector2(), mS = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 2), hit = new THREE.Vector3(), v = new THREE.Vector3();
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { mN.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); mA = 1; }, { passive: true });
 new IntersectionObserver(([e]) => { vis = e.isIntersecting; last = 0; }).observe(story);
 const yer = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), mT = new THREE.Vector2(), nq = new THREE.Vector3(); let ust = false;
@@ -485,4 +484,4 @@ function frame(now) {
 size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); if (document.fonts) document.fonts.ready.then(zones); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; });
 window.__signal = () => ({ shakl: 'iplar', pos: +at.toFixed(3), quality: q01, gl: true });
-if (document.documentElement.dataset.xiz === '4') { if (WORD && !SWAP) setTimeout(() => import('./signs.js'), 1800); else import('./signs.js'); }   // the signs of the services
+if (document.documentElement.dataset.xiz === '4') { if (WORD) setTimeout(() => import('./signs.js'), 1800); else import('./signs.js'); }   // the signs of the services
