@@ -4,7 +4,7 @@
    RonnaRequest.send(form, status, fields)   status = the line in the form that tells how it went; fields = what is sent besides name and contact */
 (function () {
   'use strict';
-  var SITE_KEY = '', URL = '/api/request', HOSTS = ['ronna.uz', 'www.ronna.uz'], ACTION = 'request', WAIT = 20000;
+  var SITE_KEY = '6Le-AVIuAAAAALZYedhAVXMDi-ja39AkNplvNap9', URL = '/api/request', HOSTS = ['ronna.uz', 'www.ronna.uz'], ACTION = 'request', WAIT = 20000;
   var live = !!SITE_KEY && HOSTS.indexOf(location.hostname) >= 0, D = document, captcha = null;
   // kind of message, its title, the message, and the line in the form when it says more than the message
   var SAY = {
