@@ -1,0 +1,63 @@
+#!/bin/bash
+# Installed as /usr/local/bin/ronna-release, the only command the deploy key can run:
+#   deploy <tag>      unpack the tar.gz on stdin (site/ and, if there is one, ronna-forms) and switch to it
+#   rollback [<tag>]  switch to a kept release, by default the one that was live before
+# A release that fails the check is switched back at once.
+set -euo pipefail
+
+ROOT=/srv/ronna
+KEEP=5
+CHECK=http://localhost:8080
+
+die() { echo "ronna-release: $*" >&2; exit 1; }
+live() { basename "$(readlink "$1" || true)"; }
+
+point() { ln -sfn "releases/$2" "$1.new" && mv -T "$1.new" "$1"; }
+
+start() {
+  point current "$1" || return 1
+  sudo /usr/bin/systemctl restart ronna-forms.service || return 1
+  [[ $(curl -fsS "$CHECK/version.txt") == "$(<current/site/version.txt)" ]] || return 1
+  [[ ! -e current/ronna-forms ]] || curl -fs --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:8090/healthz
+}
+
+switch() {
+  local next=$1 old; old=$(live current)
+  [[ -d releases/$next ]] || die "no release $next on the server"
+  if ! start "$next"; then
+    [[ -z $old || $old == "$next" ]] || start "$old" || die "$next failed, and so did going back to $old"
+    die "$next failed the check${old:+, $old is live}"
+  fi
+  [[ -z $old || $old == "$next" ]] || point previous "$old"
+  echo "live: $next"
+}
+
+unpack() {
+  local dir=releases/$1
+  [[ $1 != "$(live current)" ]] || die "$1 is already live, push a new tag"
+  rm -rf "$dir"
+  mkdir "$dir"
+  tar -xz --no-same-owner -C "$dir" && [[ -f $dir/site/index.html ]] || { rm -rf "$dir"; die "bad archive"; }
+  touch "$dir"   # prune goes by the time of arrival
+}
+
+prune() {
+  local r
+  # shellcheck disable=SC2012  # the names are checked tags
+  for r in $(ls -1t releases | tail -n "+$((KEEP + 1))"); do
+    [[ $r == "$(live current)" || $r == "$(live previous)" ]] || rm -rf "releases/$r"
+  done
+}
+
+read -r action tag extra <<<"${SSH_ORIGINAL_COMMAND:-$*}"
+[[ -z $extra && ( -z $tag || $tag =~ ^v[0-9][0-9A-Za-z.-]*$ ) ]] || die "expected a version tag like v1.2.0"
+
+cd "$ROOT"
+exec 9>.lock
+flock -n 9 || die "another release is running"
+
+case $action in
+  deploy) [[ -n $tag ]] || die "which tag?"; unpack "$tag"; switch "$tag"; prune ;;
+  rollback) tag=${tag:-$(live previous)}; [[ -n $tag ]] || die "no earlier release"; switch "$tag" ;;
+  *) die "use deploy <tag> or rollback [<tag>]" ;;
+esac
