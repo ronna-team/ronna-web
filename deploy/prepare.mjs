@@ -28,7 +28,11 @@ for (const f of files.filter(f => /\.(html|js|css|json|svg|txt|xml|webmanifest)$
   if (/ronna-web|\.github\.io/.test(text)) errors.push(`${f}: GitHub Pages address left`);
   if (text !== old) writeFileSync(path, text);
 }
-if (indexable) writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+if (indexable) {
+  const pages = files.filter(f => /(^|[\\/])index\.html$/.test(f)).map(f => SITE + f.split(sep).join('/').slice(0, -'index.html'.length)).sort();
+  writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+}
 
 // Every address written in the HTML and CSS must lead to a file. Links that scripts add in the browser are not seen here.
 const known = new Set(files.map(f => f.split(sep).join('/')));

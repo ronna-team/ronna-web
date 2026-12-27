@@ -1,7 +1,7 @@
 /* opening text from _blocks/shared/copy.js (same words on every design); Signal only decides line breaks and accents */
 (function () {
   var C = window.RonnaCopy; if (!C) return;
-C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'minot, biznes tizimlari, integratsiya, sun'iy intellekt, kiberxavfsizlik va DevOps. Maslahatdan qo'llab-quvvatlashgacha."; C.slogan = "Kelajak siz o'ylagandan yaqin.";   /* the motto: one place, change it here */
+C.title = "Ronna: to'liq siklli IT kompaniya"; C.slogan = "Kelajak siz o'ylagandan yaqin.";   /* the motto: one place, change it here */
   /* what stands under the big Ronna and changes every few seconds (picked by the owner, 2026-12-26). One place, change it here. "|" is where a phone breaks the line: keep each half under 28 letters */
   C.offers = ["Biznesingizni yangi|bosqichga olib chiqing.", "Qo'l mehnatini kamaytiring,|samarani oshiring.", "Biznesingizni|avtomatlashtiring.", "Loyihangizni ishonchli|jamoada amalga oshiring.", "Biznesingizga mos|dasturiy yechim yarating.", "G'oyangizni tayyor|mahsulotga aylantiring."];
   var WORD = document.documentElement.dataset.opening === 'word';
@@ -29,8 +29,6 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
     var cta = st.querySelector('[data-copy-cta]'); if (cta) cta.innerHTML = btns;
   });
   if (WORD) { var bosh = document.querySelector('.s4 h2'); if (bosh) bosh.setAttribute('aria-level', '1'); window.RonnaOffers = C.offers.map(halves); }   // stars/block.js changes them
-  document.title = 'Ronna';
-  var md = document.querySelector('meta[name="description"]'); if (md) md.content = C.description;
   document.getElementById('story').setAttribute('aria-label', C.title);
   var links = document.querySelector('#nav .rn-nav__links');
   if (links) links.innerHTML = C.nav.map(function (n) { return '<a href="' + n[1] + '">' + E(n[0]) + '</a>'; }).join('');

@@ -22,17 +22,34 @@ for (const t of ['ru', 'en']) {
   writeFileSync(W + '-' + t + '.left.txt', [...left].map(([s, f]) => f + '\t' + s).join('\n'));
   console.log(t, 'words', Object.keys(words).length, 'not translated', left.size);
 }
+const plain = s => s.replace(/&(nbsp|amp|lt|gt|quot|#39|laquo|raquo|ndash|mdash|rarr|larr|middot|copy);/g, (m, k) => ({ nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", laquo: '«', raquo: '»', ndash: '–', mdash: '—', rarr: '→', larr: '←', middot: '·', copy: '©' })[k]).replace(/\s+/g, ' ').trim();
+/* What search engines read. Everything is taken from the title and the description of the page itself, so there is nothing to keep in step.
+   head: the one address of the page, the same page in the other languages (x-default = the root, which chooses the language by itself), and who we are (schema.org).
+   body: the page in plain words for robots that run no scripts; a browser does not show it. */
+const address = (t, p) => HOST + BASE + (t === 'uz' ? '' : t + '/') + p;
+const about = html => ({ title: /<title>([^<]*)/.exec(html)[1], text: /<meta name="description" content="([^"]*)"/.exec(html)[1] });
+function forSearch(html, t, p, menu) {
+  const { title, text } = about(html), url = address(t, p), home = address('uz', ''), id = home + '#ronna';
+  const data = p
+    ? { '@type': 'BreadcrumbList', itemListElement: [['Ronna', address(t, '')], [title.replace(/^Ronna: /, ''), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(name), item })) }
+    : { '@graph': [{ '@type': 'Organization', '@id': id, name: 'Ronna', url: home, logo: home + 'icon.png', description: plain(text) }, { '@type': 'WebSite', name: 'Ronna', url: home, inLanguage: LANGS, publisher: { '@id': id } }] };
+  return {
+    head: `<link rel="canonical" href="${url}">` + [...LANGS.map(l => [l, l]), ['x-default', 'uz']].map(([name, l]) => `<link rel="alternate" hreflang="${name}" href="${address(l, p)}">`).join('')
+      + `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`,
+    body: `<noscript><h1>${title}</h1><p>${text}</p><ul>${menu.map(m => `<li><a href="${BASE + (t === 'uz' ? '' : t + '/') + m.p}">${m.title}</a></li>`).join('')}</ul></noscript>`
+  };
+}
 for (const t of LANGS) {
   const D = t === 'uz' ? W : W + '-' + t;
+  const menu = files(D).filter(f => f.endsWith('.html') && !f.endsWith('404.html')).map(f => ({ p: page(f, D), title: about(readFileSync(f, 'utf8')).title })).sort((a, b) => a.p < b.p ? -1 : 1);
   for (const f of files(D).filter(f => f.endsWith('.html'))) {
     const p = page(f, D), lost = p === '404.html', up = '../'.repeat(p.split('/').length - 1 + (t === 'uz' ? 0 : 1)) || './';
-    const alt = lost ? '' : LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${HOST + BASE + (l === 'uz' ? '' : l + '/') + p}">`).join('');
     const html = readFileSync(f, 'utf8'); if (html.split('<head>').length !== 2) throw new Error('head: ' + f);
-    writeFileSync(f, html.replace('<head>', () => `<head><script>${script}('${t}','${lost ? BASE : up}','${p}')</script>${lost ? '' : `<script defer src="${'../'.repeat(p.split('/').length - 1) || './'}_blocks/shared/analytics.js"></script>`}${alt}`));
+    const seo = lost ? { head: '', body: '' } : forSearch(html, t, p, menu);
+    writeFileSync(f, html.replace('<head>', () => `<head><script>${script}('${t}','${lost ? BASE : up}','${p}')</script>${lost ? '' : `<script defer src="${'../'.repeat(p.split('/').length - 1) || './'}_blocks/shared/analytics.js"></script>`}${seo.head}`).replace(/<body[^>]*>/, b => b + seo.body));
   }
 }
 // what a standing page needs to change its words by itself (words.js): the dictionaries as the browser holds the texts, without marks of html
-const plain = s => s.replace(/&(nbsp|amp|lt|gt|quot|#39|laquo|raquo|ndash|mdash|rarr|larr|middot|copy);/g, (m, k) => ({ nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", laquo: '«', raquo: '»', ndash: '–', mdash: '—', rarr: '→', larr: '←', middot: '·', copy: '©' })[k]).replace(/\s+/g, ' ').trim();
 mkdirSync(join(W, '_words'), { recursive: true }); writeFileSync(join(W, '_words/words.js'), read('words.js'));
 const both = ['ru', 'en'].map(t => JSON.parse(read(t + '.json'))), all = [...new Set(both.flatMap(b => Object.keys(b)))];   // a word one language leaves as it is ("Email") is written down too, so the way back is never guessed
 ['ru', 'en'].forEach((t, i) => writeFileSync(join(W, '_words', t + '.json'), JSON.stringify(Object.fromEntries(all.map(k => [plain(k), plain(both[i][k] ?? k)])))));

@@ -14,7 +14,7 @@
     for (var i = 0; i < L.length; i++) { if (L[i] === 'ru' || L[i] === 'en') return L[i]; if (/^(kk|ky|tg|tk|be|uk|hy|az|tt)$/.test(L[i])) return 'ru'; }
     return 'en';
   }
-  var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
+  var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|inspectiontool|googleother|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
   window.RonnaLang = {
     now: LANG, want: want, to: to, page: PAGE, root: HOME, words: '__WORDS__', say: function (s) { return s; },
     keep: function (t) { try { localStorage.setItem(KEY, t); sessionStorage.removeItem('ronna-uy'); } catch (e) { return false; } return true; }

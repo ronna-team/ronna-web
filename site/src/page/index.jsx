@@ -14,7 +14,7 @@ const steps = [
   { code: logoOptions },
   { src: './_blocks/stars/block.js' },
   { src: './_blocks/pages/scene-steps.js' },
-  { load: () => import('./engine.js') },   // the word first, the rest of the page after it
+  { load: () => import('./engine.js').catch(e => console.warn(e)) },   // the word first, the rest of the page after it; without WebGL (Googlebot has none) only the word is missing
   { code: mount },
   { src: './_blocks/screens/block.js', when: screens },
   { src: './_blocks/service-types/ui.js' },

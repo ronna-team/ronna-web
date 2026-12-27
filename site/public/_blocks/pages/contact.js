@@ -14,7 +14,7 @@
       '<div class="al-k"><button type="button" class="c-vz" data-c="vizitka" aria-label="Vizitka, aylantirish" style="--vf:#F4F2EF;--vm:#0B0B0C"><span><span class="y old"></span><span class="y orqa"><span class="m"><b>Nasibulloh Yandashev</b><small>Asoschi va direktor</small><span>' + top('tel')[1] + '</span><span>' + top('tg')[1] + '</span><span>ronna.uz</span></span><span class="qr">' + qr + '</span><svg class="lg" viewBox="0 0 480 120" aria-hidden="true">' + LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg></span></span></button>' +
       '<div class="al-q"><span class="qr">' + qr + '</span><div><h2>Ronna</h2><p>To\'liq siklli IT kompaniya. Telefon kamerasini tuting, sayt ochiladi.</p><button type="button" class="tu-b" id="al-s">Kontaktni saqlash</button></div></div></div><p class="al-n">Raqam, manzil va QR hozircha namuna.</p></section>' +
       '<section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section></main><footer class="oy">' + Y.oyoqHtml({ uy: uy, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
-    document.body.appendChild(el); document.title = 'Ronna'; var H = el.querySelector('.al-h'); window.RonnaChang.oqim(H); window.RonnaChang.oqim(el.querySelector('.oy-t'));
+    document.body.appendChild(el); var H = el.querySelector('.al-h'); window.RonnaChang.oqim(H); window.RonnaChang.oqim(el.querySelector('.oy-t'));
     T.ariza.mount(el.querySelector('#ariza'), ['Aloqa']); K.hammasi(H); window.RonnaChang.yig(H.querySelector('h1')); window.RonnaChang.sozlar(H);
     // the card: warm white (the black one was lost on the black page, owner 2026-12-25), the name in black and red dust
     var KUM = '#121012', QIZ = '#E10014';

@@ -12,7 +12,7 @@
       '<div class="yx-s"><div class="yx-b" aria-hidden="true"><i class="qs-h"></i></div><div class="yx-t" aria-live="polite"></div></div></section></div>' +
       '<section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section><section class="tu-key"><a href="' + Y.manzil(n.id) + '"><small>Keyingi xizmat</small><b>' + n.nom + '</b><span>' + n.gap + '</span></a></section></main>' +
       '<footer class="oy">' + Y.oyoqHtml({ uy: uy, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
-    document.body.appendChild(el); RonnaChang.oqim(el.querySelector('.yx-h')); RonnaChang.oqim(el.querySelector('.oy-t')); document.title = 'Ronna';
+    document.body.appendChild(el); RonnaChang.oqim(el.querySelector('.yx-h')); RonnaChang.oqim(el.querySelector('.oy-t'));
     var B = [].slice.call(el.querySelectorAll('.yx-r button')), S = el.querySelector('.yx-b'), M = el.querySelector('.yx-t'), D = el.querySelector('details'), W = Y.tavsif[id], SB = null, sk = id === 'ai' ? 'aiToliq' : id;
     T.ariza.mount(el.querySelector('#ariza'), x.ich.map(function (k) { return k[0]; }));
     // the sign of the chosen kind in dust, its name under it (signs.js); the words below say what it does and what it gives
