@@ -239,7 +239,7 @@
           "<p class=\"rb-lead rb-rv\" data-confirm=\"owner\">Оставьте контакты. Наш специалист свяжется с вами, уточнит задачу и предложит решение.</p>" +
           '<div class="rb-methods rb-rv">' +
             "<a href=\"#aloqa\"><span class=\"k\">Эл. почта</span><span class=\"v\">salom@ronna.uz</span></a>" +
-            '<a href="#aloqa"><span class="k">Telegram</span><span class="v">@ronna</span></a>' +
+            '<a href="#aloqa"><span class="k">Telegram</span><span class="v">+998 99 897 87 07</span></a>' +
             "<div><span class=\"k\">Ofis</span><span class=\"v\">Ташкент</span></div>" +
           '</div>' +
         '</div>' +
@@ -263,7 +263,7 @@
     '<footer class="rb-foot">' +
       '<div class="rb-foot__brand"><a href="#top" class="rb-foot__logo" aria-label="Ronna: sahifa boshiga">' + LOGO + '</a><p class="rb-foot__slogan" data-rb-slogan>' + esc(slogan) + '</p></div>' +
       '<nav class="rb-foot__nav" aria-label="Pastki">' + navList().map(function (s) { return '<a href="#' + s.id + '">' + s.label + '</a>'; }).join('') + '</nav>' +
-      '<p>Ronna: dasturiy ta\'minot ishlab chiquvchi IT kompaniya. Toshkent · salom@ronna.uz · @ronna</p>' +
+      '<p>Ronna: dasturiy ta\'minot ishlab chiquvchi IT kompaniya. Toshkent · salom@ronna.uz · +998 99 897 87 07</p>' +
     '</footer>' +
     '<div class="rb-sticky" aria-hidden="true"><a class="rn-btn rn-btn--primary rn-btn--lg" href="#aloqa" tabindex="-1"><span class="rb-pulse"></span>Ariza qoldirish ' + ARR + '</a></div>';
   }
@@ -373,7 +373,7 @@
       });
       if (bad) { bad.focus(); return; }
       var x = form.querySelector('.rb-tags [aria-pressed="true"]'); x = x ? x.textContent.trim() : '';
-      var body = 'Ism: ' + form.ism.value + '\nKompaniya: ' + form.kompaniya.value + '\nAloqa: ' + form.aloqa.value + '\nYo\'nalish: ' + x + '\nTelegram orqali javob: ' + (form.tg.checked ? 'ha' : "yo'q") + '\n\n' + form.loyiha.value;
+      var body = 'Ism: ' + form.ism.value + "\nКомпания: " + form.kompaniya.value + '\nAloqa: ' + form.aloqa.value + '\nYo\'nalish: ' + x + '\nTelegram orqali javob: ' + (form.tg.checked ? 'ha' : "yo'q") + '\n\n' + form.loyiha.value;
       /* preview build: the form is not connected yet, nothing is sent */
       form.querySelector('.rn-toast').hidden = false;
     });

@@ -1,8 +1,8 @@
 /* Keeps the site in the browser, so the second visit opens from this computer and not from the network.
-   Files whose address changes with their content (?v=..., assets/, the sign drawings, letters) are taken from here at once; pages are always asked for first, the kept copy is used only when the network is silent.
+   Files whose address changes with their content (?v=..., assets/ with the letters, the sign drawings) are taken from here at once; pages are always asked for first, the kept copy is used only when the network is silent.
    WORDS is filled in by the build: when a translation changes, everything kept is dropped. */
-const WORDS = 'f012a2290e', NAME = 'ronna-' + WORDS, LIMIT = 220;
-const forever = u => u.origin === location.origin ? u.searchParams.has('v') || /\/assets\/|\/services\/[\w.-]+-[\w-]{8}\.js$/.test(u.pathname) : u.host === 'fonts.gstatic.com';
+const WORDS = '0f57529b8d', NAME = 'ronna-' + WORDS, LIMIT = 220;
+const forever = u => u.searchParams.has('v') || /\/assets\/|\/services\/[\w.-]+-[\w-]{8}\.js$/.test(u.pathname);
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('ronna-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
@@ -19,8 +19,7 @@ const ask = (e, req) => fetch(req).catch(err => { if (req.mode === 'navigate') t
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || req.cache === 'no-store' || req.headers.has('range') || u.pathname.endsWith('/version.txt')) return;
-  if (forever(u)) { e.respondWith(caches.match(req).then(r => r || ask(e, req))); return; }
-  if (u.host === 'fonts.googleapis.com') { e.respondWith(caches.match(req).then(r => { const n = ask(e, req); if (r) { n.catch(() => {}); return r; } return n; })); return; }
   if (u.origin !== location.origin) return;
+  if (forever(u)) { e.respondWith(caches.match(req).then(r => r || ask(e, req))); return; }
   e.respondWith(ask(e, req).catch(err => caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(r => { if (r) return r; throw err; })));
 });

@@ -161,6 +161,10 @@
 
   var LIVE = /\/ronna-web\//.test(location.pathname);
   Y.vn = +document.documentElement.getAttribute('data-xiz') || 0;   // <html data-xiz="4">: which look the services have on this home (4 = Kino, as on site 6)
+  /* the list under "Xizmatlar" in the top bar of the inner pages: every service with its own small icon (owner, 2026-12-27) */
+  var BELGI = { veb: 'web', erp: 'erp', uiux: 'uiux', marketing: 'marketing', uy: 'uy', integratsiya: 'integ', ai: 'ai', data: 'data', himoya: 'himoya', devops: 'devops', yordam: 'yordam', mutaxassis: '', konsalting: 'maslahat' };
+  var ODAMLAR = '<path class="f" d="M12.5 5.8A4.7 4.7 0 1 1 12.5 15.2A4.7 4.7 0 1 1 12.5 5.8Z"/><path class="f" d="M5.8 26.5C4.5 26.5 3.9 25.8 4.1 24.6C4.7 21 7.9 19 12.5 19S20.3 21 20.9 24.6C21.1 25.8 20.5 26.5 19.2 26.5Z"/><path class="q" d="M20 6.1A4.7 4.7 0 0 1 20 14.9"/><path class="q" d="M22.8 19.6C25.8 20.5 27.7 22.6 28 25.8"/>';   // a group of people, the same as in dust/icons.js
+  Y.royxatMenyu = function (cur) { return Y.X.map(function (k) { return '<a href="' + Y.manzil(k.id) + '"' + (k === cur ? ' aria-current="page"' : '') + '>' + (!window.RonnaUI ? '' : BELGI[k.id] ? RonnaUI.svg(BELGI[k.id]) : RonnaUI.svg('odamlar').replace('></svg>', '>' + ODAMLAR + '</svg>')) + '<span>' + k.nom + '</span></a>'; }).join(''); };
   Y.manzil = function (id, k) { return (Y.ildiz || 'services/') + (Y.top(id).slug || id) + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (!window.RonnaTur) Y.rasm = function () { var none = function () { }; return { play: none, pause: none, destroy: none }; };

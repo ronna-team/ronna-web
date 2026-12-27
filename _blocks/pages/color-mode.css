@@ -89,3 +89,15 @@ html[data-theme=light] :is(.vr-b,.rn-btn--primary,.rn-btn--outline,.rn-btn--seco
 @media (min-width:901px){html[lang=ru] .vr-kino .vr-d.vr-nom span{font-size:clamp(11.5px,.85vw,15px)}html[lang=ru] .vr-kino .vr-d.vr-nom button{padding-left:0;padding-right:0}}
 @media (max-width:900px){html[lang=ru] .vr-kino .vr-i h3{font-size:clamp(28px,9.2vw,60px)}}
 html:not([lang=uz]) .oy .oy-t h2{text-wrap:wrap}html:not([lang=uz]) .oy .oy-t h2 span{white-space:nowrap}
+/* the signs as ready pictures, only without a graphics card (signs-still.js) */
+.tm-still>div{position:absolute;left:var(--x);top:var(--y);width:calc(var(--k)*4.823);height:calc(var(--k)*4.823);transform:translate(-50%,-50%);opacity:0;transition:opacity .8s}.tm-still>.on{opacity:1}.tm-still img{display:block;width:100%;height:100%}.tm-still b{position:absolute;left:50%;top:74.7%;width:calc(var(--k)*3.7);transform:translate(-50%,-50%);text-align:center;font:700 calc(var(--k)*.36)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#0b0b0c}html:not([data-theme=light]) .tm-still b{color:#f3efee}
+
+/* the opening without a graphics card: the word as it stands, a ready picture, with its offer and buttons */
+.no-gl[data-opening=word] #story #cv{background:#050506 url(../opening/word-dark.webp) 50% calc(50svh - 25vw)/100vw auto no-repeat}.no-gl[data-opening=word][data-theme=light] #story #cv{background:#F2F1ED url(../opening/word-light.webp) 50% calc(50svh - 25vw)/100vw auto no-repeat}
+.no-gl[data-opening=word] .stg.s4{visibility:visible;pointer-events:auto}.no-gl[data-opening=word] .stg.s4 :is(.ln,.yz-off){opacity:1}
+@media (min-width:901px){.no-gl[data-opening=word] #story #cv,.no-gl[data-opening=word][data-theme=light] #story #cv{background-position:50% calc(40svh - 19.4vw)}}
+
+/* the list under "Xizmatlar": an icon before every name; the menu stands on the left now, so the list opens to the right (it ran off the screen before) */
+.tu-top .tu-dd a{display:flex;align-items:center;gap:13px}.tu-dd .r-i{width:26px;height:26px}.tu-dd [aria-current] .r-i{--qi:#fff}
+@media (min-width:901px){.tu-top .tu-dd{left:0;right:auto}}
+html .tu-top :is(summary:hover,[open]>summary){-webkit-text-fill-color:currentColor!important}   /* its own ground covers the dust of the letters, so the word is plain while open */

@@ -60,7 +60,7 @@
     if (T === 'bosqich') ich = '<ol class="u-qd">' + ["Service", "Contact", "Confirmation"].map(function (t, n) { return '<li><i>' + (n + 1) + '</i>' + t + '</li>'; }).join('') + '</ol><div class="a-oy"><div>' + plitka(true) + '</div><div>' + U.ism(id + '-1') + U.aloqa(id + '-2') + vazifa + "</div><div><dl class=\"a-su\"></dl></div></div><div class=\"a-tg\"><button class=\"u-t m\" type=\"button\">Back</button><button class=\"u-t\" type=\"submit\">" + davom + '</button></div>';
     else if (T === 'ixcham') ich = U.royxat('nima', "Service", [NOMA].concat(o.xiz).reduce(function (m, t) { m[t] = XZ[t] || 'boshqa'; return m; }, {})) + U.ism(id + '-1') + U.aloqa(id + '-2') + vazifa + '<button class="u-t kt" type="submit">' + yubor + '</button>';
     else ich = plitka() + '<div class="a-2">' + U.ism(id + '-1') + U.aloqa(id + '-2') + '</div>' + vazifa + '<button class="u-t kt" type="submit">' + yubor + '</button>';
-    S.innerHTML = '<canvas aria-hidden="true"></canvas><div class="a-l"><h2 id="' + id + "-h\">Don't wait for tomorrow, <span>start today.</span></h2><p>Leave your details. Our specialist will contact you, clarify the task and suggest a solution.</p><ul><li>" + svg('email') + 'salom@ronna.uz</li><li>' + svg('telegram') + '@ronna</li><li>' + svg('manzil') + "Tashkent</li></ul></div>" +
+    S.innerHTML = '<canvas aria-hidden="true"></canvas><div class="a-l"><h2 id="' + id + "-h\">Don't wait for tomorrow, <span>start today.</span></h2><p>Leave your details. Our specialist will contact you, clarify the task and suggest a solution.</p><ul>" + o.kontakt.map(function (a) { return '<li>' + svg({ tel: 'telefon', xat: 'email', tg: 'telegram', joy: 'manzil' }[a[0]]) + a[1] + '</li>'; }).join('') + '</ul></div>' +
       "<form novalidate><div class=\"a-t\"><h3>Get in touch</h3><svg viewBox=\"0 0 104 120\" aria-hidden=\"true\"><rect class=\"r1\" width=\"12\" height=\"120\"/><path class=\"r2\" d=\"M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z\"/><path class=\"r3\" d=\"M50 60H76L104 120H76Z\"/></svg></div>" + ich + '<p role="status"></p></form>';
     var f = S.querySelector('form'), tek = U.bog(f), turt = U.chang(S, f), R = S.querySelector('.a-t svg').children, st = f.querySelector('[role=status]'), y = f.querySelector('[type=submit]'), hozir = 0;
     if (T === 'ixcham') U.select(f.querySelector('.u-s'));
@@ -73,8 +73,8 @@
     if (T === 'bosqich') { bos(0); f.querySelector('.a-tg .m').addEventListener('click', function () { bos(hozir - 1, true); }); }
     f.addEventListener('input', function () { [f.ism, f.aloqa, f.vazifa].forEach(function (i, k) { R[k].classList.toggle('on', !!i.value.trim()); }); turt(.12); });
     f.addEventListener('submit', function (e) { e.preventDefault(); st.textContent = ''; if (T === 'bosqich' && !hozir) return bos(1, true); var x = tek(); if (x) return x.focus(); if (T === 'bosqich' && hozir === 1) return bos(2, true); turt(2);
-      var ayt = function () { st.textContent = "This is a sample: the form is not connected yet, nothing was sent."; U.xabar({ tur: 'ogoh', nom: "This is a sample", matn: "The form is not connected yet, nothing was sent." }); };   // the contacts are samples until the owner gives real ones
-      if (o.namoyish) U.yubor(y, ayt); else ayt(); });
+      window.RonnaRequest.send(f, st, { service: f.nima.value, details: f.vazifa.value.trim() }); });   // shared/send-request.js: Google reCAPTCHA, then our server
+    window.RonnaRequest.guard(f);
     return S;
   };
   /* a message from the top in the dust look; the kit is fetched with the first message (_blocks/chang/). The line in the form stays too, so nothing is lost if it does not load */
