@@ -23,16 +23,20 @@ for (const t of ['ru', 'en']) {
   console.log(t, 'words', Object.keys(words).length, 'not translated', left.size);
 }
 const plain = s => s.replace(/&(nbsp|amp|lt|gt|quot|#39|laquo|raquo|ndash|mdash|rarr|larr|middot|copy);/g, (m, k) => ({ nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", laquo: '«', raquo: '»', ndash: '–', mdash: '—', rarr: '→', larr: '←', middot: '·', copy: '©' })[k]).replace(/\s+/g, ' ').trim();
-/* What search engines read. Everything is taken from the title and the description of the page itself, so there is nothing to keep in step.
+/* What search engines read. Everything is taken from the title and the description of the page itself, and the contacts from the footer, so there is nothing to keep in step.
    head: the one address of the page, the same page in the other languages (x-default = the root, which chooses the language by itself), and who we are (schema.org).
    body: the page in plain words for robots that run no scripts; a browser does not show it. */
 const address = (t, p) => HOST + BASE + (t === 'uz' ? '' : t + '/') + p;
 const about = html => ({ title: /<title>([^<]*)/.exec(html)[1], text: /<meta name="description" content="([^"]*)"/.exec(html)[1] });
-function forSearch(html, t, p, menu) {
+function contacts(D) {
+  const f = readFileSync(join(D, '_blocks/pages/footer.js'), 'utf8'), one = re => re.exec(f)[1], [addressLocality, ...street] = one(/\['joy', "([^"]+)"/).split(', ');
+  return { telephone: one(/'tel:(\+\d+)'/), email: one(/'mailto:([^']+)'/), address: { '@type': 'PostalAddress', streetAddress: street.join(', '), addressLocality, addressCountry: 'UZ' } };
+}
+function forSearch(html, t, p, menu, company) {
   const { title, text } = about(html), url = address(t, p), home = address('uz', ''), id = home + '#ronna';
   const data = p
     ? { '@type': 'BreadcrumbList', itemListElement: [['Ronna', address(t, '')], [title.replace(/^Ronna: /, ''), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(name), item })) }
-    : { '@graph': [{ '@type': 'Organization', '@id': id, name: 'Ronna', url: home, logo: home + 'icon.png', description: plain(text) }, { '@type': 'WebSite', name: 'Ronna', url: home, inLanguage: LANGS, publisher: { '@id': id } }] };
+    : { '@graph': [{ '@type': 'Organization', '@id': id, name: 'Ronna', url: home, logo: home + 'icon.png', description: plain(text), ...company }, { '@type': 'WebSite', name: 'Ronna', url: home, inLanguage: LANGS, publisher: { '@id': id } }] };
   return {
     head: `<link rel="canonical" href="${url}">` + [...LANGS.map(l => [l, l]), ['x-default', 'uz']].map(([name, l]) => `<link rel="alternate" hreflang="${name}" href="${address(l, p)}">`).join('')
       + `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`,
@@ -40,12 +44,12 @@ function forSearch(html, t, p, menu) {
   };
 }
 for (const t of LANGS) {
-  const D = t === 'uz' ? W : W + '-' + t;
+  const D = t === 'uz' ? W : W + '-' + t, company = contacts(D);
   const menu = files(D).filter(f => f.endsWith('.html') && !f.endsWith('404.html')).map(f => ({ p: page(f, D), title: about(readFileSync(f, 'utf8')).title })).sort((a, b) => a.p < b.p ? -1 : 1);
   for (const f of files(D).filter(f => f.endsWith('.html'))) {
     const p = page(f, D), lost = p === '404.html', up = '../'.repeat(p.split('/').length - 1 + (t === 'uz' ? 0 : 1)) || './';
     const html = readFileSync(f, 'utf8'); if (html.split('<head>').length !== 2) throw new Error('head: ' + f);
-    const seo = lost ? { head: '', body: '' } : forSearch(html, t, p, menu);
+    const seo = lost ? { head: '', body: '' } : forSearch(html, t, p, menu, company);
     writeFileSync(f, html.replace('<head>', () => `<head><script>${script}('${t}','${lost ? BASE : up}','${p}')</script>${lost ? '' : `<script defer src="${'../'.repeat(p.split('/').length - 1) || './'}_blocks/shared/analytics.js"></script>`}${seo.head}`).replace(/<body[^>]*>/, b => b + seo.body));
   }
 }

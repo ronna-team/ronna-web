@@ -34,6 +34,6 @@ npm run build
 ## Status
 
 - Search engines are kept out until the repository variable `SITE_INDEXABLE` is `true`; the release then also has a `sitemap.xml`.
-- The contact details are samples.
+- Phone, email, Telegram and address are in `site/public/_blocks/pages/footer.js`, one list for the whole site. The other social links are still samples.
 - The order forms send only on ronna.uz, and only once `SITE_KEY` is set in `send-request.js`. Everywhere else they say they are a sample. Setup: `forms/README.md`.
 - Google Tag Manager loads only on ronna.uz (`ID` in `analytics.js`). Google Analytics is set up in the container, so its own tag must not be added to the site.
