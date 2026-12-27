@@ -73,8 +73,8 @@
     if (T === 'bosqich') { bos(0); f.querySelector('.a-tg .m').addEventListener('click', function () { bos(hozir - 1, true); }); }
     f.addEventListener('input', function () { [f.ism, f.aloqa, f.vazifa].forEach(function (i, k) { R[k].classList.toggle('on', !!i.value.trim()); }); turt(.12); });
     f.addEventListener('submit', function (e) { e.preventDefault(); st.textContent = ''; if (T === 'bosqich' && !hozir) return bos(1, true); var x = tek(); if (x) return x.focus(); if (T === 'bosqich' && hozir === 1) return bos(2, true); turt(2);
-      var ayt = function () { st.textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'; U.xabar({ tur: 'ogoh', nom: 'Bu namuna', matn: 'Ariza hali ulanmagan, hech qayerga yuborilmadi.' }); };   // the contacts are samples until the owner gives real ones
-      if (o.namoyish) U.yubor(y, ayt); else ayt(); });
+      window.RonnaRequest.send(f, st, { service: f.nima.value, details: f.vazifa.value.trim() }); });   // shared/send-request.js: Google reCAPTCHA, then our server
+    window.RonnaRequest.guard(f);
     return S;
   };
   /* a message from the top in the dust look; the kit is fetched with the first message (_blocks/chang/). The line in the form stays too, so nothing is lost if it does not load */
