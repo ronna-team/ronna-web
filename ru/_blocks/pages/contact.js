@@ -15,7 +15,7 @@
       '<div class="al-q"><span class="qr">' + qr + "</span><div><h2>Ronna</h2><p>ИТ‑компания полного цикла. Наведите камеру телефона, и откроется сайт.</p><button type=\"button\" class=\"tu-b\" id=\"al-s\">Сохранить контакт</button></div></div></div><p class=\"al-n\">Номер, адрес и QR пока для примера.</p></section>" +
       '<section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section></main><footer class="oy">' + Y.oyoqHtml({ uy: uy, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
     document.body.appendChild(el); document.title = 'Ronna'; var H = el.querySelector('.al-h'); window.RonnaChang.oqim(H); window.RonnaChang.oqim(el.querySelector('.oy-t'));
-    T.ariza.mount(el.querySelector('#ariza'), ["Контакты"]); K.hammasi(H); window.RonnaChang.yig(H.querySelector('h1')); window.RonnaChang.sozlar(H);
+    T.ariza.mount(el.querySelector('#ariza'), [''], { xabar: true }); K.hammasi(H); window.RonnaChang.yig(H.querySelector('h1')); window.RonnaChang.sozlar(H);
     // the card: warm white (the black one was lost on the black page, owner 2026-12-25), the name in black and red dust
     var KUM = '#121012', QIZ = '#E10014';
     Q.chiz(H.querySelector('.old'), function (g, w, h) { var L = w * .66; Q.logo(g, (w - L) / 2, (h - L / 4) / 2, L / 4, { R: QIZ, A: KUM }); Q.sochil(g, w, h, .62, 1.2); }, { n: 26000, yig: 1, oq: 1, nur: 0, tiniq: .9 });

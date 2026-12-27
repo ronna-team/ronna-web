@@ -27,7 +27,7 @@
       "<section class=\"ko-s ko-n\"><div><h2>Качество и безопасность</h2><p>Защита начинается с этапа дизайна.</p>" + royxat(HIMOYA) + "</div><div><h2>За что мы отвечаем</h2><p>Это действует в каждом проекте.</p>" + royxat(JAVOB) + '</div></section>' +
       '<section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section></main><footer class="oy">' + Y.oyoqHtml({ uy: o.ildiz, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
     document.body.appendChild(el); document.title = 'Ronna'; var H = el.querySelector('.ko-h'); C.oqim(H); C.oqim(el.querySelector('.oy-t'));
-    T.ariza.mount(el.querySelector('#ariza'), ["Компания"]); [].forEach.call(el.querySelectorAll('h1,.ko-s h2'), function (h) { C.yig(h); }); C.sozlar(H);
+    T.ariza.mount(el.querySelector('#ariza'), ['']); [].forEach.call(el.querySelectorAll('h1,.ko-s h2'), function (h) { C.yig(h); }); C.sozlar(H);
     // the R alive, as on the main screen (live-mark.js); without WebGL a still one: one drawing for paper, one for the dark
     if (!(window.RonnaMark && RonnaMark(H.querySelector('.ko-r')))) [['.kun', '#121012', '#E10014', 1], ['.tun', '#EFEBE8', '#FF1A2C', 0]].forEach(function (r) { Q.chiz(H.querySelector(r[0]), function (g, w, h) { var b = Math.min(h * .86, w * .86 * 120 / 104); Q.logo(g, (w - b * 104 / 120) / 2, (h - b) / 2, b, { R: r[2], A: r[1], tur: 'belgi' }); }, { n: innerWidth > 900 ? 46000 : 20000, yig: 1, oq: r[3], nur: r[3] ? 0 : .8, tiniq: r[3] ? .9 : .25 }); });
     var B = [].slice.call(el.querySelectorAll('.ko-xr button')), P = el.querySelector('.ko-xp');

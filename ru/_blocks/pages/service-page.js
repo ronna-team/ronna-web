@@ -14,7 +14,7 @@
       '<footer class="oy">' + Y.oyoqHtml({ uy: uy, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
     document.body.appendChild(el); RonnaChang.oqim(el.querySelector('.yx-h')); RonnaChang.oqim(el.querySelector('.oy-t')); document.title = 'Ronna';
     var B = [].slice.call(el.querySelectorAll('.yx-r button')), S = el.querySelector('.yx-b'), M = el.querySelector('.yx-t'), D = el.querySelector('details'), W = Y.tavsif[id], SB = null, sk = id === 'ai' ? 'aiToliq' : id;
-    T.ariza.mount(el.querySelector('#ariza'), x.ich.map(function (k) { return k[0]; }));
+    T.ariza.mount(el.querySelector('#ariza'), x.ich.map(function (k) { return k[0]; }), { xizmat: x.slug || x.id });
     // the sign of the chosen kind in dust, its name under it (signs.js); the words below say what it does and what it gives
     function och() { if (SB || !window.RonnaTimsol) return; var rk = S.querySelector('.qs-h'); if (rk) { rk.style.opacity = 0; setTimeout(function () { rk.remove(); }, 420); } SB = RonnaTimsol(S, [sk], [[id === 'uy' ? x.ich[0][0] : x.nom].concat(x.ich.map(function (k) { return k[0]; }))], function (w, h) { var k = Math.min(h / 3.72, w / 4.1); return [0, -.13 * k, k]; }); SB.tanla(0, cur + 1); new IntersectionObserver(function (e) { SB.kor(e[0].isIntersecting); }).observe(S); }
     var hf = Promise.race([document.fonts && document.fonts.load ? document.fonts.load('700 120px Manrope', "AgЖж'") : 0, new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { }); addEventListener('ronna:timsol', function () { hf.then(och); }); hf.then(och);
