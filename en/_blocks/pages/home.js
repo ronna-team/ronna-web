@@ -9,7 +9,7 @@
   Y.oklar = function (r) { [].forEach.call(r.querySelectorAll('.rn-btn .rn-ar,.rn-btn .rb-ar,.rn-btn>svg:last-child'), function (a) { var t = document.createElement('i'); t.innerHTML = Y.ok; a.replaceWith(t.firstChild); }); };
   Y.qur = function () {
     var xz = document.querySelector('#body #xizmatlar'), ona = xz.parentNode;
-    var P = window.RonnaXona.portfolio(xz); if (P && P.el) P.el.remove(); var yn = xz.querySelector('.xo-yana'); if (yn) yn.remove();   // menu and order form come from there, the empty portfolio does not
+    RonnaBody.menu();
     var vn = Y.vn || +new URLSearchParams(location.search).get('v') || 0, VS = vn && Y.variant ? Y.variant(xz, vn) : null;   // ?v=1..12: another look of the services
     if (document.documentElement.hasAttribute('data-xiz')) {   // the owner's own lines (2026-12-24): one at the order form, one in the footer
       var ah = document.getElementById('aloqa'); if (ah) ah.replaceWith(Y.forma());

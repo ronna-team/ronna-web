@@ -2,10 +2,10 @@
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after service-types/texts.js and service-types/home-scene.js, before xona/block.js. */
 (function () {
   'use strict';
-  var T = window.RonnaTur, Y = window.RonnaYangi = {};
+  var T = window.RonnaTur || { fayl: {}, matn: {} }, Y = window.RonnaYangi = {};   // on the home the living screens are not loaded
   Y.yon = ["Advice", "Build", "Make it smart", "Run reliably", "Find customers", "Team extension"];
   Y.X = [
-    { id: 'veb', slug: 'web', y: 1, nom: "Web and mobile", gap: "Websites, online stores, iPhone and Android apps.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
+    { id: 'veb', slug: 'web', y: 1, nom: "Web and mobile", gap: "Websites, online stores, iPhone and Android apps and more.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["MVP for startups", "We start with the most essential part to test the idea.", ['ek', 'h-startap']],
       ["Online store", "Choosing, payment and delivery in one place.", ['ek', 'veb']],
       ["Mobile app", "For iPhone and Android, with the most needed action on the first screen.", ['ek', 'mobil']],
@@ -163,6 +163,7 @@
   Y.vn = +document.documentElement.getAttribute('data-xiz') || 0;   // <html data-xiz="4">: which look the services have on this home (4 = Kino, as on site 6)
   Y.manzil = function (id, k) { return (Y.ildiz || 'services/') + (Y.top(id).slug || id) + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
+  if (!window.RonnaTur) Y.rasm = function () { var none = function () { }; return { play: none, pause: none, destroy: none }; };
   if (T.uyga) {
     if (Y.vn && !/[?&]ekran/.test(location.search)) { var jim = function () { }; T.uyga = Y.rasm = function () { return { play: jim, pause: jim, destroy: jim }; }; }   // the services stand as dust signs: the earlier drawn screens are never loaded (owner, 2026-12-24)
     var uyga = T.uyga; Y.jonli = uyga;

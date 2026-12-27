@@ -2,10 +2,10 @@
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after service-types/texts.js and service-types/home-scene.js, before xona/block.js. */
 (function () {
   'use strict';
-  var T = window.RonnaTur, Y = window.RonnaYangi = {};
+  var T = window.RonnaTur || { fayl: {}, matn: {} }, Y = window.RonnaYangi = {};   // on the home the living screens are not loaded
   Y.yon = ["Консультация", "Создать", "Сделать умнее", "Надёжная работа", "Привлечь клиентов", "Усиление команды"];
   Y.X = [
-    { id: 'veb', slug: 'web', y: 1, nom: "Веб и мобайл", gap: "Сайты, онлайн-магазины, приложения для iPhone и Android.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
+    { id: 'veb', slug: 'web', y: 1, nom: "Веб и мобайл", gap: "Сайты, онлайн-магазины, приложения для iPhone и Android и другое.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["MVP для стартапа", "Чтобы проверить идею, начинаем с самой нужной части.", ['ek', 'h-startap']],
       ["Онлайн-магазин", "Выбор, оплата и доставка в одном месте.", ['ek', 'veb']],
       ["Мобильное приложение", "Для iPhone и Android, самое нужное действие на первом экране.", ['ek', 'mobil']],
@@ -163,6 +163,7 @@
   Y.vn = +document.documentElement.getAttribute('data-xiz') || 0;   // <html data-xiz="4">: which look the services have on this home (4 = Kino, as on site 6)
   Y.manzil = function (id, k) { return (Y.ildiz || 'services/') + (Y.top(id).slug || id) + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
+  if (!window.RonnaTur) Y.rasm = function () { var none = function () { }; return { play: none, pause: none, destroy: none }; };
   if (T.uyga) {
     if (Y.vn && !/[?&]ekran/.test(location.search)) { var jim = function () { }; T.uyga = Y.rasm = function () { return { play: jim, pause: jim, destroy: jim }; }; }   // the services stand as dust signs: the earlier drawn screens are never loaded (owner, 2026-12-24)
     var uyga = T.uyga; Y.jonli = uyga;

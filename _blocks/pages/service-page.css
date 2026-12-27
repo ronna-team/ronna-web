@@ -53,3 +53,6 @@ html[data-theme=light] .yx .yx-u h3{text-shadow:0 0 14px rgba(var(--neg),.22)}ht
 /* three words in the bar of a phone (owner, 2026-12-26: "Kompaniya" joined the menu) */
 @media (max-width:900px){.tu-top nav{gap:clamp(8px,3vw,16px)}.tu-top nav summary,.tu-top .tu-al{font-size:clamp(13.5px,3.8vw,15px);letter-spacing:-.03em}.tu-top summary{padding:10px 0}}
 @media (max-width:360px){.tu.yx .tu-top{padding:0 12px;gap:6px}.tu.yx .tu-top .tu-lg svg{height:17px}.tu.yx .tu-top nav{gap:8px;margin-left:auto}}
+
+/* the end of the list of kinds: there is more than what is named */
+.yx-bq{margin:0;padding:3px 0;color:var(--xira);opacity:.75;font:500 clamp(15px,min(1.15vw,2.1svh),19px)/1.25 Manrope,sans-serif;align-self:center;white-space:nowrap}

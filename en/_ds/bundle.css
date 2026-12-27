@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 /* Ronna components — every value comes from tokens.css */
 .rn{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased}
 .rn *,.rn *::before,.rn *::after{box-sizing:border-box}
