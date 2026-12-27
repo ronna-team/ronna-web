@@ -11,7 +11,7 @@ const page = (f, root) => relative(root, f).replace(/index\.html$/, '');
 
 writeFileSync(join(W, 'sw.js'), readFileSync(join(W, 'sw.js'), 'utf8').replace('__WORDS__', MARK));
 for (const t of ['ru', 'en']) {
-  const D = W + '-' + t, words = JSON.parse(read(t + '.json')), left = new Map(); rmSync(D, { recursive: true, force: true }); cpSync(W, D, { recursive: true }); for (const f of ['sw.js', 'og.jpg', 'robots.txt', 'assets/fonts']) rmSync(join(D, f), { recursive: true, force: true });
+  const D = W + '-' + t, words = JSON.parse(read(t + '.json')), left = new Map(); rmSync(D, { recursive: true, force: true }); cpSync(W, D, { recursive: true }); for (const f of ['sw.js', 'og.jpg', 'robots.txt', 'assets/fonts', '_blocks/signs']) rmSync(join(D, f), { recursive: true, force: true });
   for (const f of files(D)) {
     if (!/\.(js|html)$/.test(f) || /three\.module|BufferGeometry|preload-helper/.test(f)) continue;
     const look = s => { if (Object.hasOwn(words, s)) return words[s]; if (!/[{};=()<>]|px\b/.test(s) && /[a-z]{3}.*\s|\s.*[a-z]{3}|[a-z]'[a-z]/i.test(s)) left.set(s, relative(D, f)); return null; };

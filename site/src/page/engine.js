@@ -226,7 +226,7 @@ void main(){
 
 
 const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story'), boot = document.getElementById('boot'), bootDone = () => window.RonnaBoot && RonnaBoot.done();
-let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = false; } catch (e) { document.documentElement.classList.add('no-gl'); bootDone(); throw e; }
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = false; } catch (e) { document.documentElement.classList.add('no-gl'); bootDone(); const tone = () => { story.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }; tone(); document.addEventListener('ronna:theme', tone); if (document.documentElement.dataset.xiz === '4') import('./signs.js'); throw e; }   // no graphics card: the services still get their signs, as ready pictures (signs-still.js)
 let q01 = 1; const DPR = Math.min(devicePixelRatio || 1, 1.5);
 renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 300);
@@ -484,4 +484,6 @@ function frame(now) {
 size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); if (document.fonts) document.fonts.ready.then(zones); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; });
 window.__signal = () => ({ shakl: 'iplar', pos: +at.toFixed(3), quality: q01, gl: true });
-if (document.documentElement.dataset.xiz === '4') { if (WORD) setTimeout(() => import('./signs.js'), 1800); else import('./signs.js'); }   // the signs of the services
+if (document.documentElement.dataset.xiz === '4') { const signs = () => import('./signs.js');
+  // the opening word gets the first moments to itself, but a visitor who is already at the services does not wait
+  if (WORD && location.hash !== '#xizmatlar' && scrollY < innerHeight / 2) { setTimeout(signs, 1800); addEventListener('scroll', signs, { once: true, passive: true }); } else signs(); }   // the signs of the services

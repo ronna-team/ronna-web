@@ -291,4 +291,5 @@ const TIM = function (pin, ids, nomlar, joyi) {   // joyi(w, h): another place a
   const qoy = e => { if (!ush || e.pointerId !== ush.id) return; if (e.type === 'pointerup' && performance.now() - ush.t0 < 450 && Math.hypot(e.clientX - ush.x0, e.clientY - ush.y0) < 8) pin.dispatchEvent(new CustomEvent('timsol:bos')); if (performance.now() - ush.t > 90) vx = vy = 0; ush = null; ut = performance.now() / 1000; pin.classList.remove('ush'); }; ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pin.addEventListener(n, qoy));
   return { band: () => !!ush || performance.now() / 1000 - ut < 3.4, p: v => { p = v; }, kor: v => { if (kor === v) return; kor = v; if (v && !raf) { ox = 0; raf = requestAnimationFrame(kadr); } }, tanla: (i, n) => { const k = SH[ids[i]][n] || SH[ids[i]][0]; if (K[i] === k) return; if (kor && Math.abs(p - i) < .04) { if (sw && sw.t < .5) { K[i] = sw.b = k; return; } sw = { i, a: K[i], b: k, t: 0 }; } K[i] = k; }, K };
 };
+TIM.SH = SH;   // the names of the signs, for the still pictures (signs-still.js)
 export default TIM;
