@@ -7,14 +7,14 @@
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   var asked = (/[?&]lang=(uz|ru|en)\b/.exec(location.search) || [])[1];
   var HOME = new URL(ROOT, location.href).href;   // once: the address changes with the language
-  function to(t) { return HOME + (t === 'uz' ? '' : t + '/') + PAGE; }
+  function to(t, page) { return HOME + (t === 'uz' ? '' : t + '/') + (page === undefined ? PAGE : page); }
   function guess() {
     var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'uz']).map(function (l) { return l.toLowerCase().split('-')[0]; });
     if (L.indexOf('uz') >= 0) return 'uz';
     for (var i = 0; i < L.length; i++) { if (L[i] === 'ru' || L[i] === 'en') return L[i]; if (/^(kk|ky|tg|tk|be|uk|hy|az|tt)$/.test(L[i])) return 'ru'; }
     return 'en';
   }
-  var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
+  var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|inspectiontool|googleother|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
   window.RonnaLang = {
     now: LANG, want: want, to: to, page: PAGE, root: HOME, words: '__WORDS__', say: function (s) { return s; },
     keep: function (t) { try { localStorage.setItem(KEY, t); sessionStorage.removeItem('ronna-uy'); } catch (e) { return false; } return true; }

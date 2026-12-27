@@ -239,7 +239,7 @@
           '<p class="rb-lead rb-rv" data-confirm="owner">Ma\'lumot qoldiring. Mutaxassisimiz bog\'lanib, vazifani aniqlashtiradi va yechim taklif qiladi.</p>' +
           '<div class="rb-methods rb-rv">' +
             '<a href="#aloqa"><span class="k">Email</span><span class="v">salom@ronna.uz</span></a>' +
-            '<a href="#aloqa"><span class="k">Telegram</span><span class="v">@ronna</span></a>' +
+            '<a href="#aloqa"><span class="k">Telegram</span><span class="v">+998 99 897 87 07</span></a>' +
             '<div><span class="k">Ofis</span><span class="v">Toshkent</span></div>' +
           '</div>' +
         '</div>' +
@@ -263,7 +263,7 @@
     '<footer class="rb-foot">' +
       '<div class="rb-foot__brand"><a href="#top" class="rb-foot__logo" aria-label="Ronna: sahifa boshiga">' + LOGO + '</a><p class="rb-foot__slogan" data-rb-slogan>' + esc(slogan) + '</p></div>' +
       '<nav class="rb-foot__nav" aria-label="Pastki">' + navList().map(function (s) { return '<a href="#' + s.id + '">' + s.label + '</a>'; }).join('') + '</nav>' +
-      '<p>Ronna: dasturiy ta\'minot ishlab chiquvchi IT kompaniya. Toshkent · salom@ronna.uz · @ronna</p>' +
+      '<p>Ronna: dasturiy ta\'minot ishlab chiquvchi IT kompaniya. Toshkent · salom@ronna.uz · +998 99 897 87 07</p>' +
     '</footer>' +
     '<div class="rb-sticky" aria-hidden="true"><a class="rn-btn rn-btn--primary rn-btn--lg" href="#aloqa" tabindex="-1"><span class="rb-pulse"></span>Ariza qoldirish ' + ARR + '</a></div>';
   }

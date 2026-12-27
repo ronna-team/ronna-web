@@ -4,7 +4,7 @@
   'use strict';
   var Y = window.RonnaYangi, map = function (a, f) { return a.map(f).join(''); };
   // the order form is the one of the UI kit (tur/ui.js)
-  Y.forma = function () { var T = Y.X.map(function (x) { return x.nom; }); T.unshift(T.splice(T.indexOf("Sun'iy intellekt"), 1)[0]); return window.RonnaUI.forma({ id: 'aloqa', xiz: T }); };
+  Y.forma = function () { var T = Y.X.map(function (x) { return x.nom; }); T.unshift(T.splice(T.indexOf("Sun'iy intellekt"), 1)[0]); return window.RonnaUI.forma({ id: 'aloqa', xiz: T, kontakt: Y.kontakt.aloqa }); };
   // every arrow in a button moves the same way
   Y.oklar = function (r) { [].forEach.call(r.querySelectorAll('.rn-btn .rn-ar,.rn-btn .rb-ar,.rn-btn>svg:last-child'), function (a) { var t = document.createElement('i'); t.innerHTML = Y.ok; a.replaceWith(t.firstChild); }); };
   Y.qur = function () {

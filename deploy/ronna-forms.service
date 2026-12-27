@@ -1,0 +1,26 @@
+[Unit]
+Description=Ronna form receiver
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/srv/ronna/current/ronna-forms
+
+[Service]
+ExecStart=/srv/ronna/current/ronna-forms
+EnvironmentFile=/etc/ronna-forms.env
+# Requests not mailed yet wait in /var/lib/ronna-forms, outside the releases.
+StateDirectory=ronna-forms
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=2
+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
