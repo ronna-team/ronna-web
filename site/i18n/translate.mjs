@@ -23,16 +23,17 @@ for (const t of ['ru', 'en']) {
   console.log(t, 'words', Object.keys(words).length, 'not translated', left.size);
 }
 const plain = s => s.replace(/&(nbsp|amp|lt|gt|quot|#39|laquo|raquo|ndash|mdash|rarr|larr|middot|copy);/g, (m, k) => ({ nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", laquo: '«', raquo: '»', ndash: '–', mdash: '—', rarr: '→', larr: '←', middot: '·', copy: '©' })[k]).replace(/\s+/g, ' ').trim();
-/* What search engines read. Everything is taken from the title and the description of the page itself, so there is nothing to keep in step.
+/* What search engines read. Everything is taken from the title and the description of the page itself, and the phone and mail from the footer, so there is nothing to keep in step.
    head: the one address of the page, the same page in the other languages (x-default = the root, which chooses the language by itself), and who we are (schema.org).
    body: the page in plain words for robots that run no scripts; a browser does not show it. */
 const address = (t, p) => HOST + BASE + (t === 'uz' ? '' : t + '/') + p;
 const about = html => ({ title: /<title>([^<]*)/.exec(html)[1], text: /<meta name="description" content="([^"]*)"/.exec(html)[1] });
+const footer = readFileSync(join(W, '_blocks/pages/footer.js'), 'utf8'), telephone = /'tel:(\+\d+)'/.exec(footer)[1], email = /'mailto:([^']+)'/.exec(footer)[1];
 function forSearch(html, t, p, menu) {
   const { title, text } = about(html), url = address(t, p), home = address('uz', ''), id = home + '#ronna';
   const data = p
     ? { '@type': 'BreadcrumbList', itemListElement: [['Ronna', address(t, '')], [title.replace(/^Ronna: /, ''), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(name), item })) }
-    : { '@graph': [{ '@type': 'Organization', '@id': id, name: 'Ronna', url: home, logo: home + 'icon.png', description: plain(text) }, { '@type': 'WebSite', name: 'Ronna', url: home, inLanguage: LANGS, publisher: { '@id': id } }] };
+    : { '@graph': [{ '@type': 'Organization', '@id': id, name: 'Ronna', url: home, logo: home + 'icon.png', description: plain(text), telephone, email }, { '@type': 'WebSite', name: 'Ronna', url: home, inLanguage: LANGS, publisher: { '@id': id } }] };
   return {
     head: `<link rel="canonical" href="${url}">` + [...LANGS.map(l => [l, l]), ['x-default', 'uz']].map(([name, l]) => `<link rel="alternate" hreflang="${name}" href="${address(l, p)}">`).join('')
       + `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`,
