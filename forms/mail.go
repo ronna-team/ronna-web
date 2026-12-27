@@ -94,7 +94,7 @@ func (s smtpSender) message(r request) []byte {
 	for _, f := range [][2]string{
 		{"Ism", r.Name}, {"Aloqa", strings.TrimPrefix(r.ContactType+": "+r.Contact, ": ")}, {"Xizmat", r.Service},
 		{"Sahifa", r.Page + " (" + r.Language + ")"}, {"Vaqt", r.Received.In(tashkent).Format("02.01.2006 15:04")},
-		{"reCAPTCHA", fmt.Sprintf("%.1f", r.Score)}, {"\nVazifa", r.Details},
+		{"Rozilik", map[bool]string{true: "berilgan", false: "yo'q"}[r.Consent]}, {"reCAPTCHA", fmt.Sprintf("%.1f", r.Score)}, {"\nVazifa", r.Details},
 	} {
 		if f[1] != "" {
 			fmt.Fprintf(q, "%s: %s\n", f[0], f[1])

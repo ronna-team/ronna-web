@@ -7,7 +7,7 @@
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   var asked = (/[?&]lang=(uz|ru|en)\b/.exec(location.search) || [])[1];
   var HOME = new URL(ROOT, location.href).href;   // once: the address changes with the language
-  function to(t) { return HOME + (t === 'uz' ? '' : t + '/') + PAGE; }
+  function to(t, page) { return HOME + (t === 'uz' ? '' : t + '/') + (page === undefined ? PAGE : page); }
   function guess() {
     var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'uz']).map(function (l) { return l.toLowerCase().split('-')[0]; });
     if (L.indexOf('uz') >= 0) return 'uz';

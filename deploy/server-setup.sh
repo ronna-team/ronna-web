@@ -45,6 +45,17 @@ caddy validate --config Caddyfile --adapter caddyfile
 install -m 644 Caddyfile /etc/caddy/Caddyfile
 systemctl reload-or-restart caddy
 
+# Error records can hold a visitor's address; the privacy policy says they are gone after 30 days. Files of one day let the journal drop them on time, and rsyslog must not keep copies with a rule of its own.
+echo "== Logs: 30 days"
+install -d /etc/systemd/journald.conf.d
+cat >/etc/systemd/journald.conf.d/00-ronna.conf <<'CONF'
+[Journal]
+MaxRetentionSec=30day
+MaxFileSec=1day
+ForwardToSyslog=no
+CONF
+systemctl restart systemd-journald
+
 echo "== Firewall"
 ufw allow OpenSSH
 ufw allow 80/tcp

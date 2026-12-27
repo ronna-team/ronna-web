@@ -25,6 +25,7 @@ for (const f of files.filter(f => /\.(html|js|css|json|svg|txt|xml|webmanifest)$
   const path = join(out, f), old = readFileSync(path, 'utf8');
   let text = toRoot(old);
   if (indexable && f.endsWith('.html') && !f.endsWith('404.html')) text = unhide(text);
+  if (/ data-fill="/.test(text)) errors.push(`${f}: the tax number is missing, write it in site/company.json`);
   if (/ronna-web|\.github\.io/.test(text)) errors.push(`${f}: GitHub Pages address left`);
   if (text !== old) writeFileSync(path, text);
 }
