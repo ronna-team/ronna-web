@@ -73,7 +73,7 @@
 })();
 
 /* "Xizmatlar" in the top bar: a small arrow shows there is a list, a mouse opens it by standing on the word (owner, 2026-12-28).
-   A finger still opens it by a tap. On the home the word stays a link to the services: a click goes there, the list hangs under it. */
+   A finger still opens it by a tap. The home does the same: a press opens the list and never scrolls the page away (owner, 2026-12-28). */
 (function () {
   'use strict';
   var ARROW = '<svg class="mn-o" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
@@ -95,7 +95,7 @@
   }
   window.RonnaSubmenu = function (nav, html) {   // the home: pages/home.js calls it when the names are in their places
     var a = nav && nav.querySelector('a'); if (!a || a.querySelector('.mn-o')) return;
-    a.insertAdjacentHTML('beforeend', ARROW); a.setAttribute('aria-expanded', 'false');
+    a.insertAdjacentHTML('beforeend', ARROW); a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false');
     var L = document.createElement('div'); L.className = 'tu-dd mn-dd'; L.id = 'mn-dd'; L.hidden = true; L.innerHTML = html; nav.insertAdjacentElement('afterend', L); a.setAttribute('aria-controls', L.id);
     var touch = false, set = function (y) {
       if (y && L.hidden) { L.hidden = false; L.style.left = Math.round(a.getBoundingClientRect().left - L.offsetParent.getBoundingClientRect().left - 14) + 'px'; } else if (!y) L.hidden = true;
@@ -103,7 +103,7 @@
     };
     hover([a, L], set);
     a.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
-    a.addEventListener('click', function (e) { if (touch && e.detail) { e.preventDefault(); e.stopPropagation(); set(L.hidden); } else set(false); });
+    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); set(e.detail && !touch ? true : L.hidden); });   // a mouse press always leaves it open, a finger or Enter turns it over
     a.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true); L.querySelector('a').focus(); } });
     document.addEventListener('click', function (e) { if (!L.hidden && !L.contains(e.target)) set(false); });
     addEventListener('keydown', function (e) { if (e.key !== 'Escape' || L.hidden) return; var f = L.contains(document.activeElement); set(false); if (f) a.focus(); });
