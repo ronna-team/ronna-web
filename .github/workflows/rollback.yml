@@ -16,22 +16,15 @@ concurrency:
 jobs:
   rollback:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
-      contents: read
-    environment:
-      name: production
-      url: https://ronna.uz
+      contents: write # the branch "release"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: deploy
-          persist-credentials: false
 
       - name: Switch back
         env:
           TAG: ${{ inputs.tag }}
-          HOST: ${{ vars.DEPLOY_HOST }}
-          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-        run: bash deploy/remote.sh rollback "$TAG"
+        run: bash deploy/publish.sh rollback "$TAG"
