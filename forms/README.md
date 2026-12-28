@@ -38,6 +38,8 @@ Both send through `site/public/_blocks/shared/send-request.js`, in all three lan
 | 429 | more than 10 tries in 10 minutes from one address | try in 10 minutes |
 | 503 | Google cannot be reached, wrong settings, disk trouble | try a little later or call |
 
+A `GET` answers 405 when `settings.ini` is complete and 503 when it is not. It asks neither Google nor Telegram, so a release can be checked with it.
+
 If Google cannot be reached, nothing unchecked is accepted, and what was typed stays in the form. Over the free quota Google itself lets everybody through; the log then says so.
 
 If the connection breaks after Telegram took a message but before it said so, the message comes twice, with the same number in the line `Ariza`. It is never lost.
