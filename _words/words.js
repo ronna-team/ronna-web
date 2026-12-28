@@ -1,11 +1,12 @@
 /* A change of language without opening the page again (owner, 2026-12-27: "only the texts should change, in the background").
    The page keeps standing, with everything on it: only its words are put in another language, from the same dictionaries the build uses (_words/ru.json and en.json: Uzbek -> that language).
    What the scripts write later is in the language the page was built in; it is put into the chosen one before it is seen. While the page stands in its own language nothing here works, so it costs nothing.
+   Texts changed in the admin panel (RonnaPanel.words, shared/panel.js) go the same way, last of all; then this file is loaded with the page and works in its own language too.
    RonnaLang.say(s): one word for those who draw it themselves. Event ronna:language: draw the words again. */
 (function () {
   'use strict';
-  var L = window.RonnaLang; if (!L) return;
-  var D = document, H = D.documentElement, OWN = L.now, BOOK = {}, back = null, MAP = null, ATTR = ['aria-label', 'placeholder', 'title', 'alt', 'content', 'data-nom'], LETTER = /[A-Za-z\u0400-\u04FF]/, SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/, seen = new WeakMap(), marks = new WeakMap(), ask = {}, said = new Map();
+  var L = window.RonnaLang; if (!L || L.change) return;
+  var D = document, H = D.documentElement, OWN = L.now, BOOK = {}, back = null, MAP = null, ATTR = ['aria-label', 'placeholder', 'title', 'alt', 'content', 'data-nom'], LETTER = /[A-Za-z\u0400-\u04FF]/, SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/, seen = new WeakMap(), marks = new WeakMap(), ask = {}, said = new Map(), EDIT = {};
   var flat = function (s) { return s.replace(/\s+/g, ' ').trim(); };
   function book(t) { return t === 'uz' ? Promise.resolve({}) : ask[t] = ask[t] || fetch(L.root + '_words/' + t + '.json?v=' + L.words).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { return BOOK[t] = wide(b); }).catch(function (e) { delete ask[t]; throw e; }); }
   function bring(t) { return Promise.all([book(OWN), book(t)]); }
@@ -13,8 +14,9 @@
   function wide(b) { Object.keys(b).forEach(function (k) { [['|', '|'], ['|', ' '], [': ', ': ']].forEach(function (c) { var x = k.split(c[0]), y = b[k].split(c[0]); if (x.length < 2 || x.length !== y.length) return; if (c[1] === ' ') { x = [x.join(' ')]; y = [y.join(' ')]; } x.forEach(function (w, i) { w = flat(w); if (!own(b, w)) b[w] = flat(y[i]); }); }); }); return b; }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function ready(t) {   // from the words of this page to those of t
-    if (OWN !== 'uz' && !back) { back = new Map(); var B = BOOK[OWN], K = Object.keys(B); K.forEach(function (k) { if (B[k] === k) back.set(k, k); }); K.forEach(function (k) { if (!back.has(B[k])) back.set(B[k], k); }); }
-    var to = BOOK[t]; MAP = t === OWN ? null : function (s) { var u = back ? back.get(s) : s; if (u === undefined) return; return t === 'uz' ? u : own(to, u) ? to[u] : back ? u : undefined; };
+    if (OWN !== 'uz' && !back && BOOK[OWN]) { back = new Map(); var B = BOOK[OWN], K = Object.keys(B); K.forEach(function (k) { if (B[k] === k) back.set(k, k); }); K.forEach(function (k) { if (!back.has(B[k])) back.set(B[k], k); }); }
+    var to = BOOK[t], mine = EDIT[t], turn = t === OWN ? null : function (s) { var u = back ? back.get(s) : s; if (u === undefined) return; return t === 'uz' ? u : own(to, u) ? to[u] : back ? u : undefined; };
+    MAP = !mine ? turn : function (s) { var w = turn ? turn(s) : undefined, k = w === undefined ? s : w; return own(mine, k) ? mine[k] : w; };
   }
   // a text put together from words and values ("Phone +998 ..., copy"): word by word
   function parts(s) {
@@ -56,9 +58,13 @@
     L.now = t; H.lang = t; var kept = L.keep(t);
     try { history.replaceState(history.state, '', L.to(t) + (kept ? '' : '?lang=' + t) + location.hash); } catch (e) { }
     A.forEach(function (q) { if (/^#/.test(q[0].getAttribute('href'))) return; q[0].href = q[1]; lead(q[0]); });
-    walk(D); if (t !== OWN) eye.observe(D, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR });
+    walk(D); if (MAP) watch();
     D.dispatchEvent(new CustomEvent('ronna:language', { detail: { lang: t } })); eye.takeRecords();
     if (at && scrollY > 40) { var r = at.getBoundingClientRect(), y = r.top + scrollY + k * r.height; if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: 'instant' }); }
   }
+  function watch() { eye.observe(D, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR }); }
+  (window.RonnaPanel ? window.RonnaPanel.words : []).forEach(function (w) { Object.keys(w.now).forEach(function (t) { if (w.was[t]) (EDIT[t] = EDIT[t] || {})[flat(w.was[t])] = flat(w.now[t]); }); });
+  Object.keys(EDIT).forEach(function (t) { wide(EDIT[t]); });
+  if (EDIT[OWN]) { ready(OWN); walk(D); watch(); }
   L.say = function (s) { var w = piece(s); if (w !== s) said.set(w, s); return w; }; L.bring = bring; L.change = function (t) { return bring(t).then(function () { change(t); }); };
 })();

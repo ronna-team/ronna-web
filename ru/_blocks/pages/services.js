@@ -154,7 +154,15 @@
       if (dead) return; M = koz ? RonnaKoz.mount(h, { klip: v[1], katta: innerWidth > 900 && !o.kichik, still: RM }) : RonnaEkran.mount(h, { scene: RonnaEkran.id(v[1]), still: RM, boshi: o.tez ? .3 : 0, tez: o.tez ? 1.9 : 1 }); if (want && M.play) M.play(); });
     return { play: function () { want = true; if (M && M.play) M.play(); }, pause: function () { want = false; if (M && M.pause) M.pause(); }, destroy: function () { dead = true; if (M && M.destroy) M.destroy(); h.remove(); } };
   };
-  Y.top = function (id) { return Y.X.filter(function (x) { return x.id === id; })[0]; };
+  /* the admin panel says which services are shown and in what order (shared/panel.js). Y.tartib: the order was changed there, so nobody here puts AI first. A hidden service keeps its page */
+  var ALL = Y.X.slice(), P = window.RonnaPanel;
+  if (P) {
+    var slug = function (x) { return x.slug || x.id; }, S = P.services, pos = {}; S.forEach(function (s, i) { pos[s.id] = s.visible ? i : -1; });
+    var kept = ALL.filter(function (x) { return pos[slug(x)] !== -1; }), was = kept.slice(), n = function (x) { var i = pos[slug(x)]; return i === undefined ? S.length : i; };
+    var first = was.slice().sort(function (a, b) { return (b.id === 'ai') - (a.id === 'ai'); });   // our own order: AI first on the home, the lists as they are here
+    kept.sort(function (a, b) { return n(a) - n(b); }); Y.tartib = kept.some(function (x, i) { return x !== first[i]; }); if (kept.length) Y.X = Y.tartib ? kept : was;
+  }
+  Y.top = function (id) { return ALL.filter(function (x) { return x.id === id; })[0]; };
   // drawings that have no page of their own in /tur/
   function q(n) { var a = []; while (n--) a.push({ nom: '' }); return a; }
   [['konsalt', 'oq', 4], ['devops', 'tun', 5], ['yordam', 'oq', 4], ['fraud', 'tun', 3]].forEach(function (d) { T.fayl[d[0]] = (T.fayl[d[0]] || []).concat(['service-types/' + d[0]]); T.matn[d[0]] = { nom: d[0], fon: d[1], uy: 0, mahsulotlar: [{ id: d[0], nom: d[0], qadamlar: q(d[2]) }] }; });

@@ -12,6 +12,13 @@
   var TARMOQ = [['ig', 'Instagram', 'https://www.instagram.com/'], ['yt', 'YouTube', 'https://www.youtube.com/'], ['fb', 'Facebook', 'https://www.facebook.com/'], ['tg', 'Telegram', TG], ['li', 'LinkedIn', 'https://www.linkedin.com/']];
   var BOLIM = [['#xizmatlar', 'Xizmatlar'], ['company', 'Kompaniya'], ['', 'Aloqa']];   // Aloqa is a page of its own (owner, 2026-12-25)
   BOLIM.push(['privacy', 'Maxfiylik siyosati']);   // the last link of the footer's menu
+  // the admin panel's own, where they are filled in (shared/panel.js); no mail address or link is guessed from another
+  var P = window.RonnaPanel, C = P && P.company || {}, S = P && P.socials || {}, raw = function (s) { return s.replace(/[^+\d]/g, ''); };
+  if (C.phone) { ALOQA[0] = ['tel', C.phone, 'tel:' + raw(C.phone)]; }
+  if (C.email) ALOQA[1] = ['xat', C.email, 'mailto:' + C.email];
+  if (S.telegram) { ALOQA[2] = ['tg', /\+\d/.test(S.telegram) ? C.phone || RAQAM : '@' + S.telegram.replace(/\/+$/, '').split('/').pop(), S.telegram]; }
+  if (C.address) ALOQA[3] = ['joy', (C.city ? C.city + ', ' : '') + C.address];
+  TARMOQ.forEach(function (t) { var u = S[t[1].toLowerCase()]; if (u) t[2] = u; });
   Y.kontakt = { aloqa: ALOQA, tarmoq: TARMOQ, ik: ik };   // the contact page reads the same lists
   Y.qoshni = function (p) { return Y.aloqaYol().replace(/contact\/$|^\.\/$/, function (m) { return (m === './' ? '../' : '') + p + '/'; }); };   // the way to a page that stands beside the contact page
   Y.kompaniyaYol = function () { return Y.qoshni('company'); };

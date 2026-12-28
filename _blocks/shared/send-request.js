@@ -1,11 +1,13 @@
 /* Ronna block: shared/send-request. Every order form sends through here: Google reCAPTCHA first, then the request goes to our own server (forms/), which checks the reCAPTCHA token and mails the request. Without a tick in the consent box nothing is sent.
    SITE_KEY is public (Google Cloud console > Fraud Defense > Keys). While it is empty, or the page stands on another host (GitHub Pages, localhost), nothing is sent and the form says it is a sample.
+   With the admin panel beside the site (shared/panel.js) the request goes there, into the same database and chat; reCAPTCHA is asked only on HOSTS.
    RonnaRequest.guard(form)              the consent box with the link to privacy/, and the line about reCAPTCHA, whose script is fetched when somebody starts to fill the form
    RonnaRequest.send(form, status, fields)   status = the line in the form that tells how it went; fields = what is sent besides name and contact */
 (function () {
   'use strict';
   var SITE_KEY = '6Le-AVIuAAAAALZYedhAVXMDi-ja39AkNplvNap9', URL = '/api/request', HOSTS = ['ronna.uz', 'www.ronna.uz'], ACTION = 'request', WAIT = 20000;
-  var live = !!SITE_KEY && HOSTS.indexOf(location.hostname) >= 0, D = document, L = window.RonnaLang, captcha = null;
+  var P = window.RonnaPanel, asks = !!SITE_KEY && HOSTS.indexOf(location.hostname) >= 0, live = asks || !!P; if (P) URL = '/api/public/requests';
+  var D = document, L = window.RonnaLang, captcha = null;
   // kind of message, its title, the message, and the line in the form when it says more than the message
   var SAY = {
     sample: ['ogoh', 'Bu namuna', 'Ariza hali ulanmagan, hech qayerga yuborilmadi.', 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'],
@@ -25,7 +27,7 @@
     }).catch(function () { captcha = null; throw 'captcha'; });
   }
   function within(ms, work, why) { return Promise.race([work, new Promise(function (_, no) { setTimeout(no, ms, why); })]); }
-  function token() { return within(WAIT, load().then(function (g) { return g.execute(SITE_KEY, { action: ACTION }); }), 'captcha').catch(function () { throw 'captcha'; }); }
+  function token() { return !asks ? Promise.resolve('') : within(WAIT, load().then(function (g) { return g.execute(SITE_KEY, { action: ACTION }); }), 'captcha').catch(function () { throw 'captcha'; }); }
   function post(body) {
     return within(WAIT, fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), 'network')
       .catch(function () { throw 'network'; }).then(function (r) { if (!r.ok) throw SAY[r.status] ? r.status : 503; return 'sent'; });
@@ -38,6 +40,7 @@
       var box = D.createElement('label'), at = form.querySelector('[type=submit]'); box.className = 'u-b u-rz';
       box.innerHTML = '<input type="checkbox" name="rozilik" required><span>Ismim, aloqam va xabarim arizamga javob berish uchun ishlatilishiga roziman. <a href="' + L.to(L.now, 'privacy/') + '" target="_blank" rel="noopener">Maxfiylik siyosati</a></span>';
       while (at.parentNode !== form) at = at.parentNode; form.insertBefore(box, at);
+      if (!asks) return;
       var p = D.createElement('p'); p.className = 'u-rc'; p.textContent = 'Bu sayt reCAPTCHA bilan himoyalangan.'; form.appendChild(p);
       form.addEventListener('focusin', function () { load().catch(function () { }); }, { once: true });
     },
