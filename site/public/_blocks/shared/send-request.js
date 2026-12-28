@@ -38,7 +38,7 @@
     guard: function (form) {
       if (!live) return;
       var box = D.createElement('label'), at = form.querySelector('[type=submit]'); box.className = 'u-b u-rz';
-      box.innerHTML = '<input type="checkbox" name="rozilik" required><span>Ismim, aloqam va xabarim arizamga javob berish uchun ishlatilishiga roziman. <a href="' + L.to(L.now, 'privacy/') + '" target="_blank" rel="noopener">Maxfiylik siyosati</a></span>';
+      box.innerHTML = '<input type="checkbox" name="rozilik" required><span>Ismim, aloqam va xabarim arizamga javob berish uchun ishlatilishiga va buning uchun Telegram orqali chet elga uzatilishiga roziman. <a href="' + L.to(L.now, 'privacy/') + '" target="_blank" rel="noopener">Maxfiylik siyosati</a></span>';
       while (at.parentNode !== form) at = at.parentNode; form.insertBefore(box, at);
       if (!asks) return;
       var p = D.createElement('p'); p.className = 'u-rc'; p.textContent = 'Bu sayt reCAPTCHA bilan himoyalangan.'; form.appendChild(p);
