@@ -91,7 +91,7 @@ In Plesk, **Files**, make the folder `ronna-forms` beside `httpdocs`, and in it 
 
 ### 4. Scheduled task
 
-In Plesk, **PHP Settings**: PHP 8.2 or newer, served by FPM, so the visitor does not wait for Telegram. Then **Scheduled Tasks** > **Add Task** > **Run a PHP script**:
+In Plesk, **PHP Settings**: PHP 8.2 or newer. If the list offers FPM, take it: the visitor is then answered before the request goes to Telegram. With FastCGI it works too, and the visitor waits for Telegram, at most a few seconds. Then **Scheduled Tasks** > **Add Task** > **Run a PHP script**:
 
 | Field | Value |
 | --- | --- |
