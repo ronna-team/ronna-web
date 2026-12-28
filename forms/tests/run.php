@@ -170,7 +170,7 @@ $tests = [
         ] as $name => $values) {
             foreach ($values as $v) {
                 $settings([$name => $v]);
-                same(503, $post(), "$name '$v'");
+                same([503, $v === 'wrong' ? 405 : 503], [$post(), $post(method: 'GET')], "$name '$v'"); // only Google knows a wrong secret
                 [$code, , $err] = $task('check');
                 same(1, $code, 'check');
                 has($name, $err, 'check names it');
