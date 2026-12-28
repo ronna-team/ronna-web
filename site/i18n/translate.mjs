@@ -32,7 +32,7 @@ const address = (t, p) => HOST + BASE + (t === 'uz' ? '' : t + '/') + p;
 const about = html => ({ title: /<title>([^<]*)/.exec(html)[1], text: /<meta name="description" content="([^"]*)"/.exec(html)[1] });
 function contacts(D) {
   const f = readFileSync(join(D, '_blocks/pages/footer.js'), 'utf8'), one = re => re.exec(f)[1], [addressLocality, ...street] = one(/\['joy', "([^"]+)"/).split(', ');
-  return { telephone: one(/'tel:(\+\d+)'/), email: one(/'mailto:([^']+)'/), address: { '@type': 'PostalAddress', streetAddress: street.join(', '), addressLocality, addressCountry: 'UZ' } };
+  return { sameAs: [...f.matchAll(/\['\w\w', '[^']+', '(https:[^']+)'\]/g)].map(m => m[1]), telephone: one(/'tel:(\+\d+)'/), email: one(/'mailto:([^']+)'/), address: { '@type': 'PostalAddress', streetAddress: street.join(', '), addressLocality, addressCountry: 'UZ' } };
 }
 /* <x data-fill="name"></x> on the privacy page. The tax number is written once, in site/company.json; while it is empty the mark stays and deploy/prepare.mjs stops the release. The date is the day the text or the number last changed. */
 const { stir } = JSON.parse(readFileSync(new URL('../company.json', here), 'utf8'));
