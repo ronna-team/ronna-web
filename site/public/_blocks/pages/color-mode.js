@@ -79,31 +79,31 @@
   var ARROW = '<svg class="mn-o" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
   /* parts: everything the mouse may stand on; set(open) shows or hides the list */
   function hover(parts, set) {
-    var t = 0, by = false, at = 0;
+    var t = 0, me = { on: false, pin: false };   // pin: opened by a press, it stays when the mouse goes away
     parts.forEach(function (p) {
-      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { if (!by) at = Date.now(); by = true; set(true); }, by ? 0 : 60); });
-      p.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { by = false; set(false); }, 220); });
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { me.on = true; set(true); }, me.on ? 0 : 60); });
+      p.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { me.on = false; if (!me.pin) set(false); }, 220); });
     });
-    return { on: function () { return by; }, fresh: function () { return Date.now() - at < 600; } };   // fresh: the list has only just opened under the mouse, the press that follows must not shut it
+    return me;
   }
   function inner() {
     [].forEach.call(document.querySelectorAll('.tu-top details'), function (d) {
       var s = d.querySelector('summary'); if (!s || s.querySelector('.mn-o')) return; s.insertAdjacentHTML('beforeend', ARROW);
       var by = hover([d], function (y) { d.open = y; });
-      s.addEventListener('click', function (e) { if (by.on() && e.detail) { e.preventDefault(); d.open = !d.open || by.fresh(); } });
+      s.addEventListener('click', function (e) { e.preventDefault(); d.open = by.pin = !(d.open && by.pin); });   // the first press holds the list open, the next one shuts it
+      d.addEventListener('toggle', function () { if (!d.open) by.pin = false; });
     });
   }
   window.RonnaSubmenu = function (nav, html) {   // the home: pages/home.js calls it when the names are in their places
     var a = nav && nav.querySelector('a'); if (!a || a.querySelector('.mn-o')) return;
     a.insertAdjacentHTML('beforeend', ARROW); a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false');
     var L = document.createElement('div'); L.className = 'tu-dd mn-dd'; L.id = 'mn-dd'; L.hidden = true; L.innerHTML = html; nav.insertAdjacentElement('afterend', L); a.setAttribute('aria-controls', L.id);
-    var touch = false, set = function (y) {
-      if (y && L.hidden) { L.hidden = false; L.style.left = Math.round(a.getBoundingClientRect().left - L.offsetParent.getBoundingClientRect().left - 14) + 'px'; } else if (!y) L.hidden = true;
+    var by, set = function (y) {
+      if (y && L.hidden) { L.hidden = false; L.style.left = Math.round(a.getBoundingClientRect().left - L.offsetParent.getBoundingClientRect().left - 14) + 'px'; } else if (!y) { L.hidden = true; by.pin = false; }
       a.setAttribute('aria-expanded', y);
     };
-    var by = hover([a, L], set);
-    a.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
-    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); set(L.hidden || !!e.detail && !touch && by.fresh()); });   // every press opens or shuts the list
+    by = hover([a, L], set);
+    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); var y = L.hidden || !by.pin; set(y); by.pin = y; });   // the first press holds the list open, the next one shuts it
     a.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true); L.querySelector('a').focus(); } });
     document.addEventListener('click', function (e) { if (!L.hidden && !L.contains(e.target)) set(false); });
     addEventListener('keydown', function (e) { if (e.key !== 'Escape' || L.hidden) return; var f = L.contains(document.activeElement); set(false); if (f) a.focus(); });
