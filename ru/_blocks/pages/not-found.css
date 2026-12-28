@@ -7,5 +7,5 @@ body{margin:0;background:#060506}html[data-theme=light] body{background:#F2F1EE}
 .xt-t{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .xt main{position:relative;overflow:hidden}.xt main>*{position:relative;z-index:1}.xt main>.oqm,.xt main>canvas{position:absolute;z-index:0}
 .xt main .yx-g{display:block;margin:14px 0 0!important}
-.xt .yo{display:inline-flex}.xt .yo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){.xt .tu-b:hover .yo svg{translate:4px 0}}
+.xt .yo{display:inline-flex}.xt .yo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){.xt .tu-b:hover .yo svg{translate:4px 0}}
 @media (max-width:900px){.xt .tu-cta{display:none!important}}

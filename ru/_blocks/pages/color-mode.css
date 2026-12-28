@@ -101,3 +101,11 @@ html:not([lang=uz]) .oy .oy-t h2{text-wrap:wrap}html:not([lang=uz]) .oy .oy-t h2
 .tu-top .tu-dd a{display:flex;align-items:center;gap:13px}.tu-dd .r-i{width:26px;height:26px}.tu-dd [aria-current] .r-i{--qi:#fff}
 @media (min-width:901px){.tu-top .tu-dd{left:0;right:auto}}
 html .tu-top :is(summary:hover,[open]>summary){-webkit-text-fill-color:currentColor!important}   /* its own ground covers the dust of the letters, so the word is plain while open */
+
+/* "Xizmatlar" has a list: a small arrow beside the word, it turns over while the list is open */
+.mn-o{display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s cubic-bezier(.2,.8,.2,1)}:is([open]>summary,[aria-expanded=true])>.mn-o{rotate:180deg}
+.tu-top [open]>.tu-dd,.mn-dd:not([hidden]){animation:mn-in .2s cubic-bezier(.2,.8,.2,1)}@keyframes mn-in{from{opacity:0;translate:0 -8px}}
+.tu-dd.mn-dd{right:auto;top:calc(100% + 18px);z-index:6;color:#fff}.mn-dd::before{content:"";position:absolute;left:0;top:-34px;width:150px;height:34px}.tu-dd.mn-dd[hidden]{display:none}.mn-dd a{display:flex;align-items:center;gap:13px;color:inherit;transition:background-color .15s}html[data-theme=light] .tu-dd.mn-dd{background:#fff;color:#0B0B0C;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}html[data-theme=light] .mn-dd a:hover{background:#EEECE9}.rn-nav:has(>.mn-dd){position:relative}
+@media (max-width:900px){.mn-o{width:9px;height:9px;margin-left:2px;vertical-align:0}.tu-top summary{white-space:nowrap;font-size:clamp(12px,3.5vw,14px)!important;padding:10px 5px!important}.tu-top .lang{margin-left:0!important}.tu-dd.mn-dd{display:none}}
+@media (prefers-reduced-motion:reduce){.mn-o{transition:none}.tu-top [open]>.tu-dd,.mn-dd:not([hidden]){animation:none}}
+@media (max-width:350px){.tu-top{gap:3px!important;padding:0 8px!important}.tu-top :is(.tu-al,summary){font-size:11.5px!important}.tu-top summary{padding:10px 3px!important}.tu-top .tu-lg svg,.tu-top .tu-lg.qs-l svg{height:17px}.tu-top .lang{margin-right:0}}
