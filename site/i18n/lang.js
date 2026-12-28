@@ -7,7 +7,7 @@
   try { saved = localStorage.getItem(KEY); } catch (e) { }
   var asked = (/[?&]lang=(uz|ru|en)\b/.exec(location.search) || [])[1];
   var HOME = new URL(ROOT, location.href).href;   // once: the address changes with the language
-  function to(t) { return HOME + (t === 'uz' ? '' : t + '/') + PAGE; }
+  function to(t, page) { return HOME + (t === 'uz' ? '' : t + '/') + (page === undefined ? PAGE : page); }
   function guess() {
     var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'uz']).map(function (l) { return l.toLowerCase().split('-')[0]; });
     if (L.indexOf('uz') >= 0) return 'uz';
@@ -20,5 +20,7 @@
     keep: function (t) { try { localStorage.setItem(KEY, t); sessionStorage.removeItem('ronna-uy'); } catch (e) { return false; } return true; }
   };
   if (LANG === 'uz' && want !== 'uz' && PAGE !== '404.html') location.replace(to(want) + location.search + location.hash);
+  /* where the admin panel answers beside the site (deploy/Caddyfile). While it does not answer, the site stands with its own words */
+  if (['ronna.uz', 'localhost', '127.0.0.1'].indexOf(location.hostname) >= 0) document.write('<script src="/api/public/site.js"><\/script><script src="' + HOME + '_blocks/shared/panel.js?v=' + window.RonnaLang.words + '"><\/script>');
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function () { navigator.serviceWorker.register(HOME + 'sw.js', { updateViaCache: 'none' }).catch(function () { }); });
 })

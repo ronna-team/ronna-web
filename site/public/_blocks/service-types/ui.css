@@ -1,5 +1,5 @@
 /* made by _blocks/ui/yasa.py */
-.r-i{flex:none;width:28px;height:28px;overflow:visible;fill:none;stroke:currentColor;stroke-width:var(--iq,1.3px);stroke-linejoin:round;stroke-linecap:round}.r-i.m{--iq:1.6px}.r-i .n{stroke-width:2.6px}.r-i path{vector-effect:non-scaling-stroke;transform-box:view-box}.r-i :is(.q,.r){stroke:var(--qi,var(--qz,#E10014))}.r-i :is(.h,.s){display:none}.r-i.m :is(.q,.r){stroke:currentColor}
+.r-i{flex:none;width:28px;height:28px;overflow:visible;fill:none;stroke:currentColor;stroke-width:var(--iq,1px);stroke-linejoin:round;stroke-linecap:round}.r-i.m{--iq:1.2px}.r-i .n{stroke-width:2.6px}.r-i path{vector-effect:non-scaling-stroke;transform-box:view-box}.r-i :is(.q,.r){stroke:var(--qi,var(--qz,#E10014))}.r-i :is(.h,.s){display:none}.r-i.m :is(.q,.r){stroke:currentColor}
 .ik-s .r-i:not(.m) :is(.q,.r){stroke:currentColor;transition:stroke .3s}.ik-s :is(label,li,button,a):hover .r-i:not(.m) :is(.q,.r),.ik-s :checked+span .r-i:not(.m) :is(.q,.r),.ik-s .u-f:focus-within .r-i:not(.m) :is(.q,.r){stroke:var(--qi,var(--qz,#E10014))}
 .ik-d .r-i:not(.m) :is(.f,.c){fill:color-mix(in srgb,currentColor 11%,transparent)}.ik-d .r-i:not(.m) .r{fill:color-mix(in srgb,var(--qi,var(--qz,#E10014)) 20%,transparent)}
 .ik-t .r-i:not(.m) :is(.f,.s){display:inline;fill:currentColor}.ik-t .r-i:not(.m) .c{display:none}.ik-t .r-i:not(.m) .r{fill:var(--qi,var(--qz,#E10014))}.ik-t .r-i:not(.m) .d{stroke:var(--sirt,#fff);stroke-width:1.5px}.ik-t .r-i:not(.m) :is(.k,.q){stroke-width:2px}.ik-t .r-i:not(.m) .h{display:inline;stroke:var(--sirt,#fff);stroke-width:5px}.ik-t .r-i:not(.m) .rh{fill:var(--sirt,#fff)}.ik-t .r-i:not(.m) .ic{fill:none;stroke-width:2px}.ik-t .r-i:not(.m) .n{stroke-width:3px}
@@ -103,5 +103,7 @@ kbd.u-kb{flex:none;padding:6px 9px;border-radius:9px;background:var(--sirt);colo
 .u-f :is(input,textarea):is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
 
 :where(.a-f),:where(.a-f,.u-ui) :where(*,*:before,*:after){box-sizing:border-box}:where(.a-f,.u-ui) :where(h2,h3,p,ul,small){margin:0;padding:0}.a-f em,.u-ui em{font-style:normal}
+/* the consent box in every order form (shared/send-request.js) */
+.a-f form .u-rz,.u-ui form .u-rz{align-items:flex-start;font-size:14px;line-height:1.45}.u-rz input:not(:checked){box-shadow:inset 0 0 0 1.5px var(--xr)}.u-rz a{color:inherit;text-decoration:underline;text-underline-offset:3px}.u-rz input:focus-visible{outline:2px solid var(--qz);outline-offset:3px}
 /* the line about reCAPTCHA in every order form; Google lets its own badge be hidden when the page says it in words (shared/send-request.js) */
 .a-f form .u-rc,.u-ui form .u-rc{font:500 13px/1.4 var(--font-sans);color:var(--xr)}.grecaptcha-badge{visibility:hidden}

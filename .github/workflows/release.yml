@@ -6,7 +6,7 @@ on:
 
 permissions: {}
 
-# Shared with rollback.yml: one change to the server at a time, and none is cut off halfway.
+# Shared with rollback.yml: one change to the site at a time, and none is cut off halfway.
 concurrency:
   group: production
   cancel-in-progress: false
@@ -38,24 +38,17 @@ jobs:
           SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
         run: node deploy/prepare.mjs "$(cat .last-build)/ronna-web" out/site
 
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        if: hashFiles('forms/go.mod') != ''
-        with:
-          go-version-file: forms/go.mod
-          cache: false
+      - name: Test the form receiver
+        if: hashFiles('forms/tests/run.php') != ''
+        run: php forms/tests/run.php
 
-      - name: Form receiver
-        if: hashFiles('forms/go.mod') != ''
-        working-directory: forms
-        env:
-          CGO_ENABLED: 0
-          GOARCH: amd64 # arm64 for an ARM server
+      - name: Add the web server rules and the form receiver
         run: |
-          go vet ./...
-          go test ./...
-          go build -trimpath -ldflags='-s -w' -o ../out/ronna-forms .
+          cp deploy/hosting.htaccess out/site/.htaccess
+          if [ -d forms/api ]; then cp -R forms/api out/site/api; fi
+          mkdir -p out/site/api/public && touch out/site/api/public/site.js
 
-      - run: tar -czf release.tar.gz -C out .
+      - run: tar -czf release.tar.gz -C out/site .
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -63,29 +56,24 @@ jobs:
           path: release.tar.gz
           retention-days: 7
 
-  # A job of its own, so that no npm package ever runs beside the SSH key.
-  deploy:
+  # A job of its own, so that no npm package ever runs with the right to write here.
+  publish:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
-      contents: read
-    environment:
-      name: production
-      url: https://ronna.uz
+      contents: write # the branch "release"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: deploy
-          persist-credentials: false
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release
 
-      - name: Send and switch
-        env:
-          HOST: ${{ vars.DEPLOY_HOST }}
-          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-        run: bash deploy/remote.sh deploy "$GITHUB_REF_NAME" < release.tar.gz
+      - name: Put it on the branch and wait for the site
+        run: |
+          mkdir site-files
+          tar -xzf release.tar.gz -C site-files
+          bash deploy/publish.sh release "$GITHUB_REF_NAME" site-files

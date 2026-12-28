@@ -25,6 +25,7 @@ for (const f of files.filter(f => /\.(html|js|css|json|svg|txt|xml|webmanifest)$
   const path = join(out, f), old = readFileSync(path, 'utf8');
   let text = toRoot(old);
   if (indexable && f.endsWith('.html') && !f.endsWith('404.html')) text = unhide(text);
+  if (/ data-fill="/.test(text)) errors.push(`${f}: the tax number is missing, write it in site/company.json`);
   if (/ronna-web|\.github\.io/.test(text)) errors.push(`${f}: GitHub Pages address left`);
   if (text !== old) writeFileSync(path, text);
 }
@@ -46,7 +47,7 @@ const check = (f, ref) => {
 };
 for (const f of known) {
   if (!/\.(html|css)$/.test(f)) continue;
-  const text = readFileSync(join(out, f), 'utf8');
+  const text = readFileSync(join(out, f), 'utf8').replace(/(<script\b[^>]*>)[^]*?<\/script>/g, '$1');   // an address put together inside a script is not one yet
   const refs = f.endsWith('.css') ? /url\(\s*['"]?([^'")]+)/g : /\s(?:href|src|poster)="([^"]+)"|\scontent="(https?:[^"]+)"/g;
   for (const [, a, b] of text.matchAll(refs)) check(f, a ?? b);
 }

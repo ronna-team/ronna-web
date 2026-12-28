@@ -26,7 +26,7 @@
   };
   U.silk = function (e) { e.classList.remove('silk'); void e.offsetWidth; e.classList.add('silk'); };
   U.xato = function (q, m) { var s = q.querySelector('small'), i = q.querySelector('.u-f input,.u-f textarea'); q.classList.toggle('x', !!m); s.hidden = !m; s.innerHTML = m ? svg('xato', 'm') + m : ''; i.setAttribute('aria-invalid', !!m); if (m) U.silk(q); };
-  U.aloqa = function (id) { return '<div class="u-m a-a">' + U.royxat('tur') + '<label class="u-f"><span><b class="an"></b><input name="aloqa" required aria-describedby="' + id + '"></span></label><small id="' + id + '" hidden></small></div>'; };
+  U.aloqa = function (id) { return '<div class="u-m a-a"><div class="a-b">' + U.royxat('tur') + '<label class="u-f"><span><b class="an"></b><input name="aloqa" required aria-describedby="' + id + '"></span></label></div><small id="' + id + '" hidden></small></div>'; };
   U.ism = function (id) { return U.field({ nom: 'Ismingiz', inp: '<input name="ism" autocomplete="name" placeholder="Ism va familiya" required aria-describedby="' + id + '">' }).replace('<small', '<small id="' + id + '"'); };
   // +998 90 123 45 67: the number groups itself while it is typed; nine digits alone get the country code when the field is left
   U.raqam = function (i, on) { function yoz(v) { var d = v.replace(/\D/g, '').replace(/^998/, '').slice(0, 9); return '+998' + d.replace(/^(\d{2})(\d{0,3})(\d{0,2})(\d{0,2}).*/, ' $1 $2 $3 $4').replace(/^(\d)$/, ' $1').replace(/\s+$/, ''); }
@@ -42,6 +42,13 @@
     f.addEventListener('input', function (e) { var k = e.target.closest('.u-m.x'); if (k && (e.target === m || e.target === i)) U.xato(k, ''); });   // a mark goes away as soon as the field is being corrected
     return function () { var a = m.value.trim().length > 1, b = tur()[6](i.value.trim()); U.xato(m.closest('.u-m'), a ? '' : 'Ismingizni yozing.'); U.xato(q, b ? '' : tur()[5]); return a ? b ? null : i : m; };
   };
+  // the send button answers a press: a wave from the pressed point (as in the admin panel, owner 2026-12-28)
+  if (!RM) D.addEventListener('pointerdown', function (e) {
+    var b = !e.button && e.target.closest && e.target.closest(':is(.a-f,.tu-ar) .u-t'); if (!b || b.disabled) return;
+    var r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, R = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)), w = D.createElement('i'), up = function () { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); setTimeout(function () { w.animate([{ opacity: .3 }, { opacity: 0 }], { duration: 340, fill: 'forwards' }).onfinish = function () { w.remove(); }; }, 260); };
+    w.className = 'u-to'; w.style.cssText = 'width:' + 2 * R + 'px;height:' + 2 * R + 'px;left:' + (x - R) + 'px;top:' + (y - R) + 'px'; b.appendChild(w);
+    w.animate([{ transform: 'scale(0)', opacity: .42 }, { transform: 'none', opacity: .3 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  }, true);
   U.yubor = function (y, tugadi) { if (y.dataset.b) return; var asl = y.innerHTML; y.dataset.b = 1; y.style.minWidth = y.offsetWidth + 'px'; y.innerHTML = '<span class="u-yur"><i></i><i></i><i></i></span>Yuborilmoqda'; setTimeout(function () { y.innerHTML = '<svg class="r-i u-chz" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 17L13 24L26 9"/></svg>Tayyor'; if (tugadi) tugadi(); setTimeout(function () { y.innerHTML = asl; delete y.dataset.b; }, 1800); }, 1200); };
   // star dust turning slowly behind the sheet; turt(n) = a push while somebody types
   U.chang = function (S, f) {
@@ -56,14 +63,15 @@
   U.forma = function (o) {
     var S = D.createElement('section'), id = o.id || 'aloqa', T = o.tur || 'ixcham', NOMA = 'Maslahat kerak', HAMMA = o.xiz.concat([NOMA]); S.id = id; S.className = 'a-f ' + (T === 'ixcham' ? 'ix ' : '') + (o.may || (T === 'bosqich' ? 'm-h' : '')); S.setAttribute('aria-labelledby', id + '-h');
     var plitka = function (qator) { return '<fieldset class="a-x' + (qator ? ' i' : '') + '" aria-label="Sizga nima kerak?">' + HAMMA.map(function (t) { var e = t === NOMA; return '<label class="u-n' + (e || qator ? ' e' : '') + '"><input type="radio" name="nima" value="' + t + '"' + (e ? ' checked' : '') + '><span>' + svg(XZ[t] || 'boshqa') + t + svg('belgi', 'm bl') + '</span></label>'; }).join('') + '</fieldset>'; };
+    var ASK = { nima: 1, vazifa: 1 }; if (window.RonnaPanel) RonnaPanel.form.forEach(function (q) { ASK[q.id] = q.visible; });   // which fields are asked is chosen in the admin panel
     var vazifa = U.field({ nom: 'Vazifangiz (ixtiyoriy)', inp: '<textarea name="vazifa" rows="' + (T === 'bosqich' ? 4 : 1) + '" placeholder="Masalan: savdo va ombor hisobini birlashtirish"></textarea>' }), yubor = 'Yuborish ' + svg('ok', 'o m'), davom = 'Davom etish ' + svg('ok', 'o m'), ich;
     if (T === 'bosqich') ich = '<ol class="u-qd">' + ['Xizmat', 'Aloqa', 'Tasdiq'].map(function (t, n) { return '<li><i>' + (n + 1) + '</i>' + t + '</li>'; }).join('') + '</ol><div class="a-oy"><div>' + plitka(true) + '</div><div>' + U.ism(id + '-1') + U.aloqa(id + '-2') + vazifa + '</div><div><dl class="a-su"></dl></div></div><div class="a-tg"><button class="u-t m" type="button">Orqaga</button><button class="u-t" type="submit">' + davom + '</button></div>';
-    else if (T === 'ixcham') ich = U.royxat('nima', 'Xizmat', [NOMA].concat(o.xiz).reduce(function (m, t) { m[t] = XZ[t] || 'boshqa'; return m; }, {})) + U.ism(id + '-1') + U.aloqa(id + '-2') + vazifa + '<button class="u-t kt" type="submit">' + yubor + '</button>';
+    else if (T === 'ixcham') ich = (ASK.nima ? '' : '<input type="hidden" name="nima" value="">') + (ASK.nima ? U.royxat('nima', 'Xizmat', [NOMA].concat(o.xiz).reduce(function (m, t) { m[t] = XZ[t] || 'boshqa'; return m; }, {})) : '') + U.ism(id + '-1') + U.aloqa(id + '-2') + (ASK.vazifa ? vazifa : '<input type="hidden" name="vazifa" value="">') + '<button class="u-t kt" type="submit">' + yubor + '</button>';
     else ich = plitka() + '<div class="a-2">' + U.ism(id + '-1') + U.aloqa(id + '-2') + '</div>' + vazifa + '<button class="u-t kt" type="submit">' + yubor + '</button>';
     S.innerHTML = '<canvas aria-hidden="true"></canvas><div class="a-l"><h2 id="' + id + '-h">Ertani kutmang, <span>bugundan boshlang.</span></h2><p>Ma\'lumot qoldiring. Mutaxassisimiz bog\'lanib, vazifani aniqlashtiradi va yechim taklif qiladi.</p><ul>' + o.kontakt.map(function (a) { return '<li>' + svg({ tel: 'telefon', xat: 'email', tg: 'telegram', joy: 'manzil' }[a[0]]) + a[1] + '</li>'; }).join('') + '</ul></div>' +
       '<form novalidate><div class="a-t"><h3>Biz bilan bog\'laning</h3><svg viewBox="0 0 104 120" aria-hidden="true"><rect class="r1" width="12" height="120"/><path class="r2" d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path class="r3" d="M50 60H76L104 120H76Z"/></svg></div>' + ich + '<p role="status"></p></form>';
     var f = S.querySelector('form'), tek = U.bog(f), turt = U.chang(S, f), R = S.querySelector('.a-t svg').children, st = f.querySelector('[role=status]'), y = f.querySelector('[type=submit]'), hozir = 0;
-    if (T === 'ixcham') U.select(f.querySelector('.u-s'));
+    if (T === 'ixcham' && ASK.nima) U.select(f.querySelector('.u-s'));
     function bos(n, fokus) {   // step n: the ones before are done, the summary is written when it is reached
       var L = f.querySelectorAll('.u-qd li'), B = f.querySelectorAll('.a-oy>div'); hozir = n; st.textContent = '';
       [].forEach.call(L, function (l, k) { l.className = k < n ? 'ok' : k === n ? 'on' : ''; l.firstChild.innerHTML = k < n ? svg('belgi', 'm') : k + 1; if (k === n) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current'); });

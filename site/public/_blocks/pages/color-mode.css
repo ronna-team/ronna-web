@@ -38,15 +38,29 @@ html[data-rj][data-theme=dark] .tu-ar{background:#111113;color:#F2F1EE;--xira:#A
 html[data-theme=dark] :is(.a-f,.tu-ar) form{--qi:#FF3D4D;--sahn:#151416;--mt:#F5F4F2;--xr:#ABA8A4;--fon:#0B0B0C;--sirt:#141114;--tol:#1E1A1D;--tol2:#2A2528;--chz:#3A3439;--kt:#F5F4F2;--ktm:#0B0B0C;--xt:#FF8A94;--xf:#2B1518;--hx:rgba(255,255,255,.17);--hm:rgba(255,255,255,.035);color-scheme:dark;color:var(--mt)}
 html[data-theme=dark] :is(.a-f,.tu-ar) form{background:radial-gradient(110% 70% at 100% 0,#3b0810,transparent 62%),radial-gradient(90% 60% at 0 100%,#26070c,transparent 60%),#100D0F;box-shadow:inset 0 0 0 1px rgba(255,90,90,.2),0 0 120px -14px rgba(225,0,20,.55)}
 .tu-ar form.tu-ar-f,.tu-ar form{padding:30px;border-radius:32px;gap:14px;width:100%;max-width:560px;justify-self:end}html:not([data-theme=dark]) .tu-ar form{background:#fff;box-shadow:0 30px 90px -40px rgba(60,20,20,.35),inset 0 0 0 1px #E4E1DB}
-.tu-ar form .a-2.a-2{grid-template-columns:minmax(0,1fr);gap:14px}.tu-ar form .u-t.u-t{justify-self:stretch;width:100%;margin-top:8px}.tu-ar .tu-xb:empty{display:none}.tu-ar{align-items:center}
-:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button){min-height:66px;border-radius:18px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx);transition:box-shadow .28s,background-color .28s}
-:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button)::before{display:none}:is(.a-f,.tu-ar) form :is(.u-f b,.u-s b){font-size:14px;transition:color .25s}
-@media (hover:hover){:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mt) 42%,transparent)}}
-:is(.a-f,.tu-ar) form :is(.u-f:focus-within,.u-s>button:is(:focus-visible,[aria-expanded=true])),:is(.a-f,.tu-ar) form .a-a:focus-within{background:color-mix(in srgb,#E10014 6%,var(--hm));box-shadow:inset 0 0 0 1.5px var(--qi),0 0 0 5px color-mix(in srgb,#E10014 14%,transparent),0 0 38px -6px rgba(255,40,50,.5)}
-:is(.a-f,.tu-ar) form :is(.u-f:focus-within b){color:var(--qi)}:is(.a-f,.tu-ar) form input{caret-color:var(--qi)}
-:is(.a-f,.tu-ar) form .a-a{border-radius:18px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx);transition:box-shadow .28s,background-color .28s}:is(.a-f,.tu-ar) form .a-a :is(.u-f,.u-s>button),:is(.a-f,.tu-ar) form .a-a:focus-within :is(.u-f,.u-s>button){background:none!important;box-shadow:none!important}
-:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f,:is(.a-f,.tu-ar) form .a-a.x{background:var(--xf);box-shadow:inset 0 0 0 1.5px var(--xt)}:is(.a-f,.tu-ar) form .a-a>small{padding-bottom:12px}
-:is(.a-f,.tu-ar) form .u-l{background:var(--sirt);box-shadow:inset 0 0 0 1px var(--hx),0 30px 70px -14px rgba(0,0,0,.6)}
+.tu-ar form .a-2.a-2{grid-template-columns:minmax(0,1fr)}.tu-ar form .u-t.u-t{justify-self:stretch;width:100%;margin-top:8px}.tu-ar .tu-xb:empty{display:none}.tu-ar{align-items:center}
+/* fields as in the admin panel, in black and red (owner, 2026-12-28): the name stands above, a thin frame, a soft red ring in use, what is wrong is said under the field */
+:is(.a-f,.tu-ar) form{--slow:.26s cubic-bezier(.22,1,.36,1);--ring:rgba(225,0,20,.13)}html[data-theme=dark] :is(.a-f,.tu-ar) form{--ring:rgba(255,61,77,.22)}html:not([data-theme=dark]) :is(.a-f,.tu-ar) form{--hm:#fff}
+:is(.a-f,.tu-ar) form{gap:18px}.tu-ar form .a-2.a-2{gap:18px}
+:is(.a-f,.tu-ar) form :is(.u-m,.u-s:not(.a-b .u-s)){padding-top:27px}
+:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button,.a-b){min-height:52px;border-radius:14px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx),0 1px 2px rgba(20,10,10,.04);transition:box-shadow var(--slow),background-color var(--slow)}:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button){padding:0 16px}
+:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button)::before{display:none}
+:is(.a-f,.tu-ar) form :is(.u-f b,.u-s b){position:absolute;left:2px;top:-26px;font-size:14px;font-weight:600;line-height:18px;color:var(--xr);pointer-events:none;transition:color var(--slow)}
+:is(.a-f,.tu-ar) form :is(.u-f :is(input,textarea),.u-s em){margin:0;font-size:16px;font-style:normal}:is(.a-f,.tu-ar) form .u-f input{height:52px}:is(.a-f,.tu-ar) form .u-f.k{padding-block:14px}:is(.a-f,.tu-ar) form .u-f textarea{min-height:24px}.tu-ar form .u-f textarea{min-height:74px}
+:is(.a-f,.tu-ar) form ::placeholder{transition:opacity var(--slow)}:is(.a-f,.tu-ar) form :focus::placeholder{opacity:.45}:is(.a-f,.tu-ar) form input,:is(.a-f,.tu-ar) form textarea{caret-color:var(--qi)}
+@media (hover:hover){:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button,.a-b):hover{background:var(--hm);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mt) 42%,transparent),0 1px 2px rgba(20,10,10,.04)}}
+:is(.a-f,.tu-ar) form :is(.u-f:focus-within,.u-s>button:is(:focus-visible,[aria-expanded=true]),.a-b:focus-within){background:var(--hm);box-shadow:inset 0 0 0 1.5px var(--qi),0 0 0 4px var(--ring)}
+:is(.a-f,.tu-ar) form :is(.u-f:focus-within b,.a-b:focus-within b,.u-s>button:is(:focus-visible,[aria-expanded=true]) b){color:var(--mt)}
+/* the way of contact and its number share one frame */
+:is(.a-f,.tu-ar) form .a-a{display:block}:is(.a-f,.tu-ar) form .a-b{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr)}:is(.a-f,.tu-ar) form .a-b .u-f{position:static;padding-left:6px}:is(.a-f,.tu-ar) form .a-b .u-s>button{padding:0 12px 0 16px}
+:is(.a-f,.tu-ar) form .a-b :is(.u-f,.u-s>button){background:none!important;box-shadow:none!important}:is(.a-f,.tu-ar) form .a-b .u-s>button[aria-expanded=true]>.p{color:var(--qi)}
+/* what is wrong */
+:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f,:is(.a-f,.tu-ar) form .x .a-b{background:var(--hm);box-shadow:inset 0 0 0 1.5px var(--xt)}:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f:focus-within,:is(.a-f,.tu-ar) form .x .a-b:focus-within{box-shadow:inset 0 0 0 1.5px var(--xt),0 0 0 4px var(--ring)}:is(.a-f,.tu-ar) form .x.x.x b{color:var(--xt)}:is(.a-f,.tu-ar) form .u-m>small{margin:7px 2px 0;gap:7px;font-weight:600}
+@media (min-width:901px) and (max-height:740px){.a-f.a-f form{gap:11px}.a-f.a-f form :is(.u-f,.u-s>button,.a-b){min-height:46px}.a-f.a-f form .u-f input{height:46px}.a-f.a-f form .u-f.k{padding-block:11px}.a-f.a-f form :is(.u-m,.u-s:not(.a-b .u-s)){padding-top:24px}.a-f.a-f form :is(.u-f b,.u-s b){top:-23px}}
+/* the send button: its glow opens under the mouse, a wave runs from the pressed point */
+:is(.a-f,.tu-ar) form .u-t[type=submit]{margin-top:6px}.u-to{position:absolute;z-index:-1;border-radius:50%;background:#fff;pointer-events:none}@media (hover:hover){:is(.a-f,.tu-ar) form .u-t[type=submit]:hover .o{animation-duration:.9s}}
+:is(.a-f,.tu-ar) form .u-l{border-radius:18px;background:var(--sirt);box-shadow:inset 0 0 0 1px var(--hx),0 30px 70px -14px rgba(0,0,0,.6)}
+@media (max-width:560px){:is(.a-f,.tu-ar) form .a-b{grid-template-columns:minmax(0,1fr)}:is(.a-f,.tu-ar) form .a-b .u-s>button{padding:0 16px}:is(.a-f,.tu-ar) form .a-b .u-f{position:relative;padding:0 16px}:is(.a-f,.tu-ar) form .a-b .u-f b{top:-78px}:is(.a-f,.tu-ar) form .a-b>.u-f:after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--hx)}}
 @media (max-width:900px){.tu-ar form{padding:20px 16px;border-radius:28px;max-width:none}}
 
 /* ---- living texts (owner, 2026-12-25): every plain line is made of the same silver stars as the big Ronna (tiles from chang.js, two layers: a still one and one that drifts, so the letters sparkle); a spark of the sun walks from word to word with a short red tail (s-z) ---- */
@@ -89,3 +103,23 @@ html[data-theme=light] :is(.vr-b,.rn-btn--primary,.rn-btn--outline,.rn-btn--seco
 @media (min-width:901px){html[lang=ru] .vr-kino .vr-d.vr-nom span{font-size:clamp(11.5px,.85vw,15px)}html[lang=ru] .vr-kino .vr-d.vr-nom button{padding-left:0;padding-right:0}}
 @media (max-width:900px){html[lang=ru] .vr-kino .vr-i h3{font-size:clamp(28px,9.2vw,60px)}}
 html:not([lang=uz]) .oy .oy-t h2{text-wrap:wrap}html:not([lang=uz]) .oy .oy-t h2 span{white-space:nowrap}
+/* the signs as ready pictures, only without a graphics card (signs-still.js) */
+.tm-still>div{position:absolute;left:var(--x);top:var(--y);width:calc(var(--k)*4.823);height:calc(var(--k)*4.823);transform:translate(-50%,-50%);opacity:0;transition:opacity .8s}.tm-still>.on{opacity:1}.tm-still img{display:block;width:100%;height:100%}.tm-still b{position:absolute;left:50%;top:74.7%;width:calc(var(--k)*3.7);transform:translate(-50%,-50%);text-align:center;font:700 calc(var(--k)*.36)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#0b0b0c}html:not([data-theme=light]) .tm-still b{color:#f3efee}
+
+/* the opening without a graphics card: the word as it stands, a ready picture, with its offer and buttons */
+.no-gl[data-opening=word] #story #cv{background:#050506 url(../opening/word-dark.webp) 50% calc(50svh - 25vw)/100vw auto no-repeat}.no-gl[data-opening=word][data-theme=light] #story #cv{background:#F2F1ED url(../opening/word-light.webp) 50% calc(50svh - 25vw)/100vw auto no-repeat}
+.no-gl[data-opening=word] .stg.s4{visibility:visible;pointer-events:auto}.no-gl[data-opening=word] .stg.s4 :is(.ln,.yz-off){opacity:1}
+@media (min-width:901px){.no-gl[data-opening=word] #story #cv,.no-gl[data-opening=word][data-theme=light] #story #cv{background-position:50% calc(40svh - 19.4vw)}}
+
+/* the list under "Xizmatlar": an icon before every name; the menu stands on the left now, so the list opens to the right (it ran off the screen before) */
+.tu-top .tu-dd a{display:flex;align-items:center;gap:13px}.tu-dd .r-i{width:26px;height:26px}.tu-dd [aria-current] .r-i{--qi:#fff}
+@media (min-width:901px){.tu-top .tu-dd{left:0;right:auto}}
+html .tu-top :is(summary:hover,[open]>summary){-webkit-text-fill-color:currentColor!important}   /* its own ground covers the dust of the letters, so the word is plain while open */
+
+/* "Xizmatlar" has a list: a small arrow beside the word, it turns over while the list is open */
+.mn-o{display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s cubic-bezier(.2,.8,.2,1)}:is([open]>summary,[aria-expanded=true])>.mn-o{rotate:180deg}
+.tu-top [open]>.tu-dd,.mn-dd:not([hidden]){animation:mn-in .2s cubic-bezier(.2,.8,.2,1)}@keyframes mn-in{from{opacity:0;translate:0 -8px}}
+.tu-dd.mn-dd{right:auto;top:calc(100% + 18px);z-index:6;color:#fff}.mn-dd::before{content:"";position:absolute;left:0;top:-34px;width:150px;height:34px}.tu-dd.mn-dd[hidden]{display:none}.mn-dd a{display:flex;align-items:center;gap:13px;color:inherit;transition:background-color .15s}html[data-theme=light] .tu-dd.mn-dd{background:#fff;color:#0B0B0C;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}html[data-theme=light] .mn-dd a:hover{background:#EEECE9}.rn-nav:has(>.mn-dd){position:relative}
+@media (max-width:900px){.mn-o{width:9px;height:9px;margin-left:2px;vertical-align:0}.tu-top summary{white-space:nowrap;font-size:clamp(12px,3.5vw,14px)!important;padding:10px 5px!important}.tu-top .lang{margin-left:0!important}.tu-dd.mn-dd{display:none}}
+@media (prefers-reduced-motion:reduce){.mn-o{transition:none}.tu-top [open]>.tu-dd,.mn-dd:not([hidden]){animation:none}}
+@media (max-width:350px){.tu-top{gap:3px!important;padding:0 8px!important}.tu-top :is(.tu-al,summary){font-size:11.5px!important}.tu-top summary{padding:10px 3px!important}.tu-top .tu-lg svg,.tu-top .tu-lg.qs-l svg{height:17px}.tu-top .lang{margin-right:0}}

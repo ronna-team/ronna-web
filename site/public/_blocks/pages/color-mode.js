@@ -32,7 +32,7 @@
   function qoy(t) {
     var eski = H.getAttribute('data-theme'); H.setAttribute('data-theme', t); H.setAttribute('data-rj', ''); var d = t === 'dark';
     [].forEach.call(document.querySelectorAll('.tu.yx'), function (e) { e.setAttribute('data-fon', d ? 'tun' : 'oq'); }); [].forEach.call(document.querySelectorAll('.tu-ar'), function (e) { e.classList.toggle('u-qora', d); });
-    if (b) { b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (d ? SUN : MOON) + '</svg>'; b.setAttribute('aria-label', d ? "Yorug' ko'rinishga o'tish" : "Qorong'i ko'rinishga o'tish"); }
+    if (b) { b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (d ? SUN : MOON) + '</svg>'; b.setAttribute('aria-label', d ? "Yorug' ko'rinishga o'tish" : "Qorong'i ko'rinishga o'tish"); }
     if (eski && eski !== t) document.dispatchEvent(new CustomEvent('ronna:theme', { detail: { theme: t } }));
   }
   qoy(oqi());
@@ -65,9 +65,49 @@
   /* what is needed to change the words of this page: i18n/words.js and the dictionaries */
   var tool = null;
   function bring(t) {
-    tool = tool || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = L.root + '_words/words.js?v=' + L.words; s.onload = ok; s.onerror = function () { tool = null; s.remove(); no(new Error('words')); }; document.head.appendChild(s); });
+    tool = tool || L.change && Promise.resolve() || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = L.root + '_words/words.js?v=' + L.words; s.onload = ok; s.onerror = function () { tool = null; s.remove(); no(new Error('words')); }; document.head.appendChild(s); });
     return tool.then(function () { return L.bring(t); });
   }
   function go() { if (document.querySelector('.lang')) return; var h = document.querySelector('.ntools [data-theme-toggle]'), n = document.querySelector('.tu-top nav'); if (h) put(h); else if (n) put(null, n); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* "Xizmatlar" in the top bar: a small arrow shows there is a list, a mouse opens it by standing on the word (owner, 2026-12-28).
+   A finger still opens it by a tap. The home does the same: a press opens the list and never scrolls the page away (owner, 2026-12-28). */
+(function () {
+  'use strict';
+  var ARROW = '<svg class="mn-o" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+  /* parts: everything the mouse may stand on; set(open) shows or hides the list */
+  function hover(parts, set) {
+    var t = 0, me = { on: false, pin: false };   // pin: opened by a press, it stays when the mouse goes away
+    parts.forEach(function (p) {
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { me.on = true; set(true); }, me.on ? 0 : 60); });
+      p.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { me.on = false; if (!me.pin) set(false); }, 220); });
+    });
+    return me;
+  }
+  function inner() {
+    [].forEach.call(document.querySelectorAll('.tu-top details'), function (d) {
+      var s = d.querySelector('summary'); if (!s || s.querySelector('.mn-o')) return; s.insertAdjacentHTML('beforeend', ARROW);
+      var by = hover([d], function (y) { d.open = y; });
+      s.addEventListener('click', function (e) { e.preventDefault(); d.open = by.pin = !(d.open && by.pin); });   // the first press holds the list open, the next one shuts it
+      d.addEventListener('toggle', function () { if (!d.open) by.pin = false; });
+    });
+  }
+  window.RonnaSubmenu = function (nav, html) {   // the home: pages/home.js calls it when the names are in their places
+    var a = nav && nav.querySelector('a'); if (!a || a.querySelector('.mn-o')) return;
+    a.insertAdjacentHTML('beforeend', ARROW); a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false');
+    var L = document.createElement('div'); L.className = 'tu-dd mn-dd'; L.id = 'mn-dd'; L.hidden = true; L.innerHTML = html; nav.insertAdjacentElement('afterend', L); a.setAttribute('aria-controls', L.id);
+    var by, set = function (y) {
+      if (y && L.hidden) { L.hidden = false; L.style.left = Math.round(a.getBoundingClientRect().left - L.offsetParent.getBoundingClientRect().left - 14) + 'px'; } else if (!y) { L.hidden = true; by.pin = false; }
+      a.setAttribute('aria-expanded', y);
+    };
+    by = hover([a, L], set);
+    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); var y = L.hidden || !by.pin; set(y); by.pin = y; });   // the first press holds the list open, the next one shuts it
+    a.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true); L.querySelector('a').focus(); } });
+    document.addEventListener('click', function (e) { if (!L.hidden && !L.contains(e.target)) set(false); });
+    addEventListener('keydown', function (e) { if (e.key !== 'Escape' || L.hidden) return; var f = L.contains(document.activeElement); set(false); if (f) a.focus(); });
+    L.addEventListener('focusout', function (e) { if (e.relatedTarget && !L.contains(e.relatedTarget)) set(false); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inner); else inner();
 })();

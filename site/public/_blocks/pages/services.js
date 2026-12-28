@@ -62,11 +62,11 @@
       ["Telegram, SMS va qo'ng'iroq", "Mijozga kerakli xabar o'z vaqtida boradi.", ['tur', 'ulash', 2]],
       ["API", "Sayt, kassa va ombor bitta umumiy yo'l orqali gaplashadi.", ['ek', 'backend']]] },
     { id: 'ai', y: 2, nom: "Sun'iy intellekt", gap: "Takroriy ishni AI bajaradi, qaror sizda qoladi.", uy: ['video', 0], ich: [
-      ["AI tashkilot", "Butun kompaniya bitta ekranda: bo'limlardagi takroriy ishni AI xodimlar bajaradi, qarorni rahbar beradi.", ['ek', 'x-agent'], 'AI xodimlar'],
-      ["AI sotuvchi", "Istalgan sohada mijozni kutib oladi, maslahat beradi va savdoni oxiriga yetkazadi.", ['ek', 'x-chat']],
-      ["AI operator", "Qo'ng'iroqlarni qabul qiladi, o'zi ham qo'ng'iroq qiladi, qiyin savolni xodimga ulaydi.", ['ek', 'x-operator']],
-      ["AI hisobchi", "Hujjat, to'lov va xarajatlarni o'qiydi, solishtiradi, xatosini ko'rsatadi.", ['ek', 'x-hisob']],
-      ["AI kadrlar xodimi", "Nomzod tanlashdan yangi xodimni ishga kirishtirishgacha yordam beradi.", ['ek', 'x-kadr']],
+      ["Butun kompaniya uchun AI", "Bo'limlardagi takroriy ishni AI ga o'tkazamiz. Tizim kompaniyangizga moslab, buyurtma asosida quriladi.", ['ek', 'x-agent'], 'Buyurtma asosida AI'],
+      ["Savdo uchun AI", "Mijozga javob beradigan va buyurtmani rasmiylashtiradigan tizimni savdongizga moslab quramiz.", ['ek', 'x-chat']],
+      ["Qo'ng'iroqlar uchun AI", "Qo'ng'iroqqa javob beradigan, qiyin savolni xodimga ulaydigan tizimni buyurtma asosida quramiz.", ['ek', 'x-operator']],
+      ["Buxgalteriya uchun AI", "Hujjat va to'lovlarni solishtirib, xatosini ko'rsatadigan tizimni hisobingizga moslab quramiz.", ['ek', 'x-hisob']],
+      ["Kadrlar bo'limi uchun AI", "Nomzod tanlash va yangi xodimni o'rgatishda yordam beradigan tizimni talabingizga moslab quramiz.", ['ek', 'x-kadr']],
       ["Jarayon boshidan oxirigacha", "Istalgan bo'limdagi takroriy ishni AI boshidan oxirigacha olib boradi. Odam faqat tasdiqlaydi.", ['ek', 'h-avto'], 'AI avtomatlashtirish'],
       ["Dasturlarga ulanish", "1C, CRM, bank va Telegram bilan o'zi ishlaydi.", ['ek', 'x-ulan']],
       ["Video oqim tahlili", "Jonli videoda odam, mashina, buyum va harakatni o'zi taniydi va tahlil qiladi.", ['navbat', ['koz', 'yolkam'], ['koz', 'chorraha'], ['ek', 'x-yol']], 'AI video tizimlar'],
@@ -129,7 +129,7 @@
   // any view in a host: ['tur', drawing, product, step] | ['ek', scene] | ['koz', clip]; -> { play, pause, destroy }
   var EKF = ['block', 'block2', 'block3', 'block4', 'malumot', 'block5', 'malumot2', 'malumot3', 'block6', 'block7', 'block8', 'block9', 'block10', 'block11', 'block12', 'block13', 'block14'], ekk = null, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var st = document.createElement('style'); st.textContent = '.yr{cursor:default}.yr.tu-uy:hover{box-shadow:none}.yr-ek{overflow:visible;border-radius:0;inset:var(--ryr,5%)}.yr-koz{border-radius:inherit}.yr-koz .kz{display:block;height:100%;border-radius:0}.yr-koz .kz-v{height:100%;aspect-ratio:auto}.yr-koz .kz-a{position:absolute;left:3.500%;right:auto;bottom:4%;max-width:min(76%,520px);padding:0;border:0;display:block;overflow:visible}.yr-koz .kz-k,.yr-koz .kz-l{display:none!important}.yr-koz .kz-s{min-height:0;padding:12px 16px;border-radius:12px;background:rgba(9,10,12,.82);color:#fff;font-size:clamp(14px,1.1vw,18px)}.yr-koz .kz-s.r{background:#E10014;color:#fff}' +
-    '.yo{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-4px}.yo svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:yo 1.5s infinite}@keyframes yo{0%,30%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.5)}48%{transform:translateX(5px);animation-timing-function:ease-out}62%{transform:translateX(1px);animation-timing-function:ease-in}74%{transform:translateX(3.5px);animation-timing-function:ease-out}90%,100%{transform:none}}@media (prefers-reduced-motion:reduce){.yo svg{animation:none}}' +
+    '.yo{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-4px}.yo svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;animation:yo 1.5s infinite}@keyframes yo{0%,30%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.5)}48%{transform:translateX(5px);animation-timing-function:ease-out}62%{transform:translateX(1px);animation-timing-function:ease-in}74%{transform:translateX(3.5px);animation-timing-function:ease-out}90%,100%{transform:none}}@media (prefers-reduced-motion:reduce){.yo svg{animation:none}}' +
     '.yr-nv,.yr-nv>div{position:absolute;inset:0;border-radius:inherit}.yr-nv>div{opacity:0;transition:opacity .6s;background:#DEDBD4}.yr-nv>.on{opacity:1}.yr-dv.uch>div:first-child{grid-column:1/-1}.yr{--yl:#0B0B0C;--yd:#F2F1EE}' +
     '.yr-dv.tu-uy{position:absolute;inset:0;display:grid;background:none;overflow:visible;border-radius:0;box-shadow:none;grid-template:1fr 1fr auto/1fr 1fr;gap:10px}.yr-dv>div{position:relative;overflow:hidden;border-radius:14px;background:#111;box-shadow:0 0 0 0 #E10014;transition:box-shadow .3s}.yr-dv>div.on{box-shadow:0 0 0 3px #E10014}.yr-dv .kz,.yr-dv .kz-v{height:100%;width:100%;border-radius:0;aspect-ratio:auto}.yr-dv p{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:center;min-height:50px;padding:10px 18px;border-radius:14px;background:#0b0b0c;color:#fff;font-size:clamp(14px,1.1vw,17px);line-height:1.3}.yr-dv p b{flex:none}.yr-dv p.r{background:#E10014}@media (max-width:900px){.yr-dv{gap:6px}.yr-dv p{display:block;padding:10px 14px}.yr-dv p b{display:none}}'; document.head.appendChild(st);
   // the arrow in every button: it stays in place and taps forward (owner: no flying out and round)
@@ -154,13 +154,25 @@
       if (dead) return; M = koz ? RonnaKoz.mount(h, { klip: v[1], katta: innerWidth > 900 && !o.kichik, still: RM }) : RonnaEkran.mount(h, { scene: RonnaEkran.id(v[1]), still: RM, boshi: o.tez ? .3 : 0, tez: o.tez ? 1.9 : 1 }); if (want && M.play) M.play(); });
     return { play: function () { want = true; if (M && M.play) M.play(); }, pause: function () { want = false; if (M && M.pause) M.pause(); }, destroy: function () { dead = true; if (M && M.destroy) M.destroy(); h.remove(); } };
   };
-  Y.top = function (id) { return Y.X.filter(function (x) { return x.id === id; })[0]; };
+  /* the admin panel says which services are shown and in what order (shared/panel.js). Y.tartib: the order was changed there, so nobody here puts AI first. A hidden service keeps its page */
+  var ALL = Y.X.slice(), P = window.RonnaPanel;
+  if (P) {
+    var slug = function (x) { return x.slug || x.id; }, S = P.services, pos = {}; S.forEach(function (s, i) { pos[s.id] = s.visible ? i : -1; });
+    var kept = ALL.filter(function (x) { return pos[slug(x)] !== -1; }), was = kept.slice(), n = function (x) { var i = pos[slug(x)]; return i === undefined ? S.length : i; };
+    var first = was.slice().sort(function (a, b) { return (b.id === 'ai') - (a.id === 'ai'); });   // our own order: AI first on the home, the lists as they are here
+    kept.sort(function (a, b) { return n(a) - n(b); }); Y.tartib = kept.some(function (x, i) { return x !== first[i]; }); if (kept.length) Y.X = Y.tartib ? kept : was;
+  }
+  Y.top = function (id) { return ALL.filter(function (x) { return x.id === id; })[0]; };
   // drawings that have no page of their own in /tur/
   function q(n) { var a = []; while (n--) a.push({ nom: '' }); return a; }
   [['konsalt', 'oq', 4], ['devops', 'tun', 5], ['yordam', 'oq', 4], ['fraud', 'tun', 3]].forEach(function (d) { T.fayl[d[0]] = (T.fayl[d[0]] || []).concat(['service-types/' + d[0]]); T.matn[d[0]] = { nom: d[0], fon: d[1], uy: 0, mahsulotlar: [{ id: d[0], nom: d[0], qadamlar: q(d[2]) }] }; });
 
   var LIVE = /\/ronna-web\//.test(location.pathname);
   Y.vn = +document.documentElement.getAttribute('data-xiz') || 0;   // <html data-xiz="4">: which look the services have on this home (4 = Kino, as on site 6)
+  /* the list under "Xizmatlar" in the top bar of the inner pages: every service with its own small icon (owner, 2026-12-27) */
+  var BELGI = { veb: 'web', erp: 'erp', uiux: 'uiux', marketing: 'marketing', uy: 'uy', integratsiya: 'integ', ai: 'ai', data: 'data', himoya: 'himoya', devops: 'devops', yordam: 'yordam', mutaxassis: '', konsalting: 'maslahat' };
+  var ODAMLAR = '<path class="f" d="M12.5 5.8A4.7 4.7 0 1 1 12.5 15.2A4.7 4.7 0 1 1 12.5 5.8Z"/><path class="f" d="M5.8 26.5C4.5 26.5 3.9 25.8 4.1 24.6C4.7 21 7.9 19 12.5 19S20.3 21 20.9 24.6C21.1 25.8 20.5 26.5 19.2 26.5Z"/><path class="q" d="M20 6.1A4.7 4.7 0 0 1 20 14.9"/><path class="q" d="M22.8 19.6C25.8 20.5 27.7 22.6 28 25.8"/>';   // a group of people, the same as in dust/icons.js
+  Y.royxatMenyu = function (cur) { return Y.X.map(function (k) { return '<a href="' + Y.manzil(k.id) + '"' + (k === cur ? ' aria-current="page"' : '') + '>' + (!window.RonnaUI ? '' : BELGI[k.id] ? RonnaUI.svg(BELGI[k.id]) : RonnaUI.svg('odamlar').replace('></svg>', '>' + ODAMLAR + '</svg>')) + '<span>' + k.nom + '</span></a>'; }).join(''); };
   Y.manzil = function (id, k) { return (Y.ildiz || 'services/') + (Y.top(id).slug || id) + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (!window.RonnaTur) Y.rasm = function () { var none = function () { }; return { play: none, pause: none, destroy: none }; };
