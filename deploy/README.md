@@ -14,7 +14,7 @@ A version tag on `main` builds the site, prepares it for the root of ronna.uz an
 
 ## Set up once
 
-Planned server: PS Cloud VPS Basic-1 with Ubuntu 22.04 (1 CPU, 1 GB of memory, 20 GB of disk). Any Debian or Ubuntu server works the same.
+The site, the admin panel and its database stand on one server. The site alone needs 1 GB of memory; with the panel (Java, PostgreSQL, LibreOffice) take at least 2 CPU, 4 GB of memory and 40 GB of disk. Any Debian or Ubuntu server works the same.
 
 1. On your computer, make a deploy key: `ssh-keygen -t ed25519 -N '' -C ronna-deploy -f ronna-deploy`
 2. The host sends a user name and a password. Use them once, to put your own key on the server: `ssh-copy-id user@server`. The next step switches passwords off and refuses to run without this key.
@@ -36,6 +36,16 @@ ssh -t user@server 'sudo bash deploy/server-setup.sh "$(cat ronna-deploy.pub)"'
 | `SITE_INDEXABLE` | repository variable | leave out for now; `true` opens the site to search engines |
 
 6. Add a tag ruleset for `v*`, so that only the people who may release can create, move or delete these tags.
+
+## The admin panel on the same server
+
+The panel lives in its own repository, ronna-admin, and runs in Docker beside the site. Caddy already gives it `admin.ronna.uz` and the address `/api/public/*` of the site, both on port 8081.
+
+1. Install Docker, clone ronna-admin to `/srv/ronna-admin` and copy `.env.example` to `.env`.
+2. In `.env` write `DB_PASSWORD`, `PORT=8081`, `PUBLIC_URL=https://admin.ronna.uz`, `SITE_ORIGINS=https://ronna.uz`, `SITE_TEXTS=https://ronna.uz/_words/texts.json` and the same `RECAPTCHA_SECRET` as in `/etc/ronna-forms.env`.
+3. `docker compose up -d`, and point the A record of `admin.ronna.uz` to the server.
+
+While the panel answers, the requests of the site go to it. While it does not, the site stands with its own words and sends the requests to the form receiver.
 
 ## Release
 

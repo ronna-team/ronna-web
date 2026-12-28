@@ -47,7 +47,7 @@ const check = (f, ref) => {
 };
 for (const f of known) {
   if (!/\.(html|css)$/.test(f)) continue;
-  const text = readFileSync(join(out, f), 'utf8');
+  const text = readFileSync(join(out, f), 'utf8').replace(/(<script\b[^>]*>)[^]*?<\/script>/g, '$1');   // an address put together inside a script is not one yet
   const refs = f.endsWith('.css') ? /url\(\s*['"]?([^'")]+)/g : /\s(?:href|src|poster)="([^"]+)"|\scontent="(https?:[^"]+)"/g;
   for (const [, a, b] of text.matchAll(refs)) check(f, a ?? b);
 }

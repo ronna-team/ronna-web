@@ -65,7 +65,7 @@
   /* what is needed to change the words of this page: i18n/words.js and the dictionaries */
   var tool = null;
   function bring(t) {
-    tool = tool || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = L.root + '_words/words.js?v=' + L.words; s.onload = ok; s.onerror = function () { tool = null; s.remove(); no(new Error('words')); }; document.head.appendChild(s); });
+    tool = tool || L.change && Promise.resolve() || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = L.root + '_words/words.js?v=' + L.words; s.onload = ok; s.onerror = function () { tool = null; s.remove(); no(new Error('words')); }; document.head.appendChild(s); });
     return tool.then(function () { return L.bring(t); });
   }
   function go() { if (document.querySelector('.lang')) return; var h = document.querySelector('.ntools [data-theme-toggle]'), n = document.querySelector('.tu-top nav'); if (h) put(h); else if (n) put(null, n); }

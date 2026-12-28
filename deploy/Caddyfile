@@ -1,6 +1,14 @@
 (ronna) {
 	encode zstd gzip
 
+	# The admin panel on the same server: what was published there, and the requests of the site.
+	handle /api/public/* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy 127.0.0.1:8081
+	}
+
 	handle /api/* {
 		request_body {
 			max_size 64KB
@@ -35,6 +43,12 @@
 ronna.uz {
 	header Strict-Transport-Security max-age=31536000
 	import ronna
+}
+
+admin.ronna.uz {
+	encode zstd gzip
+	header Strict-Transport-Security max-age=31536000
+	reverse_proxy 127.0.0.1:8081
 }
 
 www.ronna.uz {

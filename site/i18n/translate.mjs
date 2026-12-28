@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import { mapPage, mapScript } from './segments.mjs';
+import { catalogue } from './catalogue.mjs';
 const W = process.argv[2].replace(/\/$/, ''), here = new URL('.', import.meta.url), read = n => readFileSync(new URL(n, here), 'utf8');
-const HOST = 'https://ronna-team.github.io', BASE = '/ronna-web/', MARK = createHash('sha256').update(read('ru.json') + read('en.json') + read('segments.mjs') + read('words.js')).digest('hex').slice(0, 10), script = read('lang.js').trim().replace('__WORDS__', MARK), LANGS = ['uz', 'ru', 'en'];
+const HOST = 'https://ronna-team.github.io', BASE = '/ronna-web/', MARK = createHash('sha256').update(read('ru.json') + read('en.json') + read('segments.mjs') + read('words.js') + read('../public/_blocks/shared/panel.js')).digest('hex').slice(0, 10), script = read('lang.js').trim().replace('__WORDS__', MARK), LANGS = ['uz', 'ru', 'en'];
 const files = d => readdirSync(d, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name));
 const page = (f, root) => relative(root, f).replace(/index\.html$/, '');
 
@@ -67,3 +68,5 @@ for (const t of LANGS) {
 mkdirSync(join(W, '_words'), { recursive: true }); writeFileSync(join(W, '_words/words.js'), read('words.js'));
 const both = ['ru', 'en'].map(t => JSON.parse(read(t + '.json'))), all = [...new Set(both.flatMap(b => Object.keys(b)))];   // a word one language leaves as it is ("Email") is written down too, so the way back is never guessed
 ['ru', 'en'].forEach((t, i) => writeFileSync(join(W, '_words', t + '.json'), JSON.stringify(Object.fromEntries(all.map(k => [plain(k), plain(both[i][k] ?? k)])))));
+// the same texts for the admin panel, sorted by page
+writeFileSync(join(W, '_words/texts.json'), JSON.stringify(catalogue({ ru: both[0], en: both[1] }, plain)));

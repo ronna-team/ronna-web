@@ -20,6 +20,8 @@ The website of Ronna, a full-cycle IT company. The interface language is Uzbek.
 | `site/public/_ds` | Design system tokens and styles |
 | `site/public/_ds/fonts.css`, `site/public/assets/fonts` | The fonts, served from our own address, with their licences |
 | `site/public/_blocks/shared/send-request.js` | Sends both order forms, with the consent box and Google reCAPTCHA |
+| `site/public/_blocks/shared/panel.js` | Puts in what was published in the admin panel: texts, order of services, menu, form, languages, contacts. Works only on the hosts listed in `site/i18n/lang.js`; without an answer the site stands with its own words |
+| `site/i18n/catalogue.mjs` | Lists every text of the site for the admin panel (`_words/texts.json`) |
 | `site/public/_blocks/shared/analytics.js` | Asks before visits are counted, then loads Google Tag Manager with Google Analytics inside it; the container ID goes here |
 | `forms` | The Go service that checks reCAPTCHA and mails each request |
 | `build.sh` | Builds the site into `site-<time>/ronna-web` |
