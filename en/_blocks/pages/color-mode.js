@@ -79,18 +79,18 @@
   var ARROW = '<svg class="mn-o" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
   /* parts: everything the mouse may stand on; set(open) shows or hides the list */
   function hover(parts, set) {
-    var t = 0, by = false;
+    var t = 0, by = false, at = 0;
     parts.forEach(function (p) {
-      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { by = true; set(true); }, by ? 0 : 60); });
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { if (!by) at = Date.now(); by = true; set(true); }, by ? 0 : 60); });
       p.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(function () { by = false; set(false); }, 220); });
     });
-    return function () { return by; };
+    return { on: function () { return by; }, fresh: function () { return Date.now() - at < 600; } };   // fresh: the list has only just opened under the mouse, the press that follows must not shut it
   }
   function inner() {
     [].forEach.call(document.querySelectorAll('.tu-top details'), function (d) {
       var s = d.querySelector('summary'); if (!s || s.querySelector('.mn-o')) return; s.insertAdjacentHTML('beforeend', ARROW);
       var by = hover([d], function (y) { d.open = y; });
-      s.addEventListener('click', function (e) { if (by() && e.detail) { e.preventDefault(); d.open = true; } });   // it is open already: a click must not shut it
+      s.addEventListener('click', function (e) { if (by.on() && e.detail) { e.preventDefault(); d.open = !d.open || by.fresh(); } });
     });
   }
   window.RonnaSubmenu = function (nav, html) {   // the home: pages/home.js calls it when the names are in their places
@@ -101,9 +101,9 @@
       if (y && L.hidden) { L.hidden = false; L.style.left = Math.round(a.getBoundingClientRect().left - L.offsetParent.getBoundingClientRect().left - 14) + 'px'; } else if (!y) L.hidden = true;
       a.setAttribute('aria-expanded', y);
     };
-    hover([a, L], set);
+    var by = hover([a, L], set);
     a.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
-    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); set(e.detail && !touch ? true : L.hidden); });   // a mouse press always leaves it open, a finger or Enter turns it over
+    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); set(L.hidden || !!e.detail && !touch && by.fresh()); });   // every press opens or shuts the list
     a.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true); L.querySelector('a').focus(); } });
     document.addEventListener('click', function (e) { if (!L.hidden && !L.contains(e.target)) set(false); });
     addEventListener('keydown', function (e) { if (e.key !== 'Escape' || L.hidden) return; var f = L.contains(document.activeElement); set(false); if (f) a.focus(); });
