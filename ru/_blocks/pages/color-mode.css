@@ -38,15 +38,29 @@ html[data-rj][data-theme=dark] .tu-ar{background:#111113;color:#F2F1EE;--xira:#A
 html[data-theme=dark] :is(.a-f,.tu-ar) form{--qi:#FF3D4D;--sahn:#151416;--mt:#F5F4F2;--xr:#ABA8A4;--fon:#0B0B0C;--sirt:#141114;--tol:#1E1A1D;--tol2:#2A2528;--chz:#3A3439;--kt:#F5F4F2;--ktm:#0B0B0C;--xt:#FF8A94;--xf:#2B1518;--hx:rgba(255,255,255,.17);--hm:rgba(255,255,255,.035);color-scheme:dark;color:var(--mt)}
 html[data-theme=dark] :is(.a-f,.tu-ar) form{background:radial-gradient(110% 70% at 100% 0,#3b0810,transparent 62%),radial-gradient(90% 60% at 0 100%,#26070c,transparent 60%),#100D0F;box-shadow:inset 0 0 0 1px rgba(255,90,90,.2),0 0 120px -14px rgba(225,0,20,.55)}
 .tu-ar form.tu-ar-f,.tu-ar form{padding:30px;border-radius:32px;gap:14px;width:100%;max-width:560px;justify-self:end}html:not([data-theme=dark]) .tu-ar form{background:#fff;box-shadow:0 30px 90px -40px rgba(60,20,20,.35),inset 0 0 0 1px #E4E1DB}
-.tu-ar form .a-2.a-2{grid-template-columns:minmax(0,1fr);gap:14px}.tu-ar form .u-t.u-t{justify-self:stretch;width:100%;margin-top:8px}.tu-ar .tu-xb:empty{display:none}.tu-ar{align-items:center}
-:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button){min-height:66px;border-radius:18px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx);transition:box-shadow .28s,background-color .28s}
-:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button)::before{display:none}:is(.a-f,.tu-ar) form :is(.u-f b,.u-s b){font-size:14px;transition:color .25s}
-@media (hover:hover){:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mt) 42%,transparent)}}
-:is(.a-f,.tu-ar) form :is(.u-f:focus-within,.u-s>button:is(:focus-visible,[aria-expanded=true])),:is(.a-f,.tu-ar) form .a-a:focus-within{background:color-mix(in srgb,#E10014 6%,var(--hm));box-shadow:inset 0 0 0 1.5px var(--qi),0 0 0 5px color-mix(in srgb,#E10014 14%,transparent),0 0 38px -6px rgba(255,40,50,.5)}
-:is(.a-f,.tu-ar) form :is(.u-f:focus-within b){color:var(--qi)}:is(.a-f,.tu-ar) form input{caret-color:var(--qi)}
-:is(.a-f,.tu-ar) form .a-a{border-radius:18px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx);transition:box-shadow .28s,background-color .28s}:is(.a-f,.tu-ar) form .a-a :is(.u-f,.u-s>button),:is(.a-f,.tu-ar) form .a-a:focus-within :is(.u-f,.u-s>button){background:none!important;box-shadow:none!important}
-:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f,:is(.a-f,.tu-ar) form .a-a.x{background:var(--xf);box-shadow:inset 0 0 0 1.5px var(--xt)}:is(.a-f,.tu-ar) form .a-a>small{padding-bottom:12px}
-:is(.a-f,.tu-ar) form .u-l{background:var(--sirt);box-shadow:inset 0 0 0 1px var(--hx),0 30px 70px -14px rgba(0,0,0,.6)}
+.tu-ar form .a-2.a-2{grid-template-columns:minmax(0,1fr)}.tu-ar form .u-t.u-t{justify-self:stretch;width:100%;margin-top:8px}.tu-ar .tu-xb:empty{display:none}.tu-ar{align-items:center}
+/* fields as in the admin panel, in black and red (owner, 2026-12-28): the name stands above, a thin frame, a soft red ring in use, what is wrong is said under the field */
+:is(.a-f,.tu-ar) form{--slow:.26s cubic-bezier(.22,1,.36,1);--ring:rgba(225,0,20,.13)}html[data-theme=dark] :is(.a-f,.tu-ar) form{--ring:rgba(255,61,77,.22)}html:not([data-theme=dark]) :is(.a-f,.tu-ar) form{--hm:#fff}
+:is(.a-f,.tu-ar) form{gap:18px}.tu-ar form .a-2.a-2{gap:18px}
+:is(.a-f,.tu-ar) form :is(.u-m,.u-s:not(.a-b .u-s)){padding-top:27px}
+:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button,.a-b){min-height:52px;border-radius:14px;background:var(--hm);box-shadow:inset 0 0 0 1px var(--hx),0 1px 2px rgba(20,10,10,.04);transition:box-shadow var(--slow),background-color var(--slow)}:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button){padding:0 16px}
+:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button)::before{display:none}
+:is(.a-f,.tu-ar) form :is(.u-f b,.u-s b){position:absolute;left:2px;top:-26px;font-size:14px;font-weight:600;line-height:18px;color:var(--xr);pointer-events:none;transition:color var(--slow)}
+:is(.a-f,.tu-ar) form :is(.u-f :is(input,textarea),.u-s em){margin:0;font-size:16px;font-style:normal}:is(.a-f,.tu-ar) form .u-f input{height:52px}:is(.a-f,.tu-ar) form .u-f.k{padding-block:14px}:is(.a-f,.tu-ar) form .u-f textarea{min-height:24px}.tu-ar form .u-f textarea{min-height:74px}
+:is(.a-f,.tu-ar) form ::placeholder{transition:opacity var(--slow)}:is(.a-f,.tu-ar) form :focus::placeholder{opacity:.45}:is(.a-f,.tu-ar) form input,:is(.a-f,.tu-ar) form textarea{caret-color:var(--qi)}
+@media (hover:hover){:is(.a-f,.tu-ar) form :is(.u-f,.u-s>button,.a-b):hover{background:var(--hm);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mt) 42%,transparent),0 1px 2px rgba(20,10,10,.04)}}
+:is(.a-f,.tu-ar) form :is(.u-f:focus-within,.u-s>button:is(:focus-visible,[aria-expanded=true]),.a-b:focus-within){background:var(--hm);box-shadow:inset 0 0 0 1.5px var(--qi),0 0 0 4px var(--ring)}
+:is(.a-f,.tu-ar) form :is(.u-f:focus-within b,.a-b:focus-within b,.u-s>button:is(:focus-visible,[aria-expanded=true]) b){color:var(--mt)}
+/* the way of contact and its number share one frame */
+:is(.a-f,.tu-ar) form .a-a{display:block}:is(.a-f,.tu-ar) form .a-b{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr)}:is(.a-f,.tu-ar) form .a-b .u-f{position:static;padding-left:6px}:is(.a-f,.tu-ar) form .a-b .u-s>button{padding:0 12px 0 16px}
+:is(.a-f,.tu-ar) form .a-b :is(.u-f,.u-s>button){background:none!important;box-shadow:none!important}:is(.a-f,.tu-ar) form .a-b .u-s>button[aria-expanded=true]>.p{color:var(--qi)}
+/* what is wrong */
+:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f,:is(.a-f,.tu-ar) form .x .a-b{background:var(--hm);box-shadow:inset 0 0 0 1.5px var(--xt)}:is(.a-f,.tu-ar) form .x:not(.a-a) .u-f:focus-within,:is(.a-f,.tu-ar) form .x .a-b:focus-within{box-shadow:inset 0 0 0 1.5px var(--xt),0 0 0 4px var(--ring)}:is(.a-f,.tu-ar) form .x.x.x b{color:var(--xt)}:is(.a-f,.tu-ar) form .u-m>small{margin:7px 2px 0;gap:7px;font-weight:600}
+@media (min-width:901px) and (max-height:740px){.a-f.a-f form{gap:11px}.a-f.a-f form :is(.u-f,.u-s>button,.a-b){min-height:46px}.a-f.a-f form .u-f input{height:46px}.a-f.a-f form .u-f.k{padding-block:11px}.a-f.a-f form :is(.u-m,.u-s:not(.a-b .u-s)){padding-top:24px}.a-f.a-f form :is(.u-f b,.u-s b){top:-23px}}
+/* the send button: its glow opens under the mouse, a wave runs from the pressed point */
+:is(.a-f,.tu-ar) form .u-t[type=submit]{margin-top:6px}.u-to{position:absolute;z-index:-1;border-radius:50%;background:#fff;pointer-events:none}@media (hover:hover){:is(.a-f,.tu-ar) form .u-t[type=submit]:hover .o{animation-duration:.9s}}
+:is(.a-f,.tu-ar) form .u-l{border-radius:18px;background:var(--sirt);box-shadow:inset 0 0 0 1px var(--hx),0 30px 70px -14px rgba(0,0,0,.6)}
+@media (max-width:560px){:is(.a-f,.tu-ar) form .a-b{grid-template-columns:minmax(0,1fr)}:is(.a-f,.tu-ar) form .a-b .u-s>button{padding:0 16px}:is(.a-f,.tu-ar) form .a-b .u-f{position:relative;padding:0 16px}:is(.a-f,.tu-ar) form .a-b .u-f b{top:-78px}:is(.a-f,.tu-ar) form .a-b>.u-f:after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--hx)}}
 @media (max-width:900px){.tu-ar form{padding:20px 16px;border-radius:28px;max-width:none}}
 
 /* ---- living texts (owner, 2026-12-25): every plain line is made of the same silver stars as the big Ronna (tiles from chang.js, two layers: a still one and one that drifts, so the letters sparkle); a spark of the sun walks from word to word with a short red tail (s-z) ---- */
