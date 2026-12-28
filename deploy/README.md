@@ -53,7 +53,7 @@ Search engines are kept out until the repository variable `SITE_INDEXABLE` is `t
 
 The site, the admin panel and its database then stand on one server: at least 2 CPU, 4 GB of memory and 40 GB of disk (Java, PostgreSQL, LibreOffice). The site alone would need 1 GB. Any Debian or Ubuntu server works the same.
 
-Bring back both workflows as they were in commit `db2acce`: they send a release over SSH, and `ronna-release` switches it back by itself if its check fails. Then remove the webhook and the repository in Plesk.
+Bring back both workflows and the Go form receiver (`forms/`) as they were in commit `db2acce`. The workflows send a release over SSH, and `ronna-release` switches it back by itself if its check fails. Then remove the webhook and the repository in Plesk.
 
 1. On your computer, make a deploy key: `ssh-keygen -t ed25519 -N '' -C ronna-deploy -f ronna-deploy`
 2. The host sends a user name and a password. Use them once, to put your own key on the server: `ssh-copy-id user@server`. The next step switches passwords off and refuses to run without this key.
