@@ -82,8 +82,6 @@ ssh -t user@server 'sudo bash deploy/server-setup.sh "$(cat ronna-deploy.pub)"'
 
 The panel lives in its own repository, ronna-admin, and runs in Docker beside the site. Caddy already gives it `admin.ronna.uz` and the address `/api/public/*` of the site, both on port 8081.
 
-1. Install Docker, clone ronna-admin to `/srv/ronna-admin` and copy `.env.example` to `.env`.
-2. In `.env` write `DB_PASSWORD`, `PORT=8081`, `PUBLIC_URL=https://admin.ronna.uz`, `SITE_ORIGINS=https://ronna.uz`, `SITE_TEXTS=https://ronna.uz/_words/texts.json` and the same `RECAPTCHA_SECRET` as in `/etc/ronna-forms.env`.
-3. `docker compose up -d`, and point the A record of `admin.ronna.uz` to the server.
+After `/etc/ronna-forms.env` is filled in, clone ronna-admin to `/srv/ronna-admin` and run `sudo bash deploy/setup.sh` there. It installs Docker, takes the reCAPTCHA secret and the mail account from that file, starts the panel and saves the database every night. Then point the A record of `admin.ronna.uz` to the server. Each step is in `deploy/README.md` of that repository.
 
 While the panel answers, the requests of the site go to it. While it does not, the site stands with its own words and sends the requests to the form receiver.
