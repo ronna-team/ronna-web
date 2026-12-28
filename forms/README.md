@@ -1,13 +1,13 @@
 # ronna-forms
 
-Checks Google reCAPTCHA for the order forms of ronna.uz and mails each request. Go, standard library only.
+Checks Google reCAPTCHA for the order forms of ronna.uz and posts each request to a private Telegram channel. PHP 8.2 or newer with curl and mbstring, no other packages, so it runs on shared hosting.
 
-**Goal:** every request from a person reaches the mailbox, and bots do not.
+**Goal:** every request from a person reaches the channel, and bots do not.
 
 | Question | Metric |
 | --- | --- |
-| Is every form post checked? | Posts mailed without a passed check: 0 |
-| Does any request get lost? | `saved` lines minus `mail sent` lines in the log: 0 |
+| Is every form post checked? | Requests in the channel without a passed check: 0 |
+| Does any request get lost? | `saved` lines minus `sent` lines in the site's error log: 0 |
 | Are real visitors turned away? | `recaptcha rejected` lines, by score |
 | Do we stay in Google's free quota? | Checks a month, of 10,000 |
 
@@ -25,10 +25,10 @@ Both send through `site/public/_blocks/shared/send-request.js`, in all three lan
 ## How a request travels
 
 1. The visitor starts to fill the form, and the page fetches Google's script. A page nobody types on loads nothing from Google.
-2. The visitor ticks the consent box; without it nothing is sent. On send, the page gets a token and posts it with the fields and `consent: true` to `POST /api/request`.
-3. The service checks the token with Google: valid, action `request`, our host, score 0.5 or more.
-4. The request is written to disk, with the consent, and only then does the visitor see "sent".
-5. The mail goes out at once. If the mail server refuses, it is tried again after 1, 2, 4 ... up to 60 minutes. The file is deleted after the mail server has taken it.
+2. The visitor ticks the consent box; without it nothing is sent. On send, the page gets a token and posts it with the fields and `consent: true` to `/api/request.php`.
+3. The receiver checks the token with Google: valid, action `request`, our host, score 0.5 or more.
+4. The request is written to disk, and only then does the visitor see "sent".
+5. It goes to Telegram at once, whole. If Telegram does not take it, it is tried again with the next request and by a scheduled task every 5 minutes. The file is deleted after Telegram has taken it.
 
 | Answer | When | The visitor is told |
 | --- | --- | --- |
@@ -36,15 +36,30 @@ Both send through `site/public/_blocks/shared/send-request.js`, in all three lan
 | 400 | wrong or oversized fields, or no consent | check the details |
 | 403 | no token, or Google said no | press again or call |
 | 429 | more than 10 tries in 10 minutes from one address | try in 10 minutes |
-| 503 | Google cannot be reached, wrong secret, disk trouble | try a little later or call |
+| 503 | Google cannot be reached, wrong settings, disk trouble | try a little later or call |
 
 If Google cannot be reached, nothing unchecked is accepted, and what was typed stays in the form. Over the free quota Google itself lets everybody through; the log then says so.
 
+If the connection breaks after Telegram took a message but before it said so, the message comes twice, with the same number in the line `Ariza`. It is never lost.
+
+When the admin panel answers, the page sends the requests to the panel instead (`send-request.js`), and this receiver rests.
+
 ## Why these choices
 
+- **Plain text to Telegram:** what a visitor types is never read as formatting, and links get no preview. It stands last in the message, so it cannot pass for another field.
+- **Private channel only:** before each sending the receiver asks Telegram about the channel and sends nothing to a public one, because requests hold names and phone numbers.
 - **Score-based key:** no puzzle for visitors, and Google advises it over the checkbox.
 - **SiteVerify:** Google still supports it, and it needs one secret instead of a service account.
-- **Port 587 by default:** hosts often block 25 and 465. If PS Cloud leaves only 465 open, set `SMTP_PORT=465`.
+
+## Where it stands on the hosting
+
+```
+httpdocs/              the public folder: the site
+  api/                 forms/api from this repository, put there by the release
+ronna-forms/           beside it, not public, made once by hand
+  settings.ini         secrets; a release never touches it
+  unsent/, tries.json  made by the receiver
+```
 
 ## Set up
 
@@ -55,33 +70,43 @@ If Google cannot be reached, nothing unchecked is accepted, and what was typed s
 3. **Add a domain**: `ronna.uz`. It covers `www.ronna.uz`.
 4. Leave challenges off, so the key is score-based, and press **Create key**.
 5. Copy the **Key ID** into `SITE_KEY` in `send-request.js`. It is public.
-6. Open the key, **Integration** tab, **Use legacy key** or **Integrate with a third-party service or plugin**. Put the secret it shows into the env file on the server, and nowhere else.
+6. Open the key, **Integration** tab, **Integrate with a third-party service or plugin**. Put the secret it shows into `settings.ini` on the hosting, and nowhere else.
 
-### 2. Env file on the server, `/etc/ronna-forms.env`
+### 2. Bot and channel (the owner's Telegram)
+
+1. In BotFather, take the token of the bot. If the token was ever sent in a chat, `/revoke` it first and use the new one.
+2. Add the bot to the private channel as an administrator with **Post messages** and nothing else.
+
+### 3. Settings on the hosting
+
+In Plesk, **Files**, make the folder `ronna-forms` beside `httpdocs`, and in it `settings.ini` from `forms/settings.ini.example`:
 
 | Name | Meaning |
 | --- | --- |
-| `RECAPTCHA_SECRET` | secret from step 6 |
-| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | the sending mail account |
-| `SMTP_PORT` | empty means 587 with STARTTLS; 465 also works, with TLS from the start |
-| `MAIL_FROM` | sender, an address that account may send from |
-| `MAIL_TO` | where requests arrive |
+| `RECAPTCHA_SECRET` | secret from step 1 |
+| `TELEGRAM_TOKEN` | the bot's token |
+| `TELEGRAM_CHAT` | the number of the private channel, with its minus |
 | `RECAPTCHA_HOSTS` | optional, `ronna.uz,www.ronna.uz` |
 | `RECAPTCHA_MIN_SCORE` | optional, `0.5` |
-| `LISTEN_ADDR` | optional, `127.0.0.1:8090` |
 
-The service exits at start and names every variable that is missing.
+### 4. Scheduled task
 
-### 3. Service
+In Plesk, **PHP Settings**: PHP 8.2 or newer, served by FPM, so the visitor does not wait for Telegram. Then **Scheduled Tasks** > **Add Task** > **Run a PHP script**:
 
-The binary runs as `/srv/ronna/current/ronna-forms`; unit, Caddyfile and env example come with the deployment files. The unit **must** have `StateDirectory=ronna-forms` and `StateDirectoryMode=0700`: unsent requests wait in `/var/lib/ronna-forms`, outside the release folder.
+| Field | Value |
+| --- | --- |
+| Script path | `httpdocs/api/send.php` |
+| Run | every 5 minutes, cron style `*/5 * * * *` |
+| Notify | errors only |
 
-`GET /healthz` answers 200 while the service runs and says how many requests are unsent. It is not reachable from outside.
+### 5. Check
+
+Make the same task once with the argument `check` and press **Run Now**. It sends nothing and says whether Google takes the secret, whether the channel is private and whether the bot may post there. Remove it afterwards. Then send one real request from the site.
 
 ## Develop
 
 ```bash
-go vet ./... && go test -race ./...
-CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ronna-forms .
-LIVE=1 go test -run Live -v   # asks Google with its published test secret
+php forms/tests/run.php   # the real receiver, against stand-ins for Google and Telegram
 ```
+
+`RECAPTCHA_URL` and `TELEGRAM_URL` in `settings.ini` point the receiver at stand-ins; leave them out on the hosting.
