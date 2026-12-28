@@ -1,0 +1,11 @@
+; Copy to ronna-forms/settings.ini on the hosting: a folder beside the public one, never inside it. Never put real values in the repository.
+; What each name means: forms/README.md. Check with: send.php check
+
+RECAPTCHA_SECRET = ""
+TELEGRAM_TOKEN = ""
+; the number of the private channel, with the minus: "-100..."
+TELEGRAM_CHAT = ""
+
+; optional
+; RECAPTCHA_HOSTS = "ronna.uz,www.ronna.uz"
+; RECAPTCHA_MIN_SCORE = "0.5"

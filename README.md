@@ -23,7 +23,7 @@ The website of Ronna, a full-cycle IT company. The interface language is Uzbek.
 | `site/public/_blocks/shared/panel.js` | Puts in what was published in the admin panel: texts, order of services, menu, form, languages, contacts. Works only on the hosts listed in `site/i18n/lang.js`; without an answer the site stands with its own words |
 | `site/i18n/catalogue.mjs` | Lists every text of the site for the admin panel (`_words/texts.json`) |
 | `site/public/_blocks/shared/analytics.js` | Asks before visits are counted, then loads Google Tag Manager with Google Analytics inside it; the container ID goes here |
-| `forms` | The Go service that checks reCAPTCHA and mails each request |
+| `forms` | The PHP receiver that checks reCAPTCHA and posts each request to a private Telegram channel. A release puts `forms/api` at `/api/` |
 | `build.sh` | Builds the site into `site-<time>/ronna-web` |
 
 The built site is on the `gh-pages` branch.
