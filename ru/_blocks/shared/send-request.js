@@ -1,11 +1,11 @@
-/* Ronna block: shared/send-request. Every order form sends through here: Google reCAPTCHA first, then the request goes to our own server (forms/), which checks the reCAPTCHA token and mails the request. Without a tick in the consent box nothing is sent.
+/* Ronna block: shared/send-request. Every order form sends through here: Google reCAPTCHA first, then the request goes to our own server (forms/), which checks the reCAPTCHA token and posts the request to the staff's private Telegram channel. Without a tick in the consent box nothing is sent.
    SITE_KEY is public (Google Cloud console > Fraud Defense > Keys). While it is empty, or the page stands on another host (GitHub Pages, localhost), nothing is sent and the form says it is a sample.
    With the admin panel beside the site (shared/panel.js) the request goes there, into the same database and chat; reCAPTCHA is asked only on HOSTS.
    RonnaRequest.guard(form)              the consent box with the link to privacy/, and the line about reCAPTCHA, whose script is fetched when somebody starts to fill the form
    RonnaRequest.send(form, status, fields)   status = the line in the form that tells how it went; fields = what is sent besides name and contact */
 (function () {
   'use strict';
-  var SITE_KEY = '6Le-AVIuAAAAALZYedhAVXMDi-ja39AkNplvNap9', URL = '/api/request', HOSTS = ['ronna.uz', 'www.ronna.uz'], ACTION = 'request', WAIT = 20000;
+  var SITE_KEY = '6Le-AVIuAAAAALZYedhAVXMDi-ja39AkNplvNap9', URL = '/api/request.php', HOSTS = ['ronna.uz', 'www.ronna.uz'], ACTION = 'request', WAIT = 20000;
   var P = window.RonnaPanel, asks = !!SITE_KEY && HOSTS.indexOf(location.hostname) >= 0, live = asks || !!P; if (P) URL = '/api/public/requests';
   var D = document, L = window.RonnaLang, captcha = null;
   // kind of message, its title, the message, and the line in the form when it says more than the message
@@ -38,7 +38,7 @@
     guard: function (form) {
       if (!live) return;
       var box = D.createElement('label'), at = form.querySelector('[type=submit]'); box.className = 'u-b u-rz';
-      box.innerHTML = "<input type=\"checkbox\" name=\"rozilik\" required><span>Я даю согласие на использование моего имени, контакта и сообщения для ответа на мою заявку. <a href=\"" + L.to(L.now, 'privacy/') + "\" target=\"_blank\" rel=\"noopener\">Политика конфиденциальности</a></span>";
+      box.innerHTML = "<input type=\"checkbox\" name=\"rozilik\" required><span>Я даю согласие на использование моего имени, контакта и сообщения для ответа на мою заявку и на их передачу для этого за границу через Telegram. <a href=\"" + L.to(L.now, 'privacy/') + "\" target=\"_blank\" rel=\"noopener\">Политика конфиденциальности</a></span>";
       while (at.parentNode !== form) at = at.parentNode; form.insertBefore(box, at);
       if (!asks) return;
       var p = D.createElement('p'); p.className = 'u-rc'; p.textContent = "Сайт защищён reCAPTCHA."; form.appendChild(p);

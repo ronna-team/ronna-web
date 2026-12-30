@@ -18,7 +18,7 @@
   }
   var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|inspectiontool|googleother|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
   window.RonnaLang = {
-    now: LANG, want: want, to: to, page: PAGE, root: HOME, words: 'c00638422d', say: function (s) { return s; },
+    now: LANG, want: want, to: to, page: PAGE, root: HOME, words: '534e5186a6', say: function (s) { return s; },
     keep: function (t) { try { localStorage.setItem(KEY, t); sessionStorage.removeItem('ronna-uy'); } catch (e) { return false; } return true; }
   };
   if (LANG === 'uz' && want !== 'uz' && PAGE !== '404.html') location.replace(to(want) + location.search + location.hash);

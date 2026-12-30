@@ -1,4 +1,4 @@
-/* Ronna block: pages/footer. Footer and the "you are here" mark of the menu. TARMOQ: put the real addresses in, a name without an address is shown but is not a link. Look: footer.css (oy-) */
+/* Ronna block: pages/footer. Footer and the "you are here" mark of the menu. Look: footer.css (oy-) */
 (function () {
   'use strict';
   var Y = window.RonnaYangi, map = function (a, f) { return a.map(f).join(''); };
@@ -6,10 +6,10 @@
     ig: '<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path class="q" d="M16.800 7.200h.01"/>', yt: '<rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path class="q" d="m10.300 9.300 4.500 2.700-4.500 2.700Z"/>', fb: '<circle cx="12" cy="12" r="9"/><path class="q" d="M12.300 20.500V11a2.500 2.500 0 0 1 2.500-2.500h.7M9.700 13h5"/>', li: '<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8 11v5.500M12 16.500V11m0 2.500a2.200 2.200 0 0 1 4.400 0v3"/><path class="q" d="M8 7.800h.01"/>' };
   var ik = function (n) { return '<svg class="oi" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>'; };
   // the one place for the company's contacts (owner, 2026-12-27): the footer, the contact page, the business card, the order form of the home and schema.org (i18n/translate.mjs) read them here. No map link for the address: its exact spot is not confirmed (the link would be the third value)
-  var RAQAM = '+998 99 897 87 07', TG = 'https://t.me/+998998978707';
-  var ALOQA = [['tel', RAQAM, 'tel:+998998978707'], ['xat', 'salom@ronna.uz', 'mailto:salom@ronna.uz'], ['tg', RAQAM, TG], ['joy', "Tashkent, Yunusobod district, Oloy bozor berk street, 59/7"]];
-  // Telegram is the owner's; until the other pages are given these open the front page of each network, never a guessed account
-  var TARMOQ = [['ig', 'Instagram', 'https://www.instagram.com/'], ['yt', 'YouTube', 'https://www.youtube.com/'], ['fb', 'Facebook', 'https://www.facebook.com/'], ['tg', 'Telegram', TG], ['li', 'LinkedIn', 'https://www.linkedin.com/']];
+  var RAQAM = '+998 99 897 87 07', CHAT = 'https://t.me/+998998978707';
+  var ALOQA = [['tel', RAQAM, 'tel:+998998978707'], ['xat', 'salom@ronna.uz', 'mailto:salom@ronna.uz'], ['tg', RAQAM, CHAT], ['joy', "Tashkent, Yunusobod district, Oloy bozor berk street, 59/7"]];
+  // the company's own pages only (Telegram: the channel; the contact above is the chat). Each is icon, name, address; there are icons for ig, yt, fb, li too. schema.org reads them here
+  var TARMOQ = [['tg', 'Telegram', 'https://t.me/ronna_uz']];
   var BOLIM = [['#xizmatlar', "Services"], ['company', "Company"], ['', "Contact"]];   // Aloqa is a page of its own (owner, 2026-12-25)
   BOLIM.push(['privacy', "Privacy policy"]);   // the last link of the footer's menu
   // the admin panel's own, where they are filled in (shared/panel.js); no mail address or link is guessed from another
@@ -18,7 +18,8 @@
   if (C.email) ALOQA[1] = ['xat', C.email, 'mailto:' + C.email];
   if (S.telegram) { ALOQA[2] = ['tg', /\+\d/.test(S.telegram) ? C.phone || RAQAM : '@' + S.telegram.replace(/\/+$/, '').split('/').pop(), S.telegram]; }
   if (C.address) ALOQA[3] = ['joy', (C.city ? C.city + ', ' : '') + C.address];
-  TARMOQ.forEach(function (t) { var u = S[t[1].toLowerCase()]; if (u) t[2] = u; });
+  if (S.telegram && !/\+\d/.test(S.telegram)) TARMOQ[0][2] = S.telegram;   // a number is the chat, not the channel
+  [['ig', 'Instagram'], ['yt', 'YouTube'], ['fb', 'Facebook'], ['li', 'LinkedIn']].forEach(function (t) { var u = S[t[1].toLowerCase()]; if (u) TARMOQ.push(t.concat(u)); });
   Y.kontakt = { aloqa: ALOQA, tarmoq: TARMOQ, ik: ik };   // the contact page reads the same lists
   Y.qoshni = function (p) { return Y.aloqaYol().replace(/contact\/$|^\.\/$/, function (m) { return (m === './' ? '../' : '') + p + '/'; }); };   // the way to a page that stands beside the contact page
   Y.kompaniyaYol = function () { return Y.qoshni('company'); };

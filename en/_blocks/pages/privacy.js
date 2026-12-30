@@ -1,5 +1,5 @@
 /* Ronna block: pages/privacy: the bar and the footer round the privacy policy, whose text stands in privacy/index.html (Uzbek; Russian and English: site/i18n). Company, contacts and date are filled in by the build (i18n/translate.mjs).
-   Change the text whenever the site starts to collect, send or keep something else. The periods it names are kept by: the mailbox (requests), Google Analytics > Data retention (visits), deploy/server-setup.sh (error records). */
+   Change the text whenever the site starts to collect, send or keep something else. The periods it names are kept by: the private Telegram channel (requests), Google Analytics > Data retention (visits), deploy/server-setup.sh (error records). */
 (function () {
   'use strict';
   var Y = window.RonnaYangi, D = document, map = function (a, f) { return a.map(f).join(''); };
