@@ -71,12 +71,42 @@ final readonly class Queue
     private function deliver(string $file, Telegram $telegram, float $end): void
     {
         $saved = json_decode((string) file_get_contents($file), true, 8, JSON_THROW_ON_ERROR);
-        foreach (array_slice(Message::parts($saved), $saved['sent'], preserve_keys: true) as $i => $part) {
-            $telegram->send($part, max(2, min(8, $end - microtime(true))));
+        $parts = self::pages($saved);
+        if ($parts === null) {
+            $parts = Message::parts($saved);
+            $saved = ['text' => true, 'sent' => ($saved['text'] ?? false) ? $saved['sent'] : 0] + $saved; // the parts are other ones now, and a retry keeps to them
+        }
+        foreach (array_slice($parts, $saved['sent'], preserve_keys: true) as $i => $part) {
+            $left = max(2, min(8, $end - microtime(true)));
+            try {
+                is_string($part) ? $telegram->send($part, $left) : $telegram->sendPhoto($part['photo'], $part['caption'], $left);
+            } catch (TelegramError $e) {
+                if (is_string($part) || $e->getCode() !== 400) {
+                    throw $e;
+                }
+                App::log("{$saved['id']} goes as text, the picture was refused: " . $e->getMessage());
+                $this->write($file, ['text' => true] + $saved);
+                $this->deliver($file, $telegram, $end);
+                return;
+            }
             $this->write($file, ['sent' => $i + 1] + $saved); // a retry goes on with the next part
         }
         unlink($file);
         App::log("{$saved['id']} sent");
+    }
+
+    /** The request drawn, or null when it has to go as text: a picture is never worth a lost request. */
+    private static function pages(array $saved): ?array
+    {
+        if (($saved['text'] ?? false) || !Paper::works()) {
+            return null;
+        }
+        try {
+            return Message::pages($saved);
+        } catch (\Throwable $e) {
+            App::log("{$saved['id']} goes as text, not drawn: " . $e->getMessage());
+            return null;
+        }
     }
 
     /** The file appears whole or not at all. */

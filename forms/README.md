@@ -1,6 +1,6 @@
 # ronna-forms
 
-Checks Google reCAPTCHA for the order forms of ronna.uz and posts each request to a private Telegram channel. PHP 8.2 or newer with curl and mbstring, no other packages, so it runs on shared hosting.
+Checks Google reCAPTCHA for the order forms of ronna.uz and posts each request to a private Telegram channel. PHP 8.2 or newer with curl and mbstring, and gd for the pictures; no other packages, so it runs on shared hosting.
 
 **Goal:** every request from a person reaches the channel, and bots do not.
 
@@ -42,13 +42,14 @@ A `GET` answers 405 when `settings.ini` is complete and 503 when it is not. It a
 
 If Google cannot be reached, nothing unchecked is accepted, and what was typed stays in the form. Over the free quota Google itself lets everybody through; the log then says so.
 
-If the connection breaks after Telegram took a message but before it said so, the message comes twice, with the same number in the line `Ariza`. It is never lost.
+If the connection breaks after Telegram took a message but before it said so, the message comes twice, with the same number at the foot of the receipt. It is never lost.
 
 When the admin panel answers, the page sends the requests to the panel instead (`send-request.js`), and this receiver rests.
 
 ## Why these choices
 
-- **Plain text to Telegram:** what a visitor types is never read as formatting, and links get no preview. It stands last in the message, so it cannot pass for another field.
+- **A receipt in Telegram:** each request comes as a picture of a till receipt, drawn by PHP's `gd` (`Paper.php`). The name and the contact are repeated under it, because nothing in a picture can be pressed or copied. A task longer than 16 rows, or with signs the font lacks, follows whole as text.
+- **Text when a picture fails:** without `gd`, or when Telegram refuses the picture, the same request goes as text with a bold name for every part. `send.php check` says which of the two it will be. What a visitor types is escaped, and links get no preview.
 - **Private channel only:** before each sending the receiver asks Telegram about the channel and sends nothing to a public one, because requests hold names and phone numbers.
 - **Score-based key:** no puzzle for visitors, and Google advises it over the checkbox.
 - **SiteVerify:** Google still supports it, and it needs one secret instead of a service account.
@@ -106,6 +107,8 @@ In Plesk, **PHP Settings**: PHP 8.2 or newer. If the list offers FPM, take it: t
 Make the same task once with the argument `check` and press **Run Now**. It sends nothing and says whether Google takes the secret, whether the channel is private and whether the bot may post there. Remove it afterwards. Then send one real request from the site.
 
 ## Develop
+
+Font: JetBrains Mono, SIL Open Font License (`api/src/paper/mono-license.txt`).
 
 ```bash
 php forms/tests/run.php   # the real receiver, against stand-ins for Google and Telegram

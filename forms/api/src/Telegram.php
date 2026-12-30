@@ -18,10 +18,16 @@ final readonly class Telegram
         }
     }
 
-    /** Plain text: nothing a visitor typed is read as formatting, and no link is opened for a preview. */
+    /** Text in Telegram's HTML, made by Message, which escapes what a visitor typed; no link is opened for a preview. */
     public function send(string $text, float $seconds = 8): void
     {
-        $this->call('sendMessage', ['chat_id' => $this->chat, 'text' => $text, 'link_preview_options' => '{"is_disabled":true}'], $seconds);
+        $this->call('sendMessage', ['chat_id' => $this->chat, 'text' => $text, 'parse_mode' => 'HTML', 'link_preview_options' => '{"is_disabled":true}'], $seconds);
+    }
+
+    /** A PNG with a caption in Telegram's HTML. */
+    public function sendPhoto(string $png, string $caption, float $seconds = 8): void
+    {
+        $this->call('sendPhoto', ['chat_id' => $this->chat, 'photo' => new \CURLStringFile($png, 'ariza.png', 'image/png'), 'caption' => $caption, 'parse_mode' => 'HTML'], $seconds);
     }
 
     /** Requests hold names and phone numbers, so a channel that anyone can open gets none. Returns the channel's name. */

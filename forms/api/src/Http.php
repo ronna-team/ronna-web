@@ -13,7 +13,7 @@ final class Http
     {
         $c = curl_init($url);
         curl_setopt_array($c, [
-            CURLOPT_POSTFIELDS => http_build_query($fields),
+            CURLOPT_POSTFIELDS => array_filter($fields, is_object(...)) ? $fields : http_build_query($fields), // with a file it goes as multipart
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT_MS => (int) min(5000, $seconds * 1000),
             CURLOPT_TIMEOUT_MS => (int) ($seconds * 1000),
