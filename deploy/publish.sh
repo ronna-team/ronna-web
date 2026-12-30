@@ -50,7 +50,7 @@ case ${1:-} in
     echo "$tag ${GITHUB_RUN_ID:-local}.${GITHUB_RUN_ATTEMPT:-0}" >"$dir/release.txt"
     index=$(mktemp -u)
     trap 'rm -f "$index"' EXIT
-    GIT_INDEX_FILE=$index git --git-dir="$(git rev-parse --absolute-git-dir)" --work-tree="$dir" -C "$dir" add -Af .
+    GIT_INDEX_FILE=$index git --git-dir="$(git rev-parse --absolute-git-dir)" --work-tree="$dir" -C "$dir" add -Af --sparse .   # the workflow checks out only deploy/
     put "$(GIT_INDEX_FILE=$index git write-tree)" "$tag"
     if ! comes_up; then
       [[ -n $before ]] || die "$tag is not up at $SITE, and there is no earlier version"
