@@ -48,6 +48,7 @@ final readonly class App
             'PHP ' . PHP_VERSION . ': ok',
             'Google takes the reCAPTCHA secret: ok',
             ...$this->telegram->check(),
+            Paper::works() ? 'PHP can draw, requests go as a receipt: ok' : 'PHP cannot draw (turn on the gd extension), requests go as text',
             'Unsent requests: ' . count($this->queue->pending()),
         ];
     }
