@@ -1,6 +1,6 @@
 /* The signs of the services. The two looks are drawn by two separate files, so work on one can never change the other (owner, 2026-12-26):
    signs-dark.js (the first drawing, left alone) and signs-light.js. Only the look in use is loaded; the other one comes when the visitor changes the look.
-   window.RonnaTimsol(pin, ids, names, place) -> { p(value), kor(on), tanla(i, n), band() } */
+   window.RonnaTimsol(pin, ids, names, place) -> { p(value), way(a, b, u), ready(i), kor(on), tanla(i, n), band() } */
 import still from './signs-still.js';
 const LOAD = { dark: () => import('./signs-dark.js'), light: () => import('./signs-light.js') }, READY = {};
 const look = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
@@ -32,6 +32,16 @@ function signs(pin, ids, names, place) {
     if (pick) api.tanla(...pick); run(k);
   }
   show(look()); new MutationObserver(() => show(look())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  return { band: () => !!now && made[now].api.band(), p: v => { p = v; if (pick && pick[0] !== Math.round(v)) pick = null; if (now) made[now].api.p(v); }, kor: v => { on = v; if (now) run(now); }, tanla: (i, n) => { pick = [i, n]; if (now) made[now].api.tanla(i, n); } };
+  /* from service a to b, u = 0..1, straight past the ones between: b's sign borrows the place next to a while the dust flies (K = which sign stands in which place) */
+  let lent = -1;
+  function way(a, b, u) {
+    const s = a + Math.sign(b - a), api = now && made[now].api, K = api?.K;
+    if (lent >= 0 && (u >= 1 || lent !== s)) { if (K) K[lent] = READY[now].SH[ids[lent]][0]; lent = -1; }
+    if (u >= 1 || a === b) return self.p(b);
+    if (Math.abs(b - a) > 1) { if (!K) return self.p(u < .5 ? a : b); if (lent < 0) { lent = s; K[s] = READY[now].SH[ids[b]][0]; } }
+    self.p(a + Math.sign(b - a) * u);
+  }
+  const self = { way, ready: i => { const api = now && made[now].api; return !api?.ready || api.ready(i); }, band: () => !!now && made[now].api.band(), p: v => { p = v; if (pick && pick[0] !== Math.round(v)) pick = null; if (now) made[now].api.p(v); }, kor: v => { on = v; if (now) run(now); }, tanla: (i, n) => { pick = [i, n]; if (now) made[now].api.tanla(i, n); } };
+  return self;
 }
 get(look()).then(() => { window.RonnaTimsol = signs; dispatchEvent(new Event('ronna:timsol')); });
