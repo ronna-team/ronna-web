@@ -1,0 +1,115 @@
+/* Ronna shared category helpers (deck, ring, list): media layer, "Yana yo'nalishlar" grid, jump pill.
+   Tokens from ../../_ds/tokens.css; works in light and dark ([data-theme] on any ancestor). */
+
+/* ---------- media: picture first, scene as fallback ---------- */
+:where(.rg-media){position:relative;overflow:hidden}
+.rg-media>.rg-layer{position:absolute;inset:0}
+.rg-media .rg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rg-media .rg-layer>.rn-scene{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+
+/* ---------- "Yana yo'nalishlar" ---------- */
+.rg-more{position:relative;width:min(1320px,100% - 2*clamp(16px,4vw,48px));margin:0 auto;padding:clamp(56px,8vh,96px) 0 clamp(72px,10vh,120px);color:var(--ink);font-family:var(--font-sans)}
+.rg-more *,.rg-more *::before,.rg-more *::after{box-sizing:border-box}
+.rg-more__head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(20px,3vh,32px)}
+.rg-more__h{margin:0;font-size:clamp(30px,3.2vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.04em}
+.rg-more__p{margin:0;max-width:44ch;font-size:17px;line-height:1.5;color:var(--ink-muted)}
+.rg-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(10px,1.2vw,16px)}
+.rg-cell{min-width:0}
+.rg-tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-raised);border:1px solid var(--line);transition:border-color var(--dur-fast),transform var(--dur-base)}
+.rg-tile:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.rg-tile:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.rg-cell.is-open .rg-tile{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal)}
+.rg-tile__pic{position:relative;display:block;aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 0%,var(--surface-raised),var(--surface-sunken) 75%);border-bottom:1px solid var(--line)}
+.rg-tile__pic .rs-pp{display:none}
+.rg-cell.is-wide .rg-tile__pic{aspect-ratio:auto;flex:1 1 auto;min-height:clamp(150px,14vw,210px)}
+.rg-tile__txt{display:grid;gap:4px;padding:14px 44px 16px 16px}
+.rg-tile__t{font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.rg-tile__l{font-size:14px;line-height:1.45;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rg-tile__go{position:absolute;right:14px;bottom:16px;width:18px;height:18px;color:var(--signal);transition:transform var(--dur-fast)}
+.rg-tile:hover .rg-tile__go{transform:translateX(3px)}
+.rg-cell.is-open .rg-tile__go{transform:rotate(90deg)}
+
+.rg-open{grid-column:1/-1;list-style:none}
+.rg-open__in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(16px,2vw,28px);border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--line)}
+.rg-open__media{position:relative;aspect-ratio:4/3;border-radius:calc(var(--radius-lg) - 6px);background:radial-gradient(120% 90% at 50% 0%,var(--surface-raised),var(--surface-sunken) 75%);border:1px solid var(--line)}
+.rg-open__media .rs-pp{display:none}
+.rg-open__txt{display:grid;gap:12px;align-content:center;min-width:0}
+.rg-open__top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.rg-open__h{margin:0;font-size:clamp(24px,2.2vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.rg-open__x{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+.rg-open__x svg{width:16px;height:16px}
+.rg-open__x:hover{border-color:var(--ink)}
+.rg-open__x:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.rg-open__lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-muted)}
+.rg-open__sols{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rg-sol{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:var(--radius-pill);border:1px solid var(--line);font-size:15px;line-height:1.25;font-weight:600;color:var(--ink);transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+.rg-sol:hover{border-color:var(--ink)}
+.rg-sol[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:var(--on-secondary)}
+.rg-sol:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.rg-open__line{margin:0;min-height:3em;font-size:16px;line-height:1.5;color:var(--ink)}
+.rg-open__cta{justify-self:start}
+
+@media (max-width:760px){
+  .rg-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rg-tile__txt{padding:10px 30px 12px 12px}
+  .rg-tile__t{font-size:15.5px}
+  .rg-tile__l{display:none}
+  .rg-tile__go{right:10px;bottom:13px;width:15px;height:15px}
+  .rg-open__in{grid-template-columns:1fr;padding:12px}
+  .rg-open__lead{font-size:16px}
+  .rg-sol{font-size:14px;padding:8px 12px}
+  .rg-open__line{min-height:0;font-size:15px}
+}
+
+/* ---------- jump pill: zero-height sticky holder at the end of the block, the pill floats above the bottom edge ---------- */
+.rg-jump{position:sticky;bottom:0;height:0;z-index:40;pointer-events:none;font-family:var(--font-sans)}
+.rg-jump .rg-jump__bar{opacity:0;visibility:hidden;translate:0 8px;transition:opacity var(--dur-base,.24s),translate var(--dur-base,.24s),visibility 0s linear var(--dur-base,.24s)}
+.rg-jump.is-on .rg-jump__bar{opacity:1;visibility:visible;translate:none;transition:opacity var(--dur-base,.24s),translate var(--dur-base,.24s),visibility 0s}
+.rg-jump__bar{position:absolute;left:clamp(12px,2.4vw,32px);bottom:clamp(12px,2vh,20px);display:flex;gap:4px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface-raised) 88%,transparent);border:1px solid var(--line);box-shadow:var(--shadow-pop);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
+.rg-jump__btn,.rg-jump__skip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:600;line-height:1;color:var(--ink);white-space:nowrap;transition:background var(--dur-fast)}
+.rg-jump__btn:hover,.rg-jump__skip:hover,.rg-jump.is-open .rg-jump__btn{background:var(--surface-sunken)}
+.rg-jump__skip{color:var(--ink-muted)}
+.rg-jump__skip svg{width:14px;height:14px}
+.rg-jump__btn:focus-visible,.rg-jump__skip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.rg-jump__ic{display:grid;gap:3px;width:14px}
+.rg-jump__ic i{display:block;height:2px;border-radius:1px;background:currentColor}
+.rg-jump__ic i:nth-child(2){width:70%}
+.rg-jump__menu{position:absolute;left:clamp(12px,2.4vw,32px);bottom:calc(clamp(12px,2vh,20px) + 54px);width:min(340px,calc(100vw - 24px));max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;padding:8px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--line);box-shadow:var(--shadow-pop);pointer-events:auto;color:var(--ink)}
+.rg-jump__menu ul{list-style:none;margin:0;padding:0;display:grid}
+.rg-jump__menu button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.3;font-weight:600}
+.rg-jump__menu button:hover{background:var(--surface-sunken)}
+.rg-jump__menu button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.rg-jump__sub{margin:10px 12px 4px;font:500 12px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+@media (max-width:760px){
+  .rg-jump__bar{left:50%;transform:translateX(-50%);bottom:10px}
+  .rg-jump__btn,.rg-jump__skip{height:36px;padding:0 12px;font-size:13.5px}
+  .rg-jump__menu{left:12px;right:12px;width:auto;bottom:58px;max-height:60vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .rg-tile,.rg-tile__go,.rg-sol{transition:none}
+}
+
+/* ---------- closing card after the categories ("Boshqa g'oya"): small, one sentence, direct order ---------- */
+.rg-close{width:min(1320px,100% - 2*clamp(16px,4vw,48px));margin:0 auto;padding:clamp(40px,7vh,88px) 0 clamp(56px,9vh,112px);display:grid;gap:12px;font-family:var(--font-sans);color:var(--ink)}
+.rg-close__card{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:clamp(22px,3vw,36px) clamp(22px,3vw,44px);border-radius:var(--radius-lg);border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent);background:color-mix(in srgb,var(--surface-raised) 60%,transparent)}
+.rg-close__h{margin:0;font-size:clamp(28px,2.6vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.rg-close__p{margin:8px 0 0;max-width:40ch;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.rg-close__cta{flex:none}
+
+/* INFORMATION FIRST: every category at once, at the start of a block (a name jumps to its card) */
+.rg-ov{max-width:1320px;margin:0 auto;padding:clamp(8px,2vh,24px) clamp(16px,4vw,48px) clamp(28px,5vh,56px);color:var(--ink);font-family:var(--font-sans)}
+.rg-ov__head{margin-bottom:clamp(18px,3vh,32px)}
+.rg-ov__h{margin:6px 0 0;font:800 clamp(30px,3.6vw,52px)/1.02 var(--font-sans);letter-spacing:-.03em}
+.rg-ov__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 clamp(20px,3vw,40px);border-top:1px solid var(--line)}
+.rg-ov__list li{border-bottom:1px solid var(--line);min-width:0}
+.rg-ov__b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:4px 10px;width:100%;padding:14px 0;align-items:baseline}
+.rg-ov__b b{grid-row:1/3;font:500 12px/1 var(--font-mono);letter-spacing:.06em;color:var(--signal)}
+.rg-ov__t{font-size:clamp(18px,1.4vw,21px);line-height:1.25;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.rg-ov__l{font-size:15px;line-height:1.45;color:var(--ink-muted)}
+.rg-ov__b:hover .rg-ov__t{box-shadow:inset 0 -2px 0 var(--signal)}
+.rg-ov__b:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:4px}
+@media (max-width:760px){.rg-ov__l{display:none}.rg-ov__b{padding:11px 0}}
+/* picture fit: the picture never crops more than 4:3 out of its 16:10 render, so the subject is never cut.
+   In a tall frame it sits centred at 4:3 and the frame's own surface shows around it. */
+.rg-media .rg-layer:has(> .rg-img){container-type:size}
+.rg-media .rg-layer > .rg-img{inset:auto;left:0;top:50%;width:100cqw;height:min(100cqh,calc(100cqw * 3 / 4));transform:translateY(-50%)}

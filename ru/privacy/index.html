@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><script>(function(){var V='fd1f8ef96de4',R=new URL('../',location.href).href;function look(back){fetch(R+'version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!/^[0-9a-f]{12}$/.test(n)||n===V||!back&&scrollY>40||[].some.call(document.querySelectorAll('input,textarea'),function(e){return e.value&&e.type!=='hidden'&&e.type!=='checkbox'&&e.type!=='radio'}))return;try{if(sessionStorage.getItem('ronna-version')===n)return;sessionStorage.setItem('ronna-version',n)}catch(e){return}fetch(location.href.split('#')[0],{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})}look();document.addEventListener('visibilitychange',function(){if(!document.hidden)look(1)});addEventListener('pageshow',function(e){if(e.persisted)look(1)})})()</script><script>/* Which language this visit is in. Stands first in every page (i18n/translate.mjs puts it there with LANG = the language of the page, ROOT = the way to the site's root, PAGE = the page inside its language).
+   Uzbek lives at the root, Russian in /ru/, English in /en/. The root chooses by itself: what the visitor picked before, else the languages of the browser. An address with /ru/ or /en/ is kept as it was given.
+   The buttons are drawn by _blocks/pages/color-mode.js.
+   A change of language does not open the page again: words.js puts the words of the standing page into the other language (owner, 2026-12-27). It comes only when the flag list is opened. */
+(function (LANG, ROOT, PAGE) {
+  var KEY = 'ronna-lang', saved = null, ok = /^(uz|ru|en)$/;
+  try { saved = localStorage.getItem(KEY); } catch (e) { }
+  var asked = (/[?&]lang=(uz|ru|en)\b/.exec(location.search) || [])[1];
+  var HOME = new URL(ROOT, location.href).href;   // once: the address changes with the language
+  function to(t, page) { return HOME + (t === 'uz' ? '' : t + '/') + (page === undefined ? PAGE : page); }
+  function guess() {
+    var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'uz']).map(function (l) { return l.toLowerCase().split('-')[0]; });
+    if (L.indexOf('uz') >= 0) return 'uz';
+    for (var i = 0; i < L.length; i++) { if (L[i] === 'ru' || L[i] === 'en') return L[i]; if (/^(kk|ky|tg|tk|be|uk|hy|az|tt)$/.test(L[i])) return 'ru'; }
+    return 'en';
+  }
+  var want = asked || (ok.test(saved || '') ? saved : /bot|crawl|spider|preview|inspectiontool|googleother|facebookexternalhit|telegram|whatsapp/i.test(navigator.userAgent) ? 'uz' : guess());
+  window.RonnaLang = {
+    now: LANG, want: want, to: to, page: PAGE, root: HOME, words: '534e5186a6', say: function (s) { return s; },
+    keep: function (t) { try { localStorage.setItem(KEY, t); sessionStorage.removeItem('ronna-uy'); } catch (e) { return false; } return true; }
+  };
+  if (LANG === 'uz' && want !== 'uz' && PAGE !== '404.html') location.replace(to(want) + location.search + location.hash);
+  /* where the admin panel answers beside the site (deploy/Caddyfile). While it does not answer, the site stands with its own words */
+  if (['ronna.uz', 'localhost', '127.0.0.1'].indexOf(location.hostname) >= 0) document.write('<script src="/api/public/site.js"><\/script><script src="' + HOME + '_blocks/shared/panel.js?v=' + window.RonnaLang.words + '"><\/script>');
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function () { navigator.serviceWorker.register(HOME + 'sw.js', { updateViaCache: 'none' }).catch(function () { }); });
+})('ru','../../','privacy/')</script><script defer src="../_blocks/shared/analytics.js?v=f3b91d6c"></script><link rel="canonical" href="https://ronna.uz/ru/privacy/"><link rel="alternate" hreflang="uz" href="https://ronna.uz/privacy/"><link rel="alternate" hreflang="ru" href="https://ronna.uz/ru/privacy/"><link rel="alternate" hreflang="en" href="https://ronna.uz/en/privacy/"><link rel="alternate" hreflang="x-default" href="https://ronna.uz/privacy/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ronna","item":"https://ronna.uz/ru/"},{"@type":"ListItem","position":2,"name":"Политика конфиденциальности","item":"https://ronna.uz/ru/privacy/"}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ronna: Политика конфиденциальности</title>
+<meta name="description" content="Какие данные получает сайт Ronna, зачем, кто их видит и сколько они хранятся.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ronna">
+<meta property="og:title" content="Ronna: Политика конфиденциальности">
+<meta property="og:description" content="Какие данные получает сайт Ronna, зачем, кто их видит и сколько они хранятся.">
+<meta property="og:url" content="https://ronna.uz/ru/privacy/">
+<meta property="og:image" content="https://ronna.uz/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../app-icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-v23-latin.woff2">
+<link rel="stylesheet" href="../_ds/fonts.css?v=260de96b">
+<link rel="stylesheet" href="../_ds/tokens.css?v=ad23733a">
+<link rel="stylesheet" href="../_blocks/service-types/ui.css?v=8a37462f">
+<link rel="stylesheet" href="../_blocks/service-types/service-types.css?v=04945bdc">
+<link rel="stylesheet" href="../_blocks/pages/service-page.css?v=c6d93353">
+<link rel="stylesheet" href="../_blocks/pages/color-mode.css?v=1e9df423">
+<link rel="stylesheet" href="../_blocks/pages/footer.css?v=fa7a63a7">
+<link rel="stylesheet" href="../_blocks/pages/extras.css?v=d2c4a6cf">
+<link rel="stylesheet" href="../_blocks/dust/kit.css?v=1d343430">
+<link rel="stylesheet" href="../_blocks/pages/privacy.css?v=28b7d9b8">
+<style>html{background:#F2F1EE}body{margin:0}</style>
+<script src="../_blocks/service-types/ui.js?v=00bde44a"></script>
+<script src="../_blocks/service-types/service-types.js?v=3c94e15d"></script>
+<script src="../_blocks/service-types/texts.js?v=81520a7a"></script>
+<script src="../_blocks/pages/heading-dust.js?v=bd6a18fd"></script>
+<script src="../_blocks/pages/color-mode.js?v=39d32e5d"></script>
+<script>RonnaTur.asos = '../_blocks/';</script>
+<script src="../_blocks/pages/services.js?v=99383870"></script>
+<script src="../_blocks/pages/footer.js?v=57eb2a24"></script>
+<script src="../_blocks/dust/icons.js?v=46149bdd"></script>
+<script src="../_blocks/dust/grains.js?v=e56cf75f"></script>
+<script src="../_blocks/dust/kit.js?v=7c85ff7d"></script>
+<script src="../_blocks/pages/extras.js?v=151c06c8"></script>
+<script src="../_blocks/pages/privacy.js?v=7b73df0f"></script>
+</head>
+<body><noscript><h1>Ronna: Политика конфиденциальности</h1><p>Какие данные получает сайт Ronna, зачем, кто их видит и сколько они хранятся.</p><ul><li><a href="/ru/">Ronna: ИТ‑компания полного цикла</a></li><li><a href="/ru/company/">Ronna: О компании</a></li><li><a href="/ru/contact/">Ronna: Контакты</a></li><li><a href="/ru/privacy/">Ronna: Политика конфиденциальности</a></li><li><a href="/ru/services/ai/">Ronna: Искусственный интеллект</a></li><li><a href="/ru/services/consulting/">Ronna: ИТ‑консалтинг</a></li><li><a href="/ru/services/data/">Ronna: Данные и аналитика</a></li><li><a href="/ru/services/devops/">Ronna: DevOps</a></li><li><a href="/ru/services/erp/">Ronna: ERP и CRM</a></li><li><a href="/ru/services/home-design/">Ronna: Дизайн дома</a></li><li><a href="/ru/services/integration/">Ronna: Интеграция</a></li><li><a href="/ru/services/marketing/">Ronna: Цифровой маркетинг</a></li><li><a href="/ru/services/security/">Ronna: Кибербезопасность</a></li><li><a href="/ru/services/specialists/">Ronna: ИТ‑специалисты</a></li><li><a href="/ru/services/support/">Ronna: Поддержка</a></li><li><a href="/ru/services/uiux/">Ronna: UI/UX-дизайн</a></li><li><a href="/ru/services/web/">Ronna: Веб и мобайл</a></li></ul></noscript>
+<main class="mx">
+<h1 class="mx-h">Политика конфиденциальности</h1>
+<p>Здесь написано, что ronna.uz узнаёт о вас, зачем, кто ещё это видит и сколько это хранится.</p>
+<p>Последнее обновление: <time>2026-12-28</time></p>
+<h2>Кто мы</h2>
+<p>Сайт принадлежит компании, которая ведёт Ronna. В этом тексте «мы» и «Ronna» означают эту компанию.</p>
+<ul>
+<li><b>Компания:</b> ООО «WORLD OF WONDERS STORE»</li>
+<li><b>ИНН (STIR):</b> <span>309157596</span></li>
+<li><b>Адрес:</b> <span>Ташкент, Юнусабадский район, тупик Олой бозори, 59/7</span></li>
+<li><b>Телефон:</b> <a href="tel:+998998978707">+998 99 897 87 07</a></li>
+<li><b>Telegram:</b> <a href="https://t.me/+998998978707">+998 99 897 87 07</a></li>
+<li><b>Email:</b> <a href="mailto:salom@ronna.uz">salom@ronna.uz</a></li>
+</ul>
+<p>По любому вопросу о ваших данных звоните или пишите нам.</p>
+<h2>Когда вы отправляете заявку</h2>
+<p>Форма заявки передаёт нам:</p>
+<ul>
+<li>ваше имя</li>
+<li>контакт, который вы выбрали: телефон, Telegram, WhatsApp, email или другой</li>
+<li>услугу, которая вас интересует, и сообщение, если вы его написали</li>
+<li>страницу и язык, с которых отправлена заявка, время, вашу отметку о согласии и результат проверки на ботов</li>
+</ul>
+<p>Мы используем это, чтобы связаться с вами, понять задачу и предложить решение. Пожалуйста, не пишите в сообщении пароли, номера карт, сведения о здоровье и другие чувствительные данные.</p>
+<p>Заполнять форму необязательно. Вместо этого можно позвонить или написать нам.</p>
+<h2>Когда вы заходите на сайт</h2>
+<ul>
+<li><b>Статистика посещений:</b> при первом посещении мы спрашиваем разрешения. Если вы ответите «Да», через Google Tag Manager загрузится Google Analytics. Он показывает нам, какие страницы открывают, как нашли сайт, какое у вас устройство и браузер и где вы примерно находитесь. Он также считает, что заявка отправлена, но не передаёт, что в ней написано. Рекламные функции выключены. Если вы ответите «Нет», ничего не загрузится и не посчитается.</li>
+<li><b>Проверка на ботов:</b> когда вы начинаете заполнять форму, загружается Google reCAPTCHA. Она отправляет Google технические сведения о вашем браузере и посещении, чтобы мы могли отличить человека от бота.</li>
+<li><b>Наш сервер:</b> чтобы остановить спам, считает заявки с каждого интернет-адреса за промежутки по 10 минут. Списка посещений он не ведёт. Если что-то сломается, в записи об ошибке может оказаться ваш интернет-адрес.</li>
+</ul>
+<p><button type="button" class="tu-b tu-b2" hidden>Изменить мой ответ о статистике</button></p>
+<h2>Cookie и что остаётся в вашем браузере</h2>
+<table>
+<thead><tr><th>Что</th><th>Зачем</th><th>Сколько</th></tr></thead>
+<tbody>
+<tr><td><code>_ga</code>, <code>_ga_…</code><br>Google Analytics, только после ответа «Да»</td><td>Отличить одного посетителя и посещение от другого</td><td>До 2 лет</td></tr>
+<tr><td><code>_GRECAPTCHA</code><br>Google reCAPTCHA, когда вы начинаете заполнять форму</td><td>Проверка на ботов</td><td>Срок задаёт Google</td></tr>
+<tr><td>Ваш ответ о статистике</td><td>Не спрашивать каждый раз</td><td>Пока вы сами не удалите</td></tr>
+<tr><td>Выбранный язык</td><td>Открыть сайт на нём в следующий раз</td><td>Пока вы сами не удалите</td></tr>
+<tr><td>Светлый или тёмный вид</td><td>Запомнить ваш выбор</td><td>Пока вы не закроете вкладку</td></tr>
+<tr><td>Копии страниц и картинок</td><td>Быстрее открывать сайт</td><td>Пока не обновятся или вы их не удалите</td></tr>
+</tbody>
+</table>
+<p>Всё это можно удалить или заблокировать в браузере. Без reCAPTCHA форма заявки не работает.</p>
+<p>Чтобы отключить Google Analytics на всех сайтах, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">можно установить дополнение Google</a>.</p>
+<h2>Кто ещё видит ваши данные</h2>
+<ul>
+<li><b>Наши сотрудники:</b> те, кто отвечает на заявки.</li>
+<li><b>PS Cloud Services:</b> компания в Узбекистане, на серверах которой работают наш сайт и почта.</li>
+<li><b>Telegram:</b> наш бот отправляет вашу заявку в закрытый Telegram-канал наших сотрудников. Она хранится на серверах Telegram.</li>
+<li><b>Google:</b> для проверки на ботов и, если вы разрешили, для статистики. Текст вашей заявки мы Google не передаём.</li>
+<li><b>Государственные органы:</b> только когда этого требует закон.</li>
+</ul>
+<p>Мы не продаём ваши данные и не передаём их рекламодателям.</p>
+<h2>Где это хранится</h2>
+<p>Ваша заявка хранится на серверах Telegram за пределами Узбекистана. Точную страну для пользователей из Узбекистана Telegram не называет. Свою часть Google может обрабатывать в США и других странах.</p>
+<h2>Сколько мы храним</h2>
+<ul>
+<li><b>На сервере сайта:</b> заявка удаляется, как только передана в наш Telegram-канал, обычно сразу. Если Telegram не работает, она ждёт, пока он заработает.</li>
+<li><b>В нашем Telegram-канале:</b> 6 месяцев после последнего общения с вами. Если мы заключим договор, то, что требует закон, хранится столько, сколько он требует.</li>
+<li><b>Статистика посещений:</b> записи, связанные с посетителем, 2 месяца. Потом остаются только общие числа.</li>
+<li><b>Записи об ошибках:</b> 30 дней.</li>
+</ul>
+<h2>Ваши права</h2>
+<p>Вы можете в любое время попросить нас:</p>
+<ul>
+<li>сказать, что мы о вас храним, зачем и кто это получил</li>
+<li>исправить ошибку, мы делаем это за 3 дня</li>
+<li>прекратить использовать данные или удалить их</li>
+<li>отменить ваше согласие: тогда мы удалим данные не позднее следующего рабочего дня, если закон не требует их хранить</li>
+</ul>
+<p>Пишите или звоните по контактам выше. Мы можем задать вопрос, чтобы убедиться, что обращаетесь именно вы. Если вы не согласны с ответом, можно пожаловаться в уполномоченный государственный орган по персональным данным или обратиться в суд.</p>
+<h2>Изменения</h2>
+<p>Если мы изменим работу сайта, мы обновим эту страницу и её дату.</p>
+</main>
+<script>RonnaYangi.siyosat({ ildiz: '../' });</script>
+</body>
+</html>

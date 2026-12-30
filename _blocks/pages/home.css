@@ -1,0 +1,17 @@
+/* Ronna block: pages/home (yn-). After the services: one AI stage, then two picture sheets. Colours from the design tokens, so both themes work */
+
+#aloqa.xo-f .rb-tags .rn-tag:last-child{grid-column:1/-1}
+
+/* web and mobile: only the phone itself from the mobile drawing, standing on the corner of the site */
+
+/* buttons as in the UI kit (owner's yes, 2026-12-24): oval, no outlines */
+html[data-xiz] .rn-btn:not(.rn-btn--link){--h:50px;border-radius:99px;padding:0 24px;font-size:16px;font-weight:600;letter-spacing:-.01em}html[data-xiz] .rn-btn--sm:not(.rn-btn--link){--h:42px;padding:0 19px;font-size:15px}
+html[data-xiz] .rn-btn--outline{border-color:transparent;background:color-mix(in srgb,currentColor 11%,transparent)}@media (hover:hover){html[data-xiz] .rn-btn--outline:hover{border-color:transparent;background:color-mix(in srgb,currentColor 18%,transparent)}}
+
+/* no dark smear under the top bar (owner, 2026-12-24): the bar has its own solid ground */
+html[data-xiz] .nav::before{content:none}
+
+html[data-xiz] .nav .rn-nav{background:var(--surface-raised)}
+
+/* what AI found is green, red is only for danger (owner, 2026-12-24) */
+
