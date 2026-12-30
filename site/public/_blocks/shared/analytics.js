@@ -1,6 +1,6 @@
 /* Ronna block: shared/analytics. Google Tag Manager on every page, and only after the visitor said yes: i18n/translate.mjs puts this file into the head of each page of all three languages.
    ID is public (Google Tag Manager > the container ronna.uz: GTM-...). While it is empty, or the page stands on another host (GitHub Pages, localhost), nobody is asked, nothing is loaded from Google and nothing is counted.
-   A first visit gets the question (look: pages/extras.css, vs-). The answer is kept in this browser and holds for the whole site: "yes" loads the container at once and on every later page, "no" loads nothing. Where a browser keeps nothing, nobody is asked and nothing is counted.
+   A first visit gets the question (look: pages/extras.css, vs-); on the home page only below the opening. The answer is kept in this browser and holds for the whole site: "yes" loads the container at once and on every later page, "no" loads nothing. Where a browser keeps nothing, nobody is asked and nothing is counted.
    RonnaVisits() asks again, for a "change my answer" button on the privacy page; a "no" after a "yes" also deletes Google's cookies.
    Google Analytics lives inside the container, not here: never add its tag (G-...) to the site as well, every visit would count twice. What is set in the container works only after Submit > Publish there.
    The container hears of two things: the page opened, and a request reached our server (event generate_lead, shared/send-request.js): only that it happened, never what was written. Nothing is given to advertising. */
@@ -33,7 +33,15 @@
     [].forEach.call(box.querySelectorAll('button'), function (b, i) { b.addEventListener('click', function () { say(!i); }); });
     D.body.appendChild(box);
   }
+  /* The first page of the home belongs to the word and the slogans under it: the question waits until the visitor goes down, and steps aside when they come back up */
+  function askBelow() {
+    function look() {
+      var below = scrollY > innerHeight * .6;
+      if (box) box.hidden = !below; else if (answer === 'yes' || answer === 'no') removeEventListener('scroll', look); else if (below) ask();
+    }
+    addEventListener('scroll', look, { passive: true }); look();
+  }
 
   window.RonnaVisits = ask;
-  if (answer === 'yes') load(); else if (answer !== 'no') ask();
+  if (answer === 'yes') load(); else if (answer !== 'no') { if (D.documentElement.hasAttribute('data-xiz')) askBelow(); else ask(); }
 })();

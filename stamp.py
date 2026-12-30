@@ -1,5 +1,6 @@
 """Adds ?v=<content hash> to the addresses of the shared files (_blocks, _ds, services/signs.js) in the built pages."""
 import hashlib, json, pathlib, re, sys
+from join import join
 root = pathlib.Path(sys.argv[1]).resolve()
 mark = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()[:8]
 pattern = re.compile(r"""(["'`])((?:\.\.?/)*(?:_blocks|_ds)/[\w./-]+\.(?:js|css)|\.\./signs\.js)(?=\1)""")
@@ -22,6 +23,7 @@ text = home.read_text(encoding='utf-8')
 assert text.count('<head>') == 1
 home.write_text(text.replace('<head>', '<head><script>window.RonnaV=' + json.dumps(marks, separators=(',', ':')) + '</script>'), encoding='utf-8')
 print('stamped', count, '+ list of', len(marks))
+join(root)
 
 # GitHub Pages lets a browser keep a page for ten minutes. Every page knows its own version and asks for the live one as it opens:
 # an older copy is fetched again at once. It never reloads a page where somebody has typed, or is reading further down; but whoever comes back to a tab left open gets the new version, wherever the page stands
