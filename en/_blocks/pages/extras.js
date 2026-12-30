@@ -17,15 +17,14 @@
   var tep = function () { return 0; }, past = function () { return D.documentElement.scrollHeight - innerHeight; };
   function strelka() {
     var b = D.createElement('a'); b.className = 'qs-y'; b.href = '#'; b.setAttribute('role', 'button'); b.innerHTML = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="100"/><circle cx="26" cy="26" r="24.5" pathLength="100"/></svg><i><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.500v15M4.800 12.300l6.200 6.200 6.200-6.200"/></svg></i>'; D.body.appendChild(b);
-    var oy = scrollY, yon = 0, kut = 0, vq = 0, yopiq = 0; function yoz(y) { yon = y; b.setAttribute('data-y', y); b.setAttribute('aria-label', y ? "Go to the top of the page" : "Go to the end of the page"); } yoz(0);
-    // it never lies on something the reader may want to press, and on a phone it waits until the reading has begun
-    function band() { if (innerWidth < 900 && scrollY < innerHeight * .4) return 1; if (D.querySelector('.qs-tp.yur')) return 1; var W = D.documentElement.clientWidth, s = W - 18 - 52, t = innerHeight - 18 - 52; return [[s, t], [s + 26, t], [s, t + 26], [s + 26, t + 26], [s + 51, t + 51], [s, t + 51]].some(function (n) { return D.elementsFromPoint(n[0], n[1]).some(function (e) { return e !== b && !b.contains(e) && e.closest('a,button,input,textarea,select,label'); }); }); }
-    function ol() { kut = 0; var y = scrollY, m = past(); if (performance.now() - vq > 160) { vq = performance.now(); yopiq = band(); } b.classList.toggle('bor', m > innerHeight * .8 && !yopiq); b.style.setProperty('--p', m ? Math.round(y / m * 1000) / 10 : 0); var n = y < 60 ? 0 : y > m - 120 ? 1 : Math.abs(y - oy) < 24 ? yon : y > oy ? 0 : 1; if (Math.abs(y - oy) >= 24) oy = y; if (n !== yon) yoz(n); }
-    var tm; addEventListener('scroll', function () { if (!kut) kut = requestAnimationFrame(ol); clearTimeout(tm); tm = setTimeout(ol, 220); }, { passive: true }); addEventListener('resize', ol); setTimeout(ol, 900); setInterval(ol, 2500);
+    var oy = scrollY, yon = 0, kut = 0; function yoz(y) { yon = y; b.setAttribute('data-y', y); b.setAttribute('aria-label', y ? "Go to the top of the page" : "Go to the end of the page"); } yoz(0);
+    // always there and always in one place (owner, 2026-12-30). A phone has two exceptions: the first page of the home, whose buttons fill the bottom, and the time somebody types
+    function band() { return innerWidth < 900 && (H.hasAttribute('data-xiz') && scrollY < innerHeight * .4 || /^(INPUT|TEXTAREA)$/.test((D.activeElement || {}).tagName || '')); }
+    function ol() { kut = 0; var y = scrollY, m = past(); b.classList.toggle('bor', m > 120 && !band()); b.style.setProperty('--p', m ? Math.round(y / m * 1000) / 10 : 0); var n = y < 60 ? 0 : y > m - 120 ? 1 : Math.abs(y - oy) < 24 ? yon : y > oy ? 0 : 1; if (Math.abs(y - oy) >= 24) oy = y; if (n !== yon) yoz(n); }
+    var tm; addEventListener('scroll', function () { if (!kut) kut = requestAnimationFrame(ol); clearTimeout(tm); tm = setTimeout(ol, 220); }, { passive: true }); addEventListener('resize', ol); ['focusin', 'focusout'].forEach(function (n) { D.addEventListener(n, function () { setTimeout(ol, 60); }); }); setTimeout(ol, 900); setInterval(ol, 2500);
     b.addEventListener('click', function (e) { e.preventDefault(); sakra(yon ? tep : past); });
   }
-  function footer() { var t = D.querySelector('.qs-tp'); if (!t || t.dataset.b) return; t.dataset.b = 1; t.addEventListener('click', function (e) { e.preventDefault(); sakra(tep); }); new IntersectionObserver(function (e) { t.classList.toggle('yur', e[e.length - 1].isIntersecting); }).observe(t); }
-  function bosh() { if (!D.querySelector('.qs-y')) strelka(); logolar(); footer(); }
+  function bosh() { if (!D.querySelector('.qs-y')) strelka(); logolar(); }
   var n = 0; (function kut() { if (D.querySelector('footer.oy,.xt') || ++n > 60) return bosh(); setTimeout(kut, 150); })();
   D.addEventListener('ronna:theme', function () { requestAnimationFrame(logolar); }); addEventListener('resize', function () { clearTimeout(bosh.t); bosh.t = setTimeout(logolar, 250); });
 })();
